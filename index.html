@@ -836,8 +836,8 @@ const GAME_URL='https://yangyangyoung2.github.io/cockpit-attack/';
 const SHARE={
   target:(()=>{const m=/^#t(\d{5,6})$/.exec(location.hash||'');const v=m?+m[1]/1000:0;return v>=70&&v<=400?v:null;})(),
   grade(t){return t<92?'ポールポジション級':t<96?'予選トップ10級':t<101?'予選第2ラウンド級':t<112?'予選通過レベル':t<130?'完走レベル':'慣熟走行レベル';},
-  text(r){const tag='#コックピットアタック';
-    if(r.kind==='crash')return `${r.place}の壁に${r.kmh}km/hで突っ込み、${r.g}Gの衝撃で${r.race?'レース':'予選'}終了💥\n\n2026年型フォーミュラ風マシンで1周アタック【非公式】\n${tag}`;
+  text(r){const tag='#フォーミュラアタック';
+    if(r.kind==='crash')return `${r.place}${r.car?'で前の車':'の壁'}に${r.kmh}km/hで突っ込み、${r.g}Gの衝撃でレース終了💥\n\n2026年型フォーミュラ風マシンで1周アタック【非公式】\n${tag}`;
     if(r.kind==='race')return `3周レースで10台中${r.pos}位！${r.pos===1?'🏆':'🏁'}\n最高速 ${r.top}km/h\n\n2026年型フォーミュラ風マシンで1周アタック【非公式】\n${tag}`;
     if(!r.valid)return `予選アタックは ${r.time}…と思ったら、はみ出して記録抹消🏁\n\n2026年型フォーミュラ風マシンで1周アタック【非公式】\n${tag}`;
     return `予選アタック ${r.time} 🏁（${r.grade}）\n最高速 ${r.top}km/h\nこの記録、破れる？\n\n2026年型フォーミュラ風マシンで1周アタック【非公式】\n${tag}`;},
@@ -849,7 +849,7 @@ const SHARE={
     const cr=r.kind==='crash',q=g.createLinearGradient(0,0,1200,0);q.addColorStop(0,cr?'rgba(70,10,4,.93)':'rgba(3,30,40,.93)');q.addColorStop(.52,cr?'rgba(70,10,4,.62)':'rgba(3,30,40,.6)');q.addColorStop(.85,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,1200,675);
     const t=(s,x,y,sz,f,fam=F,wt=900,mw=1080)=>{g.font=`${wt} ${sz}px ${fam}`;g.fillStyle=f;g.textAlign='left';g.textBaseline='alphabetic';g.fillText(s,x,y,mw);};
     t('コックピットアタック',60,92,36,'#fff');g.fillStyle='#ff5a3c';g.fillRect(60,112,76,7);
-    if(cr){t(r.place+'でクラッシュ',60,210,46,'#ffd9d0');t(String(r.g),54,440,250,'#fff',N,800,420);g.font=`800 250px ${N}`;const w=Math.min(420,g.measureText(String(r.g)).width);t('G',70+w,440,130,'#ff8a70',N,800);t(`の衝撃で${r.race?'レース':'予選'}終了`,60,520,54,'#fff');t(`${r.kmh}km/hで壁に接触`,60,588,34,'#ffd9d0',F,700);}
+    if(cr){t(r.place+'でクラッシュ',60,210,46,'#ffd9d0');t(String(r.g),54,440,250,'#fff',N,800,420);g.font=`800 250px ${N}`;const w=Math.min(420,g.measureText(String(r.g)).width);t('G',70+w,440,130,'#ff8a70',N,800);t('の衝撃でレース終了',60,520,54,'#fff');t(`${r.kmh}km/hで${r.car?'前の車に追突':'壁に接触'}`,60,588,34,'#ffd9d0',F,700);}
     else if(r.kind==='race'){t('3周レース',60,210,46,'#bfe6ee');t(String(r.pos),54,440,250,'#fff',N,800);g.font=`800 250px ${N}`;t('位',76+g.measureText(String(r.pos)).width,436,96,'#ffdf3a');t(`10台中 / 最高速 ${r.top}km/h`,60,530,40,'#fff');}
     else{t(r.valid?'予選アタック':'予選アタック（記録抹消）',60,210,46,r.valid?'#bfe6ee':'#ffb3a2');t(r.time,54,392,190,r.valid?'#fff':'#b9c4c8',N,800,760);t(r.valid?r.grade:'トラックリミット超過',60,464,46,'#ffdf3a');t(`S1 ${r.sec3[0]}   S2 ${r.sec3[1]}   S3 ${r.sec3[2]}`,60,532,40,'#fff',N,700);t(`最高速 ${r.top}km/h　最大横G ${r.lat}G`,60,590,34,'#cfe3e8',F,700);}
     return c;}};
@@ -970,12 +970,12 @@ function resume(){paused=false;if($('dP').open)$('dP').close();for(const k in K)
 function toTitle(){if($('dRes').open)$('dRes').close();if($('dP').open)$('dP').close();SND.hush();mode='demo';paused=false;finished=false;rivals.forEach(r=>scene.remove(r.g));rivals=[];resetCar(5585,null,50);W.guide.visible=false;$('title').hidden=false;$('hud').hidden=true;$('touch').hidden=true;}
 function recover(rep){if(car.out)return;if(rep){C.restore();car.dmg={fl:0,fr:0,floor:0,rear:0};car.out=false;if(mode==='race'){fix=12;say('修理中 12秒','w',12);}else say('修理しました。この周は無効です','',2.5);}
   const i=car.loc.i,d=clamp(T.line[i],-3,3);car.x=T.px[i]-T.tz[i]*d;car.z=T.pz[i]+T.tx[i]*d;car.psi=T.psi[i];car.vx=car.vy=car.r=0;car.ax=car.ay=0;inp.steer=0;T.locate(car.x,car.z,i,car.loc);car.lastS=car.loc.s;valid=false;if(!rep)say('コースに戻しました。この周は無効です','',2.5);}
-function retire(){finished=true;SND.hush();result({kind:'crash',race:mode==='race',g:Math.max(1,Math.round(car.peakG||0)),kmh:Math.round(car.impKmh||0),place:car.outAt||cornerAt(car.loc.s)});}
+function retire(){finished=true;SND.hush();result({kind:'crash',race:mode==='race',g:Math.max(1,Math.round(car.peakG||0)),kmh:Math.round(car.impKmh||0),place:car.outAt||cornerAt(car.loc.s),car:!!car.hitCar});}
 function qualiEnd(){last=clockLap;finished=true;SND.hush();SND.beep(1040,.35);prevBest=best;const ok=valid,t=last;if(ok&&(best==null||t<best)){best=t;bestSp=splits.slice();store.set('best4',best);store.set('split4',bestSp.map(x=>x==null?null:+x.toFixed(3)));}
   const f=x=>x>0?x.toFixed(3):'–';shotReq=true;setTimeout(()=>result({kind:'lap',valid:ok,sec:t,time:fmt(t),grade:SHARE.grade(t),sec3:[f(secT[0]),f(secT[1]-secT[0]),f(t-secT[1])],top:Math.round(stat.top*3.6),lat:stat.lat.toFixed(1)}),700);}
 let res=null;function result(r){res=r;const D=$('dRes');if($('dP').open)$('dP').close();D.dataset.k=r.kind;
   const big=$('rB'),row=(k,v)=>{const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');a.textContent=k;b.textContent=v;d.append(a,b);return d;},R0=[];
-  if(r.kind==='crash'){$('rH').textContent=r.place+'でクラッシュ';big.textContent=r.g+'G';$('rS').textContent=`の衝撃で${r.race?'レース':'予選'}終了`;R0.push(row('接触速度',r.kmh+' km/h'));}
+  if(r.kind==='crash'){$('rH').textContent=r.place+'でクラッシュ';big.textContent=r.g+'G';$('rS').textContent='の衝撃でレース終了';R0.push(row('接触速度',r.kmh+' km/h'));}
   else if(r.kind==='race'){$('rH').textContent='3周レース';big.textContent=r.pos+'位';$('rS').textContent=r.pos===1?'優勝おめでとうございます':'10台中';R0.push(row('レース時間',r.total),row('最高速',r.top+' km/h'));}
   else{$('rH').textContent=r.valid?'予選アタック終了':'トラックリミット超過';big.textContent=r.time;$('rS').textContent=r.valid?r.grade:'はみ出したため記録になりません';r.sec3.forEach((x,i)=>R0.push(row('S'+(i+1),x)));R0.push(row('最高速',r.top+' km/h'),row('最大横G',r.lat+' G'));
     if(r.valid){const d=prevBest==null?null:r.sec-prevBest;R0.push(row('自己ベスト',d==null?'初記録':d<0?'更新 −'+(-d).toFixed(3):'+'+d.toFixed(3)));if(SHARE.target){const q=r.sec-SHARE.target;R0.push(row('挑戦タイム '+fmt(SHARE.target),q<0?'撃破 −'+(-q).toFixed(3):'届かず +'+q.toFixed(3)));}}}
@@ -1005,7 +1005,7 @@ function stepRivals(dt){const me={s:car.loc.s,d:car.loc.d,v:car.vx,p:car.lapDist
     const e=vt-r.v;r.v+=clamp(e,-42*dt,Math.min(12,(CAR.ice+200e3)/Math.max(12,r.v)/CAR.m*.9)*dt);r.br=e<-1;r.v=Math.max(0,r.v);const f=1-r.d*T.kap[i];r.p+=r.v*dt/f;r.s=((r.p%T.LEN)+T.LEN)%T.LEN;r.spin+=r.v/.355*dt;
     // 接触
     let g=(r.p-me.p)%T.LEN;if(g<-T.LEN/2)g+=T.LEN;if(g>T.LEN/2)g-=T.LEN;const dd=r.d-car.loc.d;
-    if(Math.abs(g)<5.1&&Math.abs(dd)<1.9){const rel=car.vx-r.v;if(Math.abs(g)>3.6){if(g>0&&rel>0){car.vx=r.v-1;r.v+=rel*.3;if(rel>2){damage(car,rel>9?rel:rel>4?2.4:1,Math.sign(dd)||1,true);SND.thud(rel);shake=.5;}}else if(g<0&&rel<0){car.vx+=2;r.v=car.vx-2;}}
+    if(Math.abs(g)<5.1&&Math.abs(dd)<1.9){const rel=car.vx-r.v;if(Math.abs(g)>3.6){if(g>0&&rel>0){const v0=car.vx;car.vx=r.v-1;r.v+=rel*.3;if(rel>2){damage(car,rel>9?rel:rel>4?2.4:1,Math.sign(dd)||1,true);if(car.out&&car.impKmh==null){car.impKmh=v0*3.6;car.peakG=Math.max(car.peakG||0,impactG(rel,{s:2.2}));car.hitCar=true;if(car.ev)car.ev.g=car.peakG;}SND.thud(rel);shake=.5;}}else if(g<0&&rel<0){car.vx+=2;r.v=car.vx-2;}}
       else{const p=Math.sign(dd||1)*(1.9-Math.abs(dd));r.d=clamp(r.d+p*.7,-T.hw[i]-1.5,T.hw[i]+1.5);car.x+=T.tz[i]*p*.12;car.z-=T.tx[i]*p*.12;car.vy-=Math.sign(dd)*.03;if(raceT-(car.tch||-9)>1.2){car.tch=raceT;damage(car,.4,Math.sign(dd),true);SND.thud(3);shake=.3;}}}
     // 後方気流
     if(g>4&&g<45&&Math.abs(dd)<1.6)inp.tow=Math.max(inp.tow||0,1-g/45);}}
