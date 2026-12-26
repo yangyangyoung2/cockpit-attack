@@ -223,10 +223,15 @@ const HILL={k:1.5}; // 坂の効き。1が実際の物理
 const CAR={m:775,Iz:1150,L:3.4,a:1.84,b:1.56,h:.29,mu:1.95,cla:4.5,cda:1.32,claS:2.1,cdaS:.88,ice:400e3,mguk:350e3,batt:4e6,harvest:8.5e6,peakA:.105,kgf:380,maxKgf:140,
  gears:[95,135,172,208,245,282,318,356]}; // 各ギヤの吹け切り速度 km/h
 const clamp=(x,a,b)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t;
+const REAR=1.14,TAU=.04,RB=2,FB=1.5; // 後輪の粘り(前輪.985に対して)
 const MAPS=[{n:'充電',dep:0,clip:1},{n:'標準',dep:.6,clip:0},{n:'攻め',dep:1,clip:0}];
 // 規則の出力カーブ: 通常は290km/hから絞り、オーバーテイク時は337km/hまで350kW
 function mgukLimit(kmh,ot){const p=ot?(kmh>=355?0:7100-20*kmh):(kmh>=345?0:kmh>=340?6900-20*kmh:1800-5*kmh);return clamp(p,0,350)*1000;}
 function latMax(v,cla,m=CAR.m,mu=CAR.mu){return mu*(G+.5*RHO*cla*v*v/m);}
+const tyreInv=y=>Math.tan(Math.asin(Math.min(.985,y))/1.5)/16.5; // 出したい力の割合 → 必要な滑り角
+function steerAngle(st,v){const x=Math.min(1,Math.abs(st)),q=.5*RHO*v*v*CAR.cla,W=CAR.m*G,cf=CAR.mu*.985*(W*CAR.b/CAR.L+q*.455),cr=CAR.mu*REAR*(W*CAR.a/CAR.L+q*.545);
+  const Ff=cf*x*.985,ay=Ff*CAR.L/CAR.b/CAR.m,f=tyreInv(x*.985)+Math.max(0,x-.94)*.35,r=tyreInv(Ff*CAR.a/CAR.b/cr)/1.12;
+  return Math.sign(st)*(CAR.L*ay/(v*v)+f-r);}
 function newCar(i=0,d=null){const T=TRACK;d=d??T.line[i];return {x:T.px[i]-T.tz[i]*d,z:T.pz[i]+T.tx[i]*d,psi:T.psi[i],vx:0,vy:0,r:0,loc:T.locate(T.px[i]-T.tz[i]*d,T.pz[i]+T.tx[i]*d,i,{}),
  steer:0,delta:0,thr:0,kgf:0,brkF:0,gear:1,rpm:5000,soc:4e6,used:0,harv:0,ePow:0,map:1,ot:false,otArmed:false,sm:0,smOn:false,ax:0,ay:0,
  dmg:{fl:0,fr:0,floor:0,rear:0},out:false,lock:0,spin:0,surf:['road','road'],hit:0,scrape:0,noise:[0,0,0],t:0,lapDist:0,lastS:i*T.DS,clip:false,buffet:0,idealKgf:100,shift:0};}
@@ -251,12 +256,12 @@ function stepCar(c,inp,dt,opt){
   const vK=T.lerpA(T.vcur,L.i,L.f)*v*v;
   const mg=CAR.m*Math.max(2,G+vK),dF=clamp(CAR.m*c.ax*CAR.h/CAR.L,-3500,3500);
   const Fzf=Math.max(200,mg*CAR.b/CAR.L+q*clf-dF),Fzr=Math.max(200,mg*CAR.a/CAR.L+q*clr+dF);
-  const cf=CAR.mu*mus*Fzf*.985,cr=CAR.mu*mus*Fzr*(offT&&v>30?.86:1.03);
+  const cf=CAR.mu*mus*Fzf*.985,cr=CAR.mu*mus*Fzr*(REAR);
   // ---- ブレーキ(踏力) ----
   let kg=clamp(inp.kgf,0,CAR.maxKgf);c.kgf=kg;
   const want=kg*CAR.kgf,limB=(cf+cr);c.idealKgf=limB/CAR.kgf;c.lock=0;
-  let Fb=want;const latUse=clamp(Math.abs(c.ay)/(limB/CAR.m),0,.96),avail=limB*Math.sqrt(1-latUse*latUse);
-  if(opt.abs)Fb=Math.min(Fb,avail*.94);
+  let Fb=want;
+  if(opt.abs)Fb=Math.min(Fb,limB*.95);
   else if(want>limB*1.0){c.lock=clamp((want-limB)/(limB*.35),.25,1);Fb=limB*mix(.95,.72,c.lock);}
   if(v<.3)Fb=0;
   let bf=Fb*Fzf/(Fzf+Fzr),br=Fb-bf;
@@ -283,15 +288,18 @@ function stepCar(c,inp,dt,opt){
   const pw=clamp(1-Math.pow(Math.max(0,.74-rr)*1.25,1.6),.25,1)*(rr>1.01?0:1)*(c.shift>0?.25:1);
   let Fd=thr*(CAR.ice*pw)/Math.max(v,12)+(e>0||c.clip?e/Math.max(v,12):0);Fd=Math.min(Fd*.95,17000);
   if(thr<.05&&kg<=4&&v>2)Fd=-(700+(e<0?-e/Math.max(v,15):0));
-  // ---- 操舵: 入力は「使える横グリップの何割を出すか」。
-  // タイヤの力は小さな切れ角で急に立ち上がるので、逆算して入力と横Gを比例させる。
-  // さらに操舵系とタイヤの遅れ(速いほど大きい)を入れ、切ってから車が向きを変えるまでの間を持たせる
+  // ---- 操舵: 前輪の切れ角は、ハンドル入力と速度だけで決まる ----
+  // 入力は「その速度で出せる横グリップの何割で曲がるか」。釣り合って曲がるときに要る切れ角へ直す。
+  // 車の滑りや向きは一切見ない。滑っても前輪は勝手に動かず、カウンターは運転者が当てる
   const vv=Math.max(v,3),al=Math.atan2(c.vy+CAR.a*c.r,vv);
   const pull=(D.fr-D.fl)*.018*clamp(v/50,0,1)+c.noise[2]*tot*.012*clamp(v/50,0,1);
-  const tau=mix(.045,.085,clamp((v-15)/55,0,1));c.sl=(c.sl||0)+(inp.steer-(c.sl||0))*Math.min(1,dt/tau);c.steer=inp.steer;
-  const sx=Math.min(1,Math.abs(c.sl)),slip=Math.tan(Math.asin(sx*.985)/1.5)/16.5+Math.max(0,sx-.94)*.35;c.delta=clamp(al+Math.sign(c.sl)*slip+pull,-.42,.42);
+  const tau=mix(.04,TAU,clamp((v-15)/55,0,1));c.sl=(c.sl||0)+(inp.steer-(c.sl||0))*Math.min(1,dt/tau);c.steer=inp.steer;
+  c.dIn=clamp(steerAngle(c.sl,vv),-.42,.42);c.delta=clamp(c.dIn+pull,-.42,.42);
   const af=c.delta-al,ar=-Math.atan2(c.vy-CAR.b*c.r,vv);
   const curve=x=>Math.sin(1.5*Math.atan(16.5*x));
+  // 制動の前後配分は実車と同じく前寄り。補助ONなら、曲がるのに使っているグリップを車輪ごとに残す
+  if(kg>0){const sh=Math.min(.06*Fb,br);bf+=sh;br-=sh;}
+  if(opt.abs){const left=(x,k)=>{const u=Math.min(1,Math.abs(x)*k/CAR.peakA);return Math.sqrt(Math.max(0,1-u*u));};bf=Math.min(bf,cf*.95*Math.max(.3,left(af,1)));br=Math.min(br,cr*.92*Math.min(left(ar,RB),left(af,FB)));}
   bf=Math.min(bf,cf);br=Math.min(br,cr);
   let Fyf=Math.sqrt(Math.max(0,cf*cf-bf*bf*.92))*curve(af)*(1-c.lock*.75);
   let rx=Fd-br,fyrMax=Math.sqrt(Math.max(.02*cr*cr,cr*cr-Math.min(cr*cr,rx*rx)*.9));c.spin=0;
@@ -1066,7 +1074,7 @@ function view(dt){const c=car,L=c.loc,g=T.lerpA(T.grade,L.i,L.f),y=T.lerpA(T.py,
   cam.position.set(c.x,y+heave,c.z).add(ex);cam.quaternion.copy(carQ).multiply(hq);C.g.quaternion.copy(carQ);C.g.updateMatrixWorld(true);C.inv.value.copy(C.g.matrixWorld).invert();C.run.value=c.lapDist*.16;C.vpos.value.copy(eye);C.g.position.set(0,heave*.25,0);ccam.position.copy(ex);ccam.quaternion.copy(cam.quaternion);
   const n=a=>Math.sin(c.t*a)*.6+Math.sin(c.t*a*1.71+1)*.4;
   spinA-=c.vx/.355*dt*(1-c.lock);C.W.forEach(w=>{if(C.pose(dt,w))return;w.spin.rotation.x=spinA;w.st.rotation.y=-c.delta;w.st.position.y=.355-heave*.5+bump*.004+(kb?Math.sin(s*2.09)*.005:0);});
-  C.sw.rotation.z=c.out?C.sw.rotation.z*.97+c.r*dt*.6:-(SWA+=(clamp(c.delta*6.5,-1.5,1.5)*clamp(c.vx/6,0,1)+c.steer*1.6*(1-clamp(c.vx/6,0,1))-SWA)*Math.min(1,dt*16))+(kb+c.buffet)*N1(c.t*38)*.03*sk;
+  C.sw.rotation.z=c.out?C.sw.rotation.z*.97+c.r*dt*.6:-(SWA+=(clamp((c.dIn||0)*6.5,-1.5,1.5)*clamp(c.vx/6,0,1)+c.steer*1.6*(1-clamp(c.vx/6,0,1))-SWA)*Math.min(1,dt*16))+(kb+c.buffet)*N1(c.t*38)*.03*sk;
   C.armPose();
   C.fw.flaps.forEach((f,k)=>f.rotation.x=c.sm*(k%2?.42:.34));for(const [s,G] of [['fl',C.fw.L],['fr',C.fw.R]]){const d=c.dmg[s],sg=s==='fl'?-1:1;G.rotation.set(d*.10*(1+n(30)*v),0,-sg*d*.13);G.position.y=-d*.05;}
   const gy=y;DB.step(dt,gy,(p,q)=>{const i=L.i,dd=-(p.x-T.px[i])*T.tz[i]+(p.z-T.pz[i])*T.tx[i],s=dd>0?1:-1,k=dd>0?1:0,l=T.hw[i]+T.wall[k][i]-.2;if(Math.abs(dd)>l&&p.y<gy+1.2){const nx=-T.tz[i]*s,nz=T.tx[i]*s,e=Math.abs(dd)-l;p.x-=nx*e;p.z-=nz*e;const vn=q.x*nx+q.z*nz;if(vn>0){q.x-=nx*vn*1.5;q.z-=nz*vn*1.5;}}});dirt(dt);
