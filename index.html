@@ -1038,28 +1038,30 @@ const prC=()=>Q?Math.min(devicePixelRatio||1,[1,2.2,3][Q]):Math.min(devicePixelR
   const m=$('map').querySelector('canvas');m.width=380;m.height=208;mapC=m.getContext('2d');}
 let SWA=0;const EYE=[.885,.165];const SET={shake:.8,move:.8,apex:.35,fov:0};let baseFov=58;
 // ばねと減衰。w=固有角振動数, z=減衰比
-const BD={},HD={g:1};function spring(o,k,to,w,z,h){const x=o[k]||0,v=o['v'+k]||0,a=(to-x)*w*w-2*z*w*v,nv=v+a*h;o['v'+k]=nv;o[k]=x+nv*h;}
+const BD={},HD={g:1};// コマ落ちしても発散しないよう、必ず1/240秒以下に刻んで解く。lim を超えたらそこで止める
+function spring(o,k,to,w,z,h,lim=1){let x=o[k],v=o['v'+k];if(!isFinite(x))x=0;if(!isFinite(v))v=0;if(!isFinite(to))to=0;const n=Math.max(1,Math.ceil(h*240)),d=h/n;for(let i=0;i<n;i++){v+=((to-x)*w*w-2*z*w*v)*d;x+=v*d;}
+  if(x>lim){x=lim;if(v>0)v=0;}else if(x<-lim){x=-lim;if(v<0)v=0;}o[k]=x;o['v'+k]=v;}
 // 衝突の速度変化(車体座標)を首に伝える。体は慣性で反対側へ持っていかれる
 function kick([dx,dy]){const k=SET.move*calm*.13;HD.vz=(HD.vz||0)+clamp(dx*k,-3.4,3.4);HD.vx=(HD.vx||0)-clamp(dy*k*.8,-2.6,2.6);HD.vn=(HD.vn||0)+clamp(dx*k*.8,-3.6,3.6);HD.vt=(HD.vt||0)+clamp(dy*k*.7,-3,3);HD.vw=(HD.vw||0)+clamp(-dy*k*.9,-4,4);HD.vh=(HD.vh||0)-Math.min(1.6,Math.hypot(dx,dy)*k*.35);BD.vp=(BD.vp||0)+clamp(dx*.02,-.7,.7)*calm;BD.vy=(BD.vy||0)+Math.min(1.1,Math.hypot(dx,dy)*.03)*calm;}
 const carQ=new THREE.Quaternion(),eu=new THREE.Euler(0,0,0,'YXZ'),eye=new THREE.Vector3(),hq=new THREE.Quaternion();let lean=0,dive=0,pitch=0,roll=0,heave=0,headY=0,spinA=0;
 function view(dt){const c=car,L=c.loc,g=T.lerpA(T.grade,L.i,L.f),y=T.lerpA(T.py,L.i,L.f),rel=c.psi-T.psi[L.i];shake=Math.max(0,shake-dt*1.8);
   const S=c.surf.join(),kb=S.includes('kerb')?1:0,rough=kb*.5+(S.includes('grass')?.75:0)+(S.includes('gravel')?1:0),v=clamp(c.vx/80,0,1);
-  const sk=SET.shake*calm,mv=SET.move*calm,h=Math.min(dt,.034);
+  const sk=SET.shake*calm,mv=SET.move*calm,h=Math.min(dt,.05);
   // 路面: 走った距離で決まる不規則な凹凸。縁石は縞の間隔で叩く
   const s=c.lapDist,N1=q=>{const i=Math.floor(q),f=q-i,z=k=>{const x=Math.sin(k*127.1)*43758.5453;return (x-Math.floor(x))*2-1;},u=f*f*(3-2*f);return z(i)*(1-u)+z(i+1)*u;};
   const bump=(N1(s*.23)*.55+N1(s*.71+40)*.3+N1(s*1.9+90)*.15)*v*(.55+v*.5)+rough*clamp(c.vx/22,0,1)*(N1(s*1.3+7)*1.5+N1(s*3.1+3)*.8)+kb*Math.sign(Math.sin(s*2.09))*clamp(c.vx/30,0,1)*.9+c.buffet*N1(c.t*9)*1.6+c.dmg.floor*v*Math.sin(c.t*34.5)*1.1;
   // 車体: サスペンションのばね(約4Hz)
-  spring(BD,'p',-clamp(c.ax,-50,20)*.00030,26,.42,h);spring(BD,'r',clamp(c.ay,-50,50)*.00050,24,.45,h);spring(BD,'y',bump*.0045*sk-clamp(T.lerpA(T.vcur,L.i,L.f)*c.vx*c.vx,-14,14)*.0016,42,.35,h);
+  spring(BD,'p',-clamp(c.ax,-50,20)*.00030,26,.42,h,.05);spring(BD,'r',clamp(c.ay,-50,50)*.00050,24,.45,h,.06);spring(BD,'y',bump*.0045*sk-clamp(T.lerpA(T.vcur,L.i,L.f)*c.vx*c.vx,-14,14)*.0016,42,.35,h,.035);
   if(c.gear!==HD.g){HD.g=c.gear;HD.vz+=c.thr>.5?.035*mv:0;}
   // 頭: 首のばね(約2.5Hz)。Gで遅れて動き、行き過ぎて戻る
-  spring(HD,'z',-clamp(c.ax,-55,18)*.00085*mv,16,.5,h);spring(HD,'x',-clamp(c.ay,-55,55)*.00062*mv,14,.55,h);const vg=clamp(T.lerpA(T.vcur,L.i,L.f)*c.vx*c.vx,-14,14);spring(HD,'h',-Math.abs(clamp(c.ax,-55,0))*.00022+bump*.0032*sk-vg*.0022*mv,30,.4,h);spring(HD,'n',clamp(c.ax,-55,18)*.00085*mv,15,.5,h);spring(HD,'t',clamp(c.ay,-55,55)*.0011*mv,13,.6,h);
+  spring(HD,'z',-clamp(c.ax,-55,18)*.00085*mv,16,.5,h,.26);spring(HD,'x',-clamp(c.ay,-55,55)*.00062*mv,14,.55,h,.16);const vg=clamp(T.lerpA(T.vcur,L.i,L.f)*c.vx*c.vx,-14,14);spring(HD,'h',-Math.abs(clamp(c.ax,-55,0))*.00022+bump*.0032*sk-vg*.0022*mv,30,.4,h,.12);spring(HD,'n',clamp(c.ax,-55,18)*.00085*mv,15,.5,h,.35);spring(HD,'t',clamp(c.ay,-55,55)*.0011*mv,13,.6,h,.3);
   // 視線: 進む先のラインへ先回りして向く
   const J=T.wrap(L.i+Math.round((9+c.vx*.62)/T.DS)),lx=T.lx[J]-c.x,lz=T.lz[J]-c.z,ap=clamp(T.ang(Math.atan2(lx,-lz)-c.psi),-.5,.5)*(c.out?0:clamp(c.vx/14,0,1))*SET.apex;headY+=(-ap-headY)*Math.min(1,dt*2.4);
   heave=BD.y;const nz=shake*sk;
   lean+=((c.out?((C.gone.whr||C.bent.whr)?-.07:0)+((C.gone.whl||C.bent.whl)?.07:0):0)-lean)*Math.min(1,dt*7);dive+=((c.out?.045:0)-dive)*Math.min(1,dt*7);
   eu.set(Math.atan(g*Math.cos(rel))+BD.p-dive+bump*.0016*sk,-c.psi,BD.r+lean+N1(s*.9+60)*.0016*v*sk);carQ.setFromEuler(eu);
   eye.set(clamp(HD.x,-.16,.16),EYE[0]+clamp(HD.h,-.12,.10),EYE[1]+clamp(HD.z,-.26,.16));
-  const ex=new THREE.Vector3().copy(eye).applyQuaternion(carQ);hq.setFromEuler(new THREE.Euler(-.105+clamp(HD.n,-.35,.25)+N1(c.t*31)*nz*.022,headY+clamp(HD.w,-.5,.5)+N1(c.t*27+9)*nz*.02,clamp(HD.t,-.3,.3)*-1+N1(c.t*23+5)*nz*.018,'YXZ'));spring(HD,'w',0,15,.45,h);
+  const ex=new THREE.Vector3().copy(eye).applyQuaternion(carQ);hq.setFromEuler(new THREE.Euler(-.105+clamp(HD.n,-.35,.25)+N1(c.t*31)*nz*.022,headY+clamp(HD.w,-.5,.5)+N1(c.t*27+9)*nz*.02,clamp(HD.t,-.3,.3)*-1+N1(c.t*23+5)*nz*.018,'YXZ'));spring(HD,'w',0,15,.45,h,.5);
   const fv=baseFov+SET.fov+v*v*3.2*mv;if(Math.abs(fv-cam.fov)>.03){cam.fov=ccam.fov=fv;cam.updateProjectionMatrix();ccam.updateProjectionMatrix();}
   cam.position.set(c.x,y+heave,c.z).add(ex);cam.quaternion.copy(carQ).multiply(hq);C.g.quaternion.copy(carQ);C.g.updateMatrixWorld(true);C.inv.value.copy(C.g.matrixWorld).invert();C.run.value=c.lapDist*.16;C.vpos.value.copy(eye);C.g.position.set(0,heave*.25,0);ccam.position.copy(ex);ccam.quaternion.copy(cam.quaternion);
   const n=a=>Math.sin(c.t*a)*.6+Math.sin(c.t*a*1.71+1)*.4;
