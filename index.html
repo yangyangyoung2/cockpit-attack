@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ja" data-theme="dark"><head><meta charset="utf-8">
-<title>コックピットアタック</title>
+<title>フォーミュラアタック</title>
 <meta name="claude:search" content="2026年型フォーミュラ風マシンの運転席視点で走る3Dレースゲーム。非公式の個人制作。架空チームの2026年型マシンで、スマホの傾き操舵、踏力式ブレーキ、バッテリーの充電と放電、オーバーテイクモード、可変空力、衝突で部品が外れる大破を扱う。1周の予選アタックと3周レース。結果はXに投稿でき、リンクを受け取った人が記録に挑戦できる。ブラウザで動くレーシングシミュレーター。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no">
-<meta name="description" content="2026年型フォーミュラ風マシンで1周アタック【非公式】。スマホを傾けて走る、運転席視点のレースゲーム。予選は1周勝負。"><meta property="og:type" content="website"><meta property="og:title" content="コックピットアタック"><meta property="og:description" content="2026年型フォーミュラ風マシンで1周アタック【非公式】。スマホを傾けて走る、運転席視点のレースゲーム。予選は1周勝負。この記録、破れる？"><meta property="og:url" content="https://yangyangyoung2.github.io/cockpit-attack/"><meta property="og:image" content="https://yangyangyoung2.github.io/cockpit-attack/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="2026年型フォーミュラ風マシンで1周アタック【非公式】。スマホを傾けて走る、運転席視点のレースゲーム。予選は1周勝負。"><meta property="og:type" content="website"><meta property="og:title" content="フォーミュラアタック"><meta property="og:description" content="2026年型フォーミュラ風マシンで1周アタック【非公式】。スマホを傾けて走る、運転席視点のレースゲーム。予選は1周勝負。この記録、破れる？"><meta property="og:url" content="https://yangyangyoung2.github.io/cockpit-attack/"><meta property="og:image" content="https://yangyangyoung2.github.io/cockpit-attack/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,500;0,700;0,800;1,800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#f4f6f4;--deep:#062631;--sea:#0b4a5c;--coral:#ff5a3c;--mint:#3ddc97;--sun:#f3d330;--elec:#4aa8ff;--num:"Saira Condensed","Arial Narrow",sans-serif;--ja:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",sans-serif}
@@ -77,7 +77,7 @@ body.coarse .keys,body.coarse #whl{display:none}
 </div>
 <div id="touch" hidden><div id="tS">左右にドラッグで操舵</div><div id="tB" class="pd"><i id="tBf"></i><u id="tBl"></u><span>ブレーキ<br>下ほど強い</span></div><div id="tG" class="pd"><i id="tGf"></i><span>アクセル<br>上ほど強い</span></div><button id="bB" data-k="boost">BOOST</button><button id="bO" data-k="ot">OT</button><button id="bS" data-k="sm">直線翼</button><button id="bM" data-k="map">標準</button><button id="bP" data-k="menu">停止</button></div>
 <main id="title" hidden>
- <div><h1>コックピット<wbr>アタック</h1><p>架空チーム「潮風グランプリ」の2026年型フォーミュラ風マシンSG-01で、1周約5.8kmを運転席から走ります。電気を貯めて使い、踏力でブレーキを合わせ、壁には触れないでください。</p>
+ <div><h1>フォーミュラ<wbr>アタック</h1><p>架空チーム「潮風グランプリ」の2026年型フォーミュラ風マシンSG-01で、1周約5.8kmを運転席から走ります。電気を貯めて使い、踏力でブレーキを合わせ、壁には触れないでください。</p>
  <div id="chal" hidden>挑戦状が届いています。<b id="chalT" class="n"></b> を破れますか？</div><div class="go"><button id="goA">予選アタック 1周</button><button id="goR">レース 3周・10台</button></div>
  <div class="opt"><label>相手の速さ <select id="oD"><option value=".80">やさしい</option><option value=".87" selected>ふつう</option><option value=".94">速い</option></select></label><label class="tonly">操舵 <select id="oTl"><option value="tilt">スマホを傾ける</option><option value="drag">画面をドラッグ</option></select></label><button class="sb" id="set">設定</button></div><p id="tiltM" class="tonly" role="status"></p></div>
  <div><div class="keys"><div><kbd>↑ W</kbd>アクセル</div><div><kbd>↓ S</kbd>ブレーキ 約60kgf</div><div><kbd>Shift+↓</kbd>強く踏む 140kgfまで</div><div><kbd>← → A D</kbd>ハンドル</div><div><kbd>Space</kbd>ブースト</div><div><kbd>E</kbd>オーバーテイク</div><div><kbd>Q</kbd>ストレートモード</div><div><kbd>1 2 3</kbd>充電 / 標準 / 攻め</div><div><kbd>Z X</kbd>手動変速 下 / 上</div><div><kbd>R</kbd>コースに復帰</div><div><kbd>T</kbd>修理（大破前のみ）</div><div><kbd>Esc</kbd>一時停止</div></div>
@@ -523,7 +523,7 @@ function buildWorld(scene,renderer,hi){
   const box=(w,h,d,m,p,ry=0,cast=true)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(...p);o.rotation.y=ry;o.castShadow=cast;o.receiveShadow=true;scene.add(o);return o;};
   const dark=std({color:0x20262b,roughness:.5,metalness:.4});
   {const i=6,r=-T.psi[i];for(const d of [-12.6,10.8])box(.5,7.6,.5,dark,tp(i,d,3.8),r);box(24,1.5,.7,dark,tp(i,-.9,7),r);
-   const b=new THREE.Mesh(new THREE.PlaneGeometry(23,1.4),std({map:boardTex([['SHIOKAZE GP','#ff5a3c','#fff',2],['COCKPIT ATTACK','#0c3a4a','#fff',0],['VOLTIQ','#f2f2ee','#0c3a4a',1]],1536,96)}));b.position.set(...tp(i,-.9,7));b.position.x-=T.tx[i]*.37;b.position.z-=T.tz[i]*.37;b.rotation.y=r;scene.add(b);}
+   const b=new THREE.Mesh(new THREE.PlaneGeometry(23,1.4),std({map:boardTex([['SHIOKAZE GP','#ff5a3c','#fff',2],['FORMULA ATTACK','#0c3a4a','#fff',0],['VOLTIQ','#f2f2ee','#0c3a4a',1]],1536,96)}));b.position.set(...tp(i,-.9,7));b.position.x-=T.tx[i]*.37;b.position.z-=T.tz[i]*.37;b.rotation.y=r;scene.add(b);}
   const lamps=[];{const i=5;for(let k=0;k<5;k++){const o=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.12,20).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:0x220505,emissive:0xff1408,emissiveIntensity:0}));o.position.set(...tp(i,(k-2)*.95,5.75));o.rotation.y=-T.psi[i];lamps.push(o);scene.add(o);const bk=box(.8,.8,.1,dark,tp(i+1,(k-2)*.95,5.75),-T.psi[i]);}}
   // --- 距離看板・ストレートモード看板 ---
   const sign=(s,q,txt,bg,fg,w=1.1,h=1.1)=>{const i=T.S(s),sg=q?1:-1,d=(T.hw[i]+Math.min(T.wall[q][i]-.5,4.2))*sg,t=canvasTex(256,Math.round(256*h/w),(g,W,H)=>{g.fillStyle=bg;g.fillRect(0,0,W,H);g.fillStyle=fg;g.font=`800 ${H*.6}px "Saira Condensed",Arial,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(txt,W/2,H*.54,W*.88);},false);
@@ -848,7 +848,7 @@ const SHARE={
     if(src){const s=Math.max(1200/src.width,675/src.height),w=src.width*s,h=src.height*s;g.drawImage(src,(1200-w)/2,(675-h)/2,w,h);}
     const cr=r.kind==='crash',q=g.createLinearGradient(0,0,1200,0);q.addColorStop(0,cr?'rgba(70,10,4,.93)':'rgba(3,30,40,.93)');q.addColorStop(.52,cr?'rgba(70,10,4,.62)':'rgba(3,30,40,.6)');q.addColorStop(.85,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,1200,675);
     const t=(s,x,y,sz,f,fam=F,wt=900,mw=1080)=>{g.font=`${wt} ${sz}px ${fam}`;g.fillStyle=f;g.textAlign='left';g.textBaseline='alphabetic';g.fillText(s,x,y,mw);};
-    t('コックピットアタック',60,92,36,'#fff');g.fillStyle='#ff5a3c';g.fillRect(60,112,76,7);
+    t('フォーミュラアタック',60,92,36,'#fff');g.fillStyle='#ff5a3c';g.fillRect(60,112,76,7);
     if(cr){t(r.place+'でクラッシュ',60,210,46,'#ffd9d0');t(String(r.g),54,440,250,'#fff',N,800,420);g.font=`800 250px ${N}`;const w=Math.min(420,g.measureText(String(r.g)).width);t('G',70+w,440,130,'#ff8a70',N,800);t('の衝撃でレース終了',60,520,54,'#fff');t(`${r.kmh}km/hで${r.car?'前の車に追突':'壁に接触'}`,60,588,34,'#ffd9d0',F,700);}
     else if(r.kind==='race'){t('3周レース',60,210,46,'#bfe6ee');t(String(r.pos),54,440,250,'#fff',N,800);g.font=`800 250px ${N}`;t('位',76+g.measureText(String(r.pos)).width,436,96,'#ffdf3a');t(`10台中 / 最高速 ${r.top}km/h`,60,530,40,'#fff');}
     else{t(r.valid?'予選アタック':'予選アタック（記録抹消）',60,210,46,r.valid?'#bfe6ee':'#ffb3a2');t(r.time,54,392,190,r.valid?'#fff':'#b9c4c8',N,800,760);t(r.valid?r.grade:'トラックリミット超過',60,464,46,'#ffdf3a');t(`S1 ${r.sec3[0]}   S2 ${r.sec3[1]}   S3 ${r.sec3[2]}`,60,532,40,'#fff',N,700);t(`最高速 ${r.top}km/h　最大横G ${r.lat}G`,60,590,34,'#cfe3e8',F,700);}
@@ -980,7 +980,7 @@ let res=null;function result(r){res=r;const D=$('dRes');if($('dP').open)$('dP').
   else{$('rH').textContent=r.valid?'予選アタック終了':'トラックリミット超過';big.textContent=r.time;$('rS').textContent=r.valid?r.grade:'はみ出したため記録になりません';r.sec3.forEach((x,i)=>R0.push(row('S'+(i+1),x)));R0.push(row('最高速',r.top+' km/h'),row('最大横G',r.lat+' G'));
     if(r.valid){const d=prevBest==null?null:r.sec-prevBest;R0.push(row('自己ベスト',d==null?'初記録':d<0?'更新 −'+(-d).toFixed(3):'+'+d.toFixed(3)));if(SHARE.target){const q=r.sec-SHARE.target;R0.push(row('挑戦タイム '+fmt(SHARE.target),q<0?'撃破 −'+(-q).toFixed(3):'届かず +'+q.toFixed(3)));}}}
   $('rL').replaceChildren(...R0);$('xGo').href=SHARE.intent(r);$('rT').textContent=SHARE.text(r)+'\n'+SHARE.link(r);
-  const c=SHARE.card(shot,r);$('rI').src=c.toDataURL('image/jpeg',.9);r.file=null;$('xIm').hidden=true;c.toBlob(b=>{if(!b)return;const f=new File([b],'cockpit-attack.png',{type:'image/png'});let ok=false;try{ok=!window.claude&&!!navigator.canShare?.({files:[f]});}catch(e){}if(ok&&res===r){r.file=f;$('xIm').hidden=false;}},'image/png');
+  const c=SHARE.card(shot,r);$('rI').src=c.toDataURL('image/jpeg',.9);r.file=null;$('xIm').hidden=true;c.toBlob(b=>{if(!b)return;const f=new File([b],'formula-attack.png',{type:'image/png'});let ok=false;try{ok=!window.claude&&!!navigator.canShare?.({files:[f]});}catch(e){}if(ok&&res===r){r.file=f;$('xIm').hidden=false;}},'image/png');
   D.scrollTop=0;if(!D.open)D.showModal();$('xGo').focus();}
 // 区間: S1=丘の左の出口まで, S2=西の大曲りの出口まで, S3=残り
 const SEC=[2060,4110];let secT=[0,0],stat={top:0,lat:0},prevBest=null,shotReq=null,shot=null;
