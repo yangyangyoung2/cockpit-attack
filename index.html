@@ -77,14 +77,14 @@ body.coarse .keys,body.coarse #whl{display:none}
  <div><div class="keys"><div><kbd>↑ W</kbd>アクセル</div><div><kbd>↓ S</kbd>ブレーキ 約60kgf</div><div><kbd>Shift+↓</kbd>強く踏む 140kgfまで</div><div><kbd>← → A D</kbd>ハンドル</div><div><kbd>Space</kbd>ブースト</div><div><kbd>E</kbd>オーバーテイク</div><div><kbd>Q</kbd>ストレートモード</div><div><kbd>1 2 3</kbd>充電 / 標準 / 攻め</div><div><kbd>Z X</kbd>手動変速 下 / 上</div><div><kbd>R</kbd>コースに復帰</div><div><kbd>T</kbd>修理（大破前のみ）</div><div><kbd>Esc</kbd>一時停止</div></div>
  <button class="mini" id="help">マシンの仕組みを読む</button> &nbsp; <button class="mini" id="whl">ハンドルコントローラーの設定</button></div>
 </main>
-<dialog id="dS"><h2>設定</h2><h3>傾き操作</h3><div class="tp" aria-hidden="true"><i id="tpv"></i></div><p id="tpn" class="n2"></p><div class="go"><button id="setC">左右を測って合わせる</button><button id="setZ">いまの角度を中央にする</button></div><p id="calM" role="status"></p><label class="sl" for="oAr"><span>右にフルで切れる角度</span><output id="oArO"></output><input type="range" id="oAr" min="10" max="70" step="1" value="32" data-u="°"></label><label class="sl" for="oAl"><span>左にフルで切れる角度</span><output id="oAlO"></output><input type="range" id="oAl" min="10" max="70" step="1" value="32" data-u="°"><small>小さいほど敏感です。左右で効きが違うときは別々に変えられます</small></label><label class="sl" for="oAc"><span>中央付近の鈍さ</span><output id="oAcO"></output><input type="range" id="oAc" min="0" max="100" step="5" value="40" data-u="%"><small>上げると、小さな傾きでは切れにくく、大きく傾けると急に切れます</small></label><label class="sl" for="oAf"><span>高速時の効き</span><output id="oAfO"></output><input type="range" id="oAf" min="40" max="100" step="5" value="80" data-u="%"><small>下げると、直線でふらつきにくくなります</small></label><label class="sl" for="oTd"><span>中央の遊び</span><output id="oTdO"></output><input type="range" id="oTd" min="0" max="8" step="0.5" value="1" data-u="°"></label><label class="sl" for="oTm"><span>なめらかさ</span><output id="oTmO"></output><input type="range" id="oTm" min="0" max="100" step="5" value="40" data-u="%"><small>上げると手ぶれが減り、反応は少し遅れます</small></label><h3>音量</h3><label class="sl" for="oVm"><span>全体</span><output id="oVmO"></output><input type="range" id="oVm" min="0" max="100" step="5" value="80" data-u="%"></label><label class="sl" for="oVe"><span>エンジン・モーター</span><output id="oVeO"></output><input type="range" id="oVe" min="0" max="100" step="5" value="80" data-u="%"></label><label class="sl" for="oVf"><span>路面・風・衝突・通知</span><output id="oVfO"></output><input type="range" id="oVf" min="0" max="100" step="5" value="80" data-u="%"></label><h3>画面の動き</h3><label class="sl" for="oMs"><span>路面の揺れ</span><output id="oMsO"></output><input type="range" id="oMs" min="0" max="150" step="5" value="80" data-u="%"></label><label class="sl" for="oMv"><span>頭の動き</span><output id="oMvO"></output><input type="range" id="oMv" min="0" max="150" step="5" value="80" data-u="%"><small>加減速と横Gで頭が振られる量です。酔うときは下げてください</small></label><label class="sl" for="oMa"><span>コーナーへの視線</span><output id="oMaO"></output><input type="range" id="oMa" min="0" max="100" step="5" value="50" data-u="%"></label><label class="sl" for="oMf"><span>視野角</span><output id="oMfO"></output><input type="range" id="oMf" min="-10" max="14" step="1" value="0" data-u="°"></label><h3>コース</h3><label class="sl" for="oHk"><span>坂の効き</span><output id="oHkO"></output><input type="range" id="oHk" min="0" max="250" step="10" value="150" data-u="%"><small>100%が実際の物理です。上げると、上りで伸びにくく、下りで伸びやすくなります</small></label><h3>運転補助と表示</h3><div class="opt"><label><input type="checkbox" id="oAbs" checked>ABS</label><label><input type="checkbox" id="oTc" checked>トラクション制御</label><label><input type="checkbox" id="oGear" checked>自動変速</label><label><input type="checkbox" id="oSm">ストレートモード自動</label><label><input type="checkbox" id="oLine" checked>走行ライン</label><label><input type="checkbox" id="oSnd" checked>音を出す</label><label>画質 <select id="oQ"><option value="2">高</option><option value="1">中</option><option value="0">低</option></select></label></div><p>画質を変えるとページを読み込み直します。補助は次の走行から反映されます。</p><div class="go"><button data-close>閉じる</button><button id="setR">スライダーを初期値に戻す</button></div></dialog>
+<dialog id="dS"><h2>設定</h2><h3>傾き操作</h3><div class="tp" aria-hidden="true"><i id="tpv"></i></div><p id="tpn" class="n2"></p><div class="go"><button id="setC">左右を測って合わせる</button><button id="setZ">いまの角度を中央にする</button></div><p id="calM" role="status"></p><label class="sl" for="oAr"><span>右にフルで切れる角度</span><output id="oArO"></output><input type="range" id="oAr" min="10" max="70" step="1" value="32" data-u="°"></label><label class="sl" for="oAl"><span>左にフルで切れる角度</span><output id="oAlO"></output><input type="range" id="oAl" min="10" max="70" step="1" value="32" data-u="°"><small>小さいほど敏感です。左右で効きが違うときは別々に変えられます</small></label><label class="sl" for="oAc"><span>中央付近の鈍さ</span><output id="oAcO"></output><input type="range" id="oAc" min="0" max="100" step="5" value="45" data-u="%"><small>上げると、小さな傾きでは切れにくく、大きく傾けると急に切れます</small></label><label class="sl" for="oAf"><span>高速時の効き</span><output id="oAfO"></output><input type="range" id="oAf" min="40" max="100" step="5" value="80" data-u="%"><small>下げると、直線でふらつきにくくなります</small></label><label class="sl" for="oTd"><span>中央の遊び</span><output id="oTdO"></output><input type="range" id="oTd" min="0" max="8" step="0.5" value="1" data-u="°"></label><label class="sl" for="oTm"><span>なめらかさ</span><output id="oTmO"></output><input type="range" id="oTm" min="0" max="100" step="5" value="40" data-u="%"><small>上げると手ぶれが減り、反応は少し遅れます</small></label><h3>音量</h3><label class="sl" for="oVm"><span>全体</span><output id="oVmO"></output><input type="range" id="oVm" min="0" max="100" step="5" value="80" data-u="%"></label><label class="sl" for="oVe"><span>エンジン・モーター</span><output id="oVeO"></output><input type="range" id="oVe" min="0" max="100" step="5" value="80" data-u="%"></label><label class="sl" for="oVf"><span>路面・風・衝突・通知</span><output id="oVfO"></output><input type="range" id="oVf" min="0" max="100" step="5" value="80" data-u="%"></label><h3>画面の動き</h3><label class="sl" for="oMs"><span>路面の揺れ</span><output id="oMsO"></output><input type="range" id="oMs" min="0" max="150" step="5" value="80" data-u="%"></label><label class="sl" for="oMv"><span>頭の動き</span><output id="oMvO"></output><input type="range" id="oMv" min="0" max="150" step="5" value="80" data-u="%"><small>加減速と横Gで頭が振られる量です。酔うときは下げてください</small></label><label class="sl" for="oMa"><span>コーナーへの視線</span><output id="oMaO"></output><input type="range" id="oMa" min="0" max="100" step="5" value="35" data-u="%"></label><label class="sl" for="oMf"><span>視野角</span><output id="oMfO"></output><input type="range" id="oMf" min="-10" max="14" step="1" value="0" data-u="°"></label><h3>コース</h3><label class="sl" for="oHk"><span>坂の効き</span><output id="oHkO"></output><input type="range" id="oHk" min="0" max="250" step="10" value="150" data-u="%"><small>100%が実際の物理です。上げると、上りで伸びにくく、下りで伸びやすくなります</small></label><h3>運転補助と表示</h3><div class="opt"><label><input type="checkbox" id="oAbs" checked>ABS</label><label><input type="checkbox" id="oTc" checked>トラクション制御</label><label><input type="checkbox" id="oGear" checked>自動変速</label><label><input type="checkbox" id="oSm">ストレートモード自動</label><label><input type="checkbox" id="oLine" checked>走行ライン</label><label><input type="checkbox" id="oSnd" checked>音を出す</label><label>画質 <select id="oQ"><option value="2">高</option><option value="1">中</option><option value="0">低</option></select></label></div><p>画質を変えるとページを読み込み直します。補助は次の走行から反映されます。</p><div class="go"><button data-close>閉じる</button><button id="setR">スライダーを初期値に戻す</button></div></dialog>
 <dialog id="dH"><h2>マシンの仕組み</h2>
 <h3>ブレーキ</h3><p>踏んだ力がそのまま制動力になります。踏力バーの白い線が、いまのグリップで耐えられる上限です。速いほどダウンフォースで上限が上がり、減速すると下がるので、最初に強く踏んで徐々に抜きます。ABSを切ると、線を越えた時点で前輪がロックして曲がらなくなります。</p>
 <h3>充電と放電</h3><p>ブレーキとアクセルオフで発電し、最大4MJまで貯めます。1周に回収できるのは8.5MJです。「充電」は電気を使わず、高速の全開中にも少し発電します。「標準」は6割、「攻め」は全量を自動で使います。Spaceを押している間は350kWを出します。</p>
 <h3>オーバーテイクモード</h3><p>レースでは、最終コーナー後の計測地点で前車と1秒以内なら次の1周で使えます。通常は290km/hから電気の出力が絞られますが、使用中は337km/hまで350kWが続き、回収枠も0.5MJ増えます。タイムアタックでは練習用に毎周使えます。</p>
 <h3>ストレートモード</h3><p>メインストレートと西ストレートで前後の翼を寝かせ、空気抵抗を減らします。ブレーキを踏むかアクセルを戻すと閉じます。</p>
 <h3>損傷</h3><p>壁への衝突は、ほぼ一発で終わりです。前翼、機首、ミラーが飛び、車輪は折れて車体に引っかかります。強い衝撃では車輪も飛びます。修理はできずリタイアになり、受けた衝撃の目安をGで表示します。片輪が芝に落ちると、抵抗の差で車が巻き込まれます。高速でかすった場合や低速で当たった場合は前翼などが脱落し、ダウンフォースが抜けて車が左右に取られます。この段階なら修理できます。芝と砂利ではグリップが落ち、減速します。</p>
-<h3>コースについて</h3><p>平面形は公開座標データ（bacinger/f1-circuits、MIT License）が元です。高低差は約40mの起伏と各区間の上り下りに合わせた近似で、壁の位置と建物も近似です。F1および鈴鹿サーキットの公式製品ではなく、チームと看板の企業は架空です。</p>
+<h3>コースについて</h3><p>平面形と道幅はTUMFTM/racetrack-database（LGPL-3.0）が元で、その原データは © OpenStreetMap contributors（ODbL）です。高低差は約40mの起伏と各区間の上り下りに合わせた近似で、壁の位置と建物も近似です。F1および鈴鹿サーキットの公式製品ではなく、チームと看板の企業は架空です。</p>
 <div class="go"><button data-close>閉じる</button></div></dialog>
 <dialog id="dW"><h2>ハンドルコントローラーの設定</h2><p id="wM">ゲームパッドは設定なしで使えます（左スティック、RT、LT）。ハンドルとペダルは、下のボタンを押してから3秒以内に動かしてください。ブレーキは踏んだ量がそのまま踏力になります。</p><div class="go"><button data-ax="steer">ハンドルを右へ</button><button data-ax="thr">アクセルを踏む</button><button data-ax="brk">ブレーキを踏む</button><button data-ax="clear">設定を消す</button><button data-close>閉じる</button></div></dialog>
 <dialog id="dP"><h2 id="pT">一時停止</h2><div id="pB"></div><div class="go"><button id="pC">続ける</button><button id="pZ" hidden>いまの角度を中央にする</button><button id="pF" hidden>コースに復帰</button><button id="pX" hidden>修理する</button><button id="pR">最初から</button><button id="pM">タイトルへ</button><button id="pS">設定</button></div></dialog>
@@ -92,11 +92,14 @@ body.coarse .keys,body.coarse #whl{display:none}
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
-// 鈴鹿の線形。平面形は bacinger/f1-circuits (MIT License) の座標をメートルに直したもの。
+// 鈴鹿の線形と道幅: TUMFTM/racetrack-database (LGPL-3.0) の Suzuka を約10m間隔に間引いたもの。
+// 元データは OpenStreetMap (© OpenStreetMap contributors, ODbL) と衛星画像による。
 // 高低差は測量値ではなく、公開されている全体の起伏(約40m)に合わせた近似。
 // 座標系: x=東, z=南, y=上。向き psi は時計回りが正、前方 = (sin psi, -cos psi)。
 const TRACK=(()=>{
-const RAW=[[692.8,39.5],[813.9,184.8],[955.6,357.9],[968.6,376.2],[975.8,395.3],[979.6,412.5],[979.3,429.3],[977.2,442.3],[960.7,493.2],[952.8,506.6],[941.4,516.6],[931.8,522.1],[914.5,526.3],[898.8,525.7],[881.6,520.0],[865.5,507.3],[849.1,482.7],[765.5,354.8],[749.7,341.4],[736.1,337.0],[715.5,333.5],[672.3,333.2],[650.6,326.9],[635.2,316.2],[623.6,302.1],[618.2,288.3],[598.7,214.7],[590.6,195.8],[577.6,179.6],[562.5,168.6],[543.5,159.8],[524.1,156.1],[473.8,155.3],[450.6,150.9],[434.7,143.3],[418.3,130.7],[406.2,113.0],[398.8,95.1],[395.4,78.1],[395.6,61.9],[398.7,48.1],[423.4,-19.1],[427.1,-32.7],[427.8,-50.7],[425.1,-62.6],[418.6,-79.8],[408.9,-94.4],[390.4,-107.5],[367.8,-119.7],[341.1,-133.1],[317.5,-142.6],[299.9,-147.4],[275.3,-151.5],[247.3,-152.0],[225.3,-151.1],[206.9,-146.2],[192.0,-139.9],[168.8,-130.0],[144.4,-116.4],[116.4,-93.5],[94.5,-70.3],[2.3,41.0],[-2.5,47.5],[-17.2,50.9],[-151.8,63.0],[-160.5,61.9],[-169.8,55.7],[-173.5,45.2],[-175.1,36.3],[-195.6,-47.6],[-222.9,-205.1],[-228.1,-234.1],[-229.4,-248.7],[-227.9,-263.8],[-225.0,-279.5],[-218.8,-295.7],[-211.8,-311.7],[-190.0,-361.4],[-187.7,-369.1],[-189.4,-376.1],[-193.5,-382.5],[-200.5,-387.3],[-208.7,-389.8],[-216.5,-389.3],[-225.5,-383.3],[-232.9,-372.6],[-264.6,-318.1],[-290.3,-276.9],[-307.2,-252.5],[-321.0,-236.4],[-333.0,-226.2],[-353.6,-210.0],[-375.2,-198.5],[-397.9,-191.7],[-437.3,-185.9],[-474.7,-184.4],[-502.9,-186.5],[-536.4,-193.8],[-573.1,-204.1],[-614.2,-219.4],[-640.2,-231.4],[-662.9,-245.1],[-683.9,-260.7],[-706.1,-280.6],[-729.1,-305.9],[-744.2,-327.9],[-757.8,-352.1],[-791.5,-441.3],[-809.5,-480.4],[-818.6,-496.0],[-831.0,-507.6],[-847.3,-514.9],[-866.7,-518.5],[-890.0,-518.0],[-911.6,-514.9],[-932.7,-510.2],[-953.3,-501.8],[-970.1,-489.0],[-980.2,-472.8],[-984.1,-457.0],[-983.0,-437.0],[-978.4,-422.1],[-971.7,-407.1],[-960.3,-394.6],[-937.7,-373.5],[-909.5,-350.1],[-881.9,-326.1],[-846.9,-299.6],[-806.9,-272.5],[-766.0,-247.0],[-720.2,-225.2],[-679.3,-204.4],[-637.2,-188.4],[-569.0,-164.9],[-493.9,-135.7],[-403.0,-104.0],[-312.8,-75.6],[-250.4,-54.0],[-169.8,-23.3],[-151.3,-18.6],[-132.9,-18.1],[-113.5,-21.7],[-94.6,-27.0],[-60.5,-40.0],[-29.1,-55.7],[-2.8,-71.9],[24.4,-93.0],[75.3,-140.5],[145.0,-205.2],[164.4,-221.2],[178.2,-230.9],[190.8,-239.2],[199.7,-244.5],[204.6,-245.0],[211.0,-242.3],[226.7,-228.3],[238.0,-218.9],[247.2,-216.2],[255.9,-217.9],[266.1,-224.7],[282.9,-239.9],[301.9,-253.4],[323.0,-262.3],[348.7,-264.5],[372.8,-263.1],[398.2,-257.9],[423.6,-248.1],[445.1,-237.7],[472.2,-219.4],[496.5,-196.9],[521.4,-169.2]];
+const RAW=[[543.3,-153.2],[549.9,-145.7],[556.4,-138.1],[562.9,-130.6],[569.5,-123.0],[576.0,-115.4],[582.4,-107.8],[588.9,-100.1],[595.4,-92.5],[601.9,-84.9],[608.4,-77.3],[614.9,-69.7],[621.4,-62.1],[627.9,-54.5],[634.4,-46.9],[640.9,-39.3],[647.4,-31.7],[653.9,-24.1],[660.4,-16.5],[666.9,-8.9],[673.4,-1.3],[679.9,6.3],[686.4,13.9],[692.9,21.5],[699.4,29.1],[705.9,36.7],[712.4,44.3],[718.9,51.9],[725.4,59.5],[731.9,67.1],[738.4,74.8],[744.9,82.4],[751.3,90.0],[757.8,97.6],[764.3,105.2],[770.8,112.8],[777.3,120.5],[783.7,128.1],[790.2,135.7],[796.7,143.2],[803.2,151.0],[809.6,158.6],[816.1,166.2],[822.6,173.9],[829.0,181.5],[835.5,189.1],[841.9,196.8],[848.4,204.4],[854.8,212.1],[861.3,219.7],[867.7,227.2],[874.2,235.0],[880.6,242.7],[887.0,250.2],[893.5,258.0],[899.9,265.6],[906.3,273.2],[912.8,280.9],[919.3,288.6],[925.7,296.2],[932.2,303.8],[938.8,311.4],[945.3,318.9],[951.9,326.4],[958.5,334.0],[964.8,341.8],[970.7,349.8],[976.1,358.2],[980.8,367.0],[984.6,376.2],[987.4,385.9],[988.9,395.6],[989.1,405.6],[987.9,415.6],[985.8,425.4],[983.1,435.0],[980.2,444.6],[977.4,454.1],[974.4,463.6],[970.8,473.1],[966.2,482.0],[960.3,489.9],[953.1,496.6],[944.7,502.1],[935.6,506.1],[925.9,508.6],[915.9,509.6],[905.8,509.1],[896.2,506.8],[887.1,502.8],[879.1,497.0],[872.1,489.9],[866.0,481.9],[860.4,473.5],[855.2,465.1],[849.8,456.6],[844.3,448.2],[838.8,440.0],[833.2,431.6],[827.5,423.4],[822.0,415.1],[816.4,406.8],[810.9,398.5],[805.4,390.1],[799.9,381.6],[794.4,373.2],[788.8,365.1],[782.9,357.0],[776.7,349.2],[770.1,341.8],[762.7,335.1],[754.3,329.5],[745.2,325.1],[735.7,322.1],[726.0,320.2],[716.1,319.2],[706.1,318.8],[696.0,318.7],[686.0,318.4],[676.1,317.4],[666.5,315.0],[657.2,311.2],[648.6,306.0],[640.9,299.7],[634.2,292.2],[628.7,284.0],[624.6,274.9],[621.6,265.2],[619.0,255.6],[616.2,246.1],[613.2,236.6],[610.4,227.0],[607.7,217.2],[604.9,207.6],[601.5,198.2],[597.2,189.2],[591.8,181.0],[585.5,173.2],[578.4,166.1],[570.6,159.7],[562.2,154.4],[553.2,150.2],[543.7,147.2],[533.9,145.1],[524.0,144.0],[514.0,143.7],[504.0,143.8],[493.9,143.9],[483.9,143.8],[474.0,143.2],[464.2,141.7],[454.6,138.7],[445.5,134.6],[436.8,129.7],[428.7,123.8],[421.4,117.1],[414.8,109.5],[409.2,101.3],[404.6,92.4],[401.2,83.0],[398.9,73.2],[398.0,63.3],[398.6,53.4],[400.7,43.6],[403.7,34.0],[407.0,24.6],[410.3,15.2],[413.6,5.8],[416.9,-3.7],[420.2,-13.2],[423.4,-22.7],[426.1,-32.2],[427.6,-42.1],[427.9,-52.0],[426.8,-62.0],[424.6,-71.8],[421.2,-81.2],[416.7,-90.2],[411.2,-98.5],[404.8,-106.0],[397.5,-112.7],[389.3,-118.5],[380.6,-123.6],[371.7,-128.2],[362.8,-132.6],[353.7,-136.7],[344.4,-140.5],[335.1,-144.1],[325.7,-147.7],[316.2,-150.9],[306.6,-153.4],[296.8,-155.1],[286.9,-156.1],[276.9,-156.7],[266.8,-156.9],[256.8,-156.9],[246.8,-156.7],[236.9,-156.0],[226.9,-154.9],[217.1,-153.3],[207.4,-151.0],[198.0,-147.8],[188.8,-143.7],[179.7,-139.4],[170.6,-135.4],[161.6,-131.3],[152.6,-126.9],[143.7,-121.9],[135.3,-116.5],[127.3,-110.5],[119.6,-104.2],[112.4,-97.4],[105.3,-90.3],[98.6,-83.0],[92.0,-75.4],[85.6,-67.8],[79.2,-60.0],[72.9,-52.2],[66.6,-44.4],[60.4,-36.6],[54.1,-28.8],[47.9,-21.0],[41.7,-13.2],[35.4,-5.4],[29.2,2.4],[23.0,10.3],[16.7,18.1],[10.5,25.9],[4.0,33.6],[-2.8,41.1],[-10.6,46.9],[-20.0,49.6],[-30.1,50.6],[-40.1,51.3],[-50.0,52.3],[-59.9,53.3],[-69.9,54.3],[-79.8,55.3],[-89.8,56.3],[-99.8,57.2],[-109.7,58.1],[-119.7,59.1],[-129.6,60.2],[-139.5,61.2],[-149.6,61.6],[-159.4,60.0],[-167.6,54.8],[-172.4,46.3],[-174.9,36.6],[-177.0,26.8],[-179.1,17.0],[-181.3,7.2],[-183.5,-2.5],[-185.7,-12.3],[-187.9,-22.0],[-190.0,-31.8],[-192.2,-41.6],[-194.3,-51.3],[-196.3,-61.1],[-198.4,-70.9],[-200.5,-80.7],[-202.5,-90.5],[-204.5,-100.3],[-206.6,-110.1],[-208.6,-119.9],[-210.6,-129.7],[-212.7,-139.5],[-214.8,-149.2],[-216.8,-159.0],[-218.9,-168.8],[-221.0,-178.6],[-223.2,-188.4],[-225.3,-198.1],[-227.4,-207.9],[-229.2,-217.7],[-230.8,-227.6],[-232.0,-237.5],[-232.5,-247.5],[-231.8,-257.4],[-229.8,-267.3],[-227.0,-276.9],[-223.8,-286.4],[-220.2,-295.8],[-216.3,-304.9],[-212.3,-314.0],[-208.3,-323.3],[-204.5,-332.5],[-200.5,-341.6],[-196.3,-350.8],[-192.9,-360.1],[-191.6,-370.0],[-194.1,-379.6],[-200.8,-386.8],[-210.2,-389.4],[-219.9,-387.3],[-228.2,-381.9],[-234.8,-374.3],[-240.1,-365.9],[-244.6,-357.0],[-249.1,-348.1],[-253.9,-339.2],[-258.9,-330.6],[-264.2,-322.1],[-269.7,-313.8],[-275.2,-305.4],[-280.7,-297.0],[-286.1,-288.6],[-291.4,-280.1],[-296.5,-271.6],[-301.7,-263.0],[-307.4,-254.8],[-313.5,-246.9],[-320.0,-239.3],[-326.7,-231.8],[-333.6,-224.6],[-340.9,-217.8],[-348.6,-211.5],[-356.8,-205.7],[-365.3,-200.4],[-374.0,-195.6],[-383.0,-191.3],[-392.4,-187.9],[-402.1,-185.4],[-412.0,-184.2],[-421.9,-183.1],[-431.9,-182.0],[-441.8,-181.0],[-451.8,-180.4],[-461.8,-180.1],[-471.8,-180.2],[-481.8,-180.6],[-491.7,-181.4],[-501.7,-182.4],[-511.6,-183.8],[-521.5,-185.4],[-531.3,-187.3],[-541.1,-189.4],[-550.8,-191.8],[-560.4,-194.6],[-569.9,-197.5],[-579.4,-200.7],[-588.9,-203.9],[-598.4,-207.0],[-607.9,-210.1],[-617.3,-213.6],[-626.5,-217.4],[-635.6,-221.7],[-644.5,-226.2],[-653.2,-231.1],[-661.8,-236.2],[-670.2,-241.6],[-678.4,-247.3],[-686.5,-253.3],[-694.2,-259.6],[-701.7,-266.2],[-708.9,-273.1],[-715.8,-280.3],[-722.5,-287.8],[-728.8,-295.5],[-734.8,-303.5],[-740.5,-311.8],[-745.8,-320.2],[-750.8,-328.9],[-755.4,-337.8],[-759.7,-346.8],[-763.9,-355.9],[-768.0,-365.0],[-772.1,-374.1],[-776.2,-383.2],[-780.4,-392.3],[-784.5,-401.4],[-788.6,-410.5],[-792.8,-419.6],[-797.0,-428.8],[-801.1,-437.8],[-805.2,-447.0],[-809.3,-456.1],[-813.5,-465.2],[-817.9,-474.2],[-823.2,-482.6],[-830.0,-489.9],[-837.8,-496.1],[-846.4,-501.3],[-855.5,-505.3],[-865.1,-508.0],[-875.0,-509.3],[-885.0,-509.6],[-895.0,-509.1],[-904.9,-508.2],[-914.8,-506.8],[-924.6,-504.8],[-934.3,-502.3],[-943.8,-499.3],[-953.1,-495.6],[-962.1,-491.1],[-970.2,-485.4],[-976.7,-477.9],[-981.7,-469.2],[-985.7,-459.9],[-988.2,-450.3],[-989.1,-440.4],[-988.5,-430.4],[-986.6,-420.6],[-983.5,-411.1],[-979.3,-402.1],[-974.2,-393.5],[-968.3,-385.4],[-961.8,-377.8],[-954.8,-370.6],[-947.5,-363.9],[-939.9,-357.4],[-932.2,-351.0],[-924.4,-344.8],[-916.6,-338.4],[-908.8,-332.2],[-900.9,-326.0],[-893.0,-319.9],[-884.9,-314.0],[-876.7,-308.3],[-868.5,-302.8],[-860.1,-297.1],[-851.8,-291.6],[-843.4,-286.2],[-835.0,-280.8],[-826.5,-275.5],[-818.0,-270.2],[-809.5,-265.0],[-800.9,-259.8],[-792.3,-254.7],[-783.7,-249.7],[-775.0,-244.7],[-766.2,-239.9],[-757.4,-235.1],[-748.6,-230.4],[-739.7,-225.9],[-730.7,-221.5],[-721.7,-217.2],[-712.6,-212.9],[-703.5,-208.8],[-694.4,-204.7],[-685.2,-200.7],[-676.1,-196.6],[-666.9,-192.6],[-657.7,-188.7],[-648.6,-184.7],[-639.4,-180.8],[-630.0,-177.2],[-620.6,-173.9],[-611.1,-170.8],[-601.6,-167.7],[-592.1,-164.6],[-582.5,-161.5],[-573.0,-158.4],[-563.5,-155.3],[-554.0,-152.3],[-544.5,-149.2],[-535.0,-146.1],[-525.5,-143.0],[-516.0,-139.8],[-506.5,-136.7],[-497.0,-133.5],[-487.5,-130.4],[-478.0,-127.1],[-468.6,-123.9],[-459.1,-120.6],[-449.7,-117.4],[-440.2,-114.1],[-430.8,-110.8],[-421.3,-107.5],[-411.9,-104.2],[-402.4,-100.9],[-393.0,-97.7],[-383.5,-94.4],[-374.0,-91.2],[-364.6,-88.0],[-355.1,-84.8],[-345.6,-81.5],[-336.2,-78.3],[-326.7,-75.1],[-317.3,-71.8],[-307.8,-68.6],[-298.3,-65.3],[-288.9,-62.0],[-279.4,-58.7],[-270.0,-55.5],[-260.5,-52.2],[-251.1,-49.0],[-241.6,-45.8],[-232.1,-42.7],[-222.6,-39.6],[-213.0,-36.6],[-203.5,-33.6],[-193.9,-30.6],[-184.4,-27.6],[-174.9,-24.6],[-165.2,-21.9],[-155.4,-19.9],[-145.5,-19.0],[-135.5,-19.3],[-125.7,-20.8],[-116.0,-23.3],[-106.5,-26.3],[-96.9,-29.6],[-87.5,-32.8],[-78.1,-36.1],[-68.8,-39.8],[-59.7,-43.9],[-50.6,-48.1],[-41.6,-52.4],[-32.8,-57.2],[-24.4,-62.5],[-16.2,-68.3],[-8.0,-74.0],[0.3,-79.7],[8.3,-85.7],[15.9,-92.1],[23.4,-98.7],[30.8,-105.4],[38.2,-112.2],[45.5,-119.1],[52.8,-126.0],[60.0,-132.9],[67.2,-139.8],[74.4,-146.7],[81.6,-153.7],[88.8,-160.6],[96.1,-167.5],[103.3,-174.3],[110.6,-181.2],[117.8,-188.1],[125.1,-195.1],[132.3,-202.0],[139.6,-208.8],[147.0,-215.6],[154.5,-222.1],[162.2,-228.4],[170.0,-234.6],[177.9,-241.0],[186.1,-246.8],[195.4,-249.8],[204.8,-247.9],[213.5,-242.7],[220.9,-236.0],[228.4,-229.3],[237.0,-224.3],[246.7,-223.3],[255.8,-226.6],[263.7,-232.8],[271.1,-239.8],[278.5,-246.5],[286.2,-252.8],[294.3,-258.5],[303.0,-263.5],[312.1,-267.8],[321.5,-271.0],[331.3,-273.3],[341.2,-274.4],[351.1,-274.4],[361.1,-273.3],[371.0,-271.8],[380.8,-270.2],[390.7,-268.4],[400.4,-266.2],[410.1,-263.5],[419.4,-260.0],[428.4,-255.6],[437.1,-250.8],[445.7,-245.7],[454.1,-240.2],[462.3,-234.5],[470.2,-228.4],[477.9,-222.1],[485.4,-215.4],[492.7,-208.5],[499.7,-201.4],[506.5,-194.2],[513.3,-186.8],[520.1,-179.4],[526.8,-172.0],[533.4,-164.5]];
+const HWR=[7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.3,7.4,7.4,7.4,7.4,7.4,7.4,7.4,7.4,7.3,7.3,7.2,7.1,7.1,7.0,6.9,6.9,6.8,6.7,6.7,6.6,6.5,6.5,6.4,6.3,6.3,6.2,6.1,6.1,6.0,5.9,5.9,5.8,5.7,5.7,5.6,5.5,5.4,5.2,4.9,4.8,4.6,4.6,4.6,4.6,4.7,4.6,4.6,4.7,4.7,4.7,4.6,4.6,4.6,4.8,4.9,5.0,4.9,5.0,5.0,4.9,4.9,4.9,4.8,4.8,4.7,4.6,4.5,4.5,4.5,4.5,4.5,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.7,4.6,4.6,4.7,4.6,4.6,4.7,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.5,4.5,4.4,4.4,4.5,4.5,4.6,4.6,4.6,4.6,4.6,4.7,4.7,4.6,4.6,4.6,4.5,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.5,4.5,4.6,4.7,4.7,4.7,4.6,4.7,4.7,4.6,4.6,4.6,4.5,4.6,4.6,4.5,4.5,4.5,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.7,4.7,4.7,4.7,4.7,4.7,4.7,4.7,4.6,4.6,4.7,4.7,4.7,4.6,4.5,4.5,4.5,4.4,4.6,4.6,4.5,4.5,4.5,4.5,4.4,4.4,4.4,4.4,4.4,4.4,4.4,4.4,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.6,4.4,4.3,4.1,4.1,4.1,4.1,4.1,4.1,4.1,4.1,4.1,4.1,4.1,4.2,4.2,4.2,4.2,4.5,4.9,5.0,5.0,4.9,4.9,4.9,4.9,4.9,4.9,4.9,4.9,4.9,4.9,4.9,5.2,5.8,5.4,4.9,4.5,4.5,4.5,4.5,4.5,4.4,4.5,4.4,4.3,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.1,4.1,4.1,4.1,4.1,4.1,4.1,4.0,4.0,4.0,3.9,3.9,4.0,4.0,4.1,4.1,4.1,4.2,4.3,4.4,4.6,4.7,4.8,4.9,5.0,5.2,5.6,6.1,6.5,6.8,6.9,6.8,7.0,6.6,6.2,5.8,5.5,5.1,4.9,4.7,4.5,4.3,4.3,4.3,4.4,4.4,4.4,4.4,4.4,4.4,4.4,4.4,4.3,4.3,4.4,4.5,4.6,4.8,4.9,5.0,5.1,5.2,5.3,5.2,5.1,5.1,5.1,5.2,5.2,5.1,5.1,5.0,5.0,5.0,5.0,5.0,5.0,5.0,4.9,4.7,4.6,4.5,4.4,4.3,4.3,4.2,4.3,4.4,4.5,4.5,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.5,4.5,4.5,4.5,4.5,4.6,4.6,4.6,4.6,4.5,4.5,4.5,4.5,4.4,4.4,4.4,4.5,4.5,4.5,4.4,4.5,4.5,4.5,4.5,4.5,4.5,4.6,4.5,4.5,4.4,4.6,4.8,5.0,5.1,5.3,5.3,5.2,5.1,5.0,4.9,4.8,4.7,4.7,4.7,4.7,4.6,4.4,4.3,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.4,4.6,4.7,4.6,4.5,4.4,4.3,4.3,4.3,4.3,4.2,4.2,4.2,4.2,4.2,4.2,4.3,4.4,4.5,4.5,4.4,4.3,4.2,4.3,4.3,4.4,4.4,4.4,4.3,4.3,4.2,4.2,4.2,4.2,4.2,4.3,4.3,4.3,4.3,4.3,4.4,4.4,4.4,4.3,4.3,4.3,4.3,4.3,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.3,4.3,4.3,4.3,4.3,4.3,4.3,4.4,4.4,4.4,4.4,4.4,4.3,4.3,4.2,4.2,4.1,4.2,4.3,4.4,4.5,4.5,4.5,4.5,4.6,4.6,4.6,4.5,4.6,4.6,4.6,4.5,4.5,4.5,4.6,4.6,4.5,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.6,4.5,4.4,4.4,4.4,4.3,4.4,4.6,4.6,4.6,4.6,4.6,4.5,4.6,4.6,4.6,4.6,4.7,4.7,4.8,5.0,5.7,6.0,6.1,6.0,5.9,5.4,4.8,4.7,4.8,5.0,5.3,5.6,5.9,6.4,6.8,7.1,7.4,7.5,7.6,7.7,7.6,7.5,7.5,7.4,7.4];
+const SH=235; // 以前の版の距離表は起点が235m先だったので、その差
 const LEN=5807, N=2904, DS=LEN/N;                     // 約2m刻み
 const wrap=i=>((i%N)+N)%N;
 // Catmull-Rom(向心)で補間して細かく並べる
@@ -122,13 +125,7 @@ function gauss(arr,sig){const R=Math.ceil(sig*3),w=[];let W=0;for(let j=-R;j<=R;
 let [P]=resample(fine);
 const smooth=(Q,sig)=>{const X=gauss(Q.map(p=>p[0]),sig),Z=gauss(Q.map(p=>p[1]),sig);return X.map((x,i)=>[x,Z[i]]);};
 const curv=Q=>Q.map((p,i)=>{const a=Q[wrap(i-4)],b=Q[wrap(i+4)];const h1=Math.atan2(p[1]-a[1],p[0]-a[0]),h2=Math.atan2(b[1]-p[1],b[0]-p[0]);return Math.abs(Math.atan2(Math.sin(h2-h1),Math.cos(h2-h1)))/(4*DS);});
-{ // きついコーナーは形を残し、緩いところは測量の粗さを均す
-  const A=smooth(P,4.2),B=smooth(P,13),k=curv(A);
-  let w=k.map((_,i)=>{let m=0;for(let j=-16;j<=16;j++)m=Math.max(m,k[wrap(i+j)]);return Math.min(1,Math.max(0,(m-1/75)/(1/40-1/75)));});
-  w=w.map((x,i)=>{const s=i*DS;return (s>2120&&s<2330)||(s>2560&&s<2800)||(s>5040&&s<5270)?x:x*(s>500&&s<700?.7:s>3480&&s<3700?.5:.12);});w=gauss(w,9);
-  P=resample(A.map((p,i)=>[p[0]*w[i]+B[i][0]*(1-w[i]),p[1]*w[i]+B[i][1]*(1-w[i])]))[0];
-  P=resample(smooth(P,2))[0];
-}
+P=resample(smooth(P,3.2))[0]; // 元データが平滑化済みなので軽くならすだけ
 const scale=LEN/resample(P)[1];
 const px=P.map(p=>p[0]*scale),pz=P.map(p=>p[1]*scale);
 const psi=new Float64Array(N);
@@ -141,18 +138,18 @@ const tx=[],tz=[];for(let i=0;i<N;i++){tx.push(Math.sin(psi[i]));tz.push(-Math.c
 // 右向き法線 n = (-tz, tx)
 const S=s=>wrap(Math.round(s/DS));
 // 立体交差: s=2321付近が下、s=4691付近が上(橋)
-let UND=0,OVR=0;{let b=1e9;for(let i=S(2150);i<S(2500);i++)for(let j=S(4500);j<S(4850);j++){const d=Math.hypot(px[i]-px[j],pz[i]-pz[j]);if(d<b){b=d;UND=i;OVR=j;}}}
+let UND=0,OVR=0;{let b=1e9;for(let i=S(2150+SH);i<S(2500+SH);i++)for(let j=S(4500+SH);j<S(4850+SH);j++){const d=Math.hypot(px[i]-px[j],pz[i]-pz[j]);if(d<b){b=d;UND=i;OVR=j;}}}
 // 高低(近似, m)
 const EL=[[0,43.5],[150,40.3],[300,35],[430,30.2],[560,28.2],[700,28],[800,29.4],[900,32],[1050,36.5],[1200,42],[1330,47.5],[1450,53.5],[1550,58.6],[1640,61.8],[1750,63.2],[1860,63],[1980,60.8],[2070,57.3],[2170,53],[2250,51],[2320,50.6],[2400,51.8],[2510,55.2],[2620,60],[2720,62.8],[2900,65.2],[3150,67.6],[3400,68.6],[3560,68],[3700,65.8],[3850,60.8],[4000,55.6],[4130,52.8],[4280,52],[4430,53.4],[4570,57],[4691,59],[4790,59.2],[4950,57.6],[5100,56.2],[5200,54.6],[5320,51.2],[5450,47.9],[5600,45.8]];
-let py=[];for(let i=0;i<N;i++){const s=i*DS;let k=0;while(k<EL.length-1&&EL[k+1][0]<=s)k++;const a=EL[k],b=EL[k+1]||[LEN,EL[0][1]];const f=(s-a[0])/(b[0]-a[0]);py.push(a[1]+(b[1]-a[1])*f);}
+let py=[];for(let i=0;i<N;i++){const s=(i*DS-SH+LEN)%LEN;let k=0;while(k<EL.length-1&&EL[k+1][0]<=s)k++;const a=EL[k],b=EL[k+1]||[LEN,EL[0][1]];const f=(s-a[0])/(b[0]-a[0]);py.push(a[1]+(b[1]-a[1])*f);}
 py=gauss(py,15);
 const grade=py.map((_,i)=>(py[wrap(i+2)]-py[wrap(i-2)])/(4*DS));
 const vcur=gauss(grade.map((_,i)=>(grade[wrap(i+2)]-grade[wrap(i-2)])/(4*DS)),4);
 const cdist=(i,j)=>{const d=Math.abs(i-j);return Math.min(d,N-d);};
-let hw=py.map((_,i)=>{const s=i*DS;return s<430||s>5480?7.2:(s>3860&&s<4650?6.2:5.8);});hw=gauss(hw,14);
+let hw=py.map((_,i)=>{const f=i/N*HWR.length,k=Math.floor(f),t=f-k;return Math.max(5.1,HWR[k]*(1-t)+HWR[(k+1)%HWR.length]*t+.5);});hw=gauss(hw,14);
 // 両脇(0=左,1=右)の壁までの幅と路面
 const wall=[[],[]],kind=[[],[]],free=[[],[]];
-const inS=(i,a,b)=>{const s=i*DS;return a<=b?(s>=a&&s<=b):(s>=a||s<=b);};
+const inS=(i,a,b)=>{const s=(i*DS-SH+LEN)%LEN;return a<=b?(s>=a&&s<=b):(s>=a||s<=b);};
 for(let q=0;q<2;q++){
   const sg=q?1:-1;let W=[];
   for(let i=0;i<N;i++){
@@ -205,7 +202,8 @@ const lerpA=(A,i,f)=>f>=0?A[i]*(1-f)+A[wrap(i+1)]*f:A[i]*(1+f)-A[wrap(i-1)]*f;
 function surface(i,d){const a=Math.abs(d),q=d>0?1:0,h=hw[i];if(a<=h)return 'road';if(kerb[q][i]&&a<h+1.3)return 'kerb';
   const k=kind[q][i];if(k==='gravel'&&a<h+4)return 'grass';return k;}
 const CORNERS=[[430,'1コーナー'],[545,'2コーナー'],[820,'S字'],[1236,'逆バンク'],[1460,'ダンロップ'],[2030,'デグナー1'],[2190,'デグナー2'],[2640,'ヘアピン'],[2910,'200R'],[3510,'スプーン'],[4690,'130R'],[5110,'シケイン'],[5250,'最終コーナー']];
-const ZONES=[[5520,395],[3880,4640]];               // ストレートモード区間
+const ZONES=[[5760,625],[4115,4880]];               // ストレートモード区間
+for(const c of CORNERS)c[0]+=SH;
 const inZone=s=>ZONES.some(([a,b])=>a<b?(s>=a&&s<=b):(s>=a||s<=b));
 return {N,DS,LEN,px,pz,py,psi,tx,tz,kap,grade,vcur,hw,wall,kind,kerb,line,lx,lz,lk,locate,lerpA,surface,wrap,S,UND,OVR,CORNERS,ZONES,inZone,cdist,ang,free};
 })();
@@ -214,7 +212,7 @@ return {N,DS,LEN,px,pz,py,psi,tx,tz,kap,grade,vcur,hw,wall,kind,kerb,line,lx,lz,
 // 車の運動。平面の2輪モデル + 速度で増えるダウンフォース + 2026年型の電動エネルギー管理
 const G=9.81,RHO=1.2;
 const HILL={k:1.5}; // 坂の効き。1が実際の物理
-const CAR={m:775,Iz:900,L:3.4,a:1.84,b:1.56,h:.29,mu:1.8,cla:4.5,cda:1.32,claS:2.1,cdaS:.88,ice:400e3,mguk:350e3,batt:4e6,harvest:8.5e6,peakA:.105,kgf:380,maxKgf:140,
+const CAR={m:775,Iz:1150,L:3.4,a:1.84,b:1.56,h:.29,mu:1.95,cla:4.5,cda:1.32,claS:2.1,cdaS:.88,ice:400e3,mguk:350e3,batt:4e6,harvest:8.5e6,peakA:.105,kgf:380,maxKgf:140,
  gears:[95,135,172,208,245,282,318,356]}; // 各ギヤの吹け切り速度 km/h
 const clamp=(x,a,b)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t;
 const MAPS=[{n:'充電',dep:0,clip:1},{n:'標準',dep:.6,clip:0},{n:'攻め',dep:1,clip:0}];
@@ -277,10 +275,13 @@ function stepCar(c,inp,dt,opt){
   const pw=clamp(1-Math.pow(Math.max(0,.74-rr)*1.25,1.6),.25,1)*(rr>1.01?0:1)*(c.shift>0?.25:1);
   let Fd=thr*(CAR.ice*pw)/Math.max(v,12)+(e>0||c.clip?e/Math.max(v,12):0);Fd=Math.min(Fd*.95,17000);
   if(thr<.05&&kg<=4&&v>2)Fd=-(700+(e<0?-e/Math.max(v,15):0));
-  // ---- 操舵: 入力=前輪のすべり角。手を離すとタイヤが進行方向へ戻る ----
+  // ---- 操舵: 入力は「使える横グリップの何割を出すか」。
+  // タイヤの力は小さな切れ角で急に立ち上がるので、逆算して入力と横Gを比例させる。
+  // さらに操舵系とタイヤの遅れ(速いほど大きい)を入れ、切ってから車が向きを変えるまでの間を持たせる
   const vv=Math.max(v,3),al=Math.atan2(c.vy+CAR.a*c.r,vv);
   const pull=(D.fr-D.fl)*.018*clamp(v/50,0,1)+c.noise[2]*tot*.012*clamp(v/50,0,1);
-  c.steer=inp.steer;c.delta=clamp(al+inp.steer*CAR.peakA*1.06+pull,-.42,.42);
+  const tau=mix(.045,.085,clamp((v-15)/55,0,1));c.sl=(c.sl||0)+(inp.steer-(c.sl||0))*Math.min(1,dt/tau);c.steer=inp.steer;
+  const sx=Math.min(1,Math.abs(c.sl)),slip=Math.tan(Math.asin(sx*.985)/1.5)/16.5+Math.max(0,sx-.94)*.35;c.delta=clamp(al+Math.sign(c.sl)*slip+pull,-.42,.42);
   const af=c.delta-al,ar=-Math.atan2(c.vy-CAR.b*c.r,vv);
   const curve=x=>Math.sin(1.5*Math.atan(16.5*x));
   bf=Math.min(bf,cf);br=Math.min(br,cr);
@@ -299,7 +300,7 @@ function stepCar(c,inp,dt,opt){
   c.vx+=(ax+c.vy*c.r)*dt;c.vy+=(ay-c.vx*c.r)*dt;
   // 片輪だけ芝・砂利に落ちると、左右の抵抗と制動の差で車が巻き込まれる
   const dS=k=>SURF[k][1]+SURF[k][2]*v,split=((dS(sR)-dS(sL))*CAR.m*.5+(SURF[sL][0]-SURF[sR][0])*(bf+br)*.5)*.8;
-  c.r+=((CAR.a*Fyf-CAR.b*Fyr+split)/CAR.Iz-c.r*.9+c.noise[2]*tot*.35*clamp(v/60,0,1))*dt;
+  c.r+=((CAR.a*Fyf-CAR.b*Fyr+split)/CAR.Iz-c.r*(.9+v*.022)+c.noise[2]*tot*.35*clamp(v/60,0,1))*dt;
   if(low<1){const kr=v*Math.tan(c.steer*.36)/CAR.L;c.r=mix(kr,c.r,low);c.vy=mix(kr*CAR.b*.5,c.vy,low);}
   if(c.vx<0)c.vx=inp.rev?Math.max(c.vx,-4):0;
   if(inp.rev&&v<.5)c.vx=-4;
@@ -331,11 +332,12 @@ function stepCar(c,inp,dt,opt){
 // 壁の種類ごとの つぶれ代(車体+壁, m) と跳ね返り。
 // 2026年3月の鈴鹿スプーンの事故(進入約300km/h、壁の手前で約200km/hという報道、記録50G)と
 // 同じ場所・同じくらいの速度で当てたとき約50Gになるよう合わせた値。実測の変形量ではない
-function barrier(i,q){const T=TRACK,s=T.wrap(i)*T.DS;if(T.kind[q][T.wrap(i)]==='gravel')return {s:2.2,e:.10,tyre:true};if(q&&(s>5560||s<330)||T.cdist(T.wrap(i),T.OVR)<24)return {s:.85,e:.16};return {s:1.35,e:.2};}
+function barrier(i,q){const T=TRACK,s=(T.wrap(i)*T.DS-235+T.LEN)%T.LEN;if(T.kind[q][T.wrap(i)]==='gravel')return {s:2.2,e:.10,tyre:true};if(q&&(s>5560||s<330)||T.cdist(T.wrap(i),T.OVR)<24)return {s:.85,e:.16};return {s:1.35,e:.2};}
 const impactG=(vn,B)=>vn*vn/(2*B.s)*1.6/9.81;
 // sev: 衝撃の強さ。1.5未満=擦り傷、2.8未満=部品が飛ぶ、それ以上=修復不能
 function damage(c,sev,side,nose){const D=c.dmg,add=(n,x)=>D[n]=clamp(D[n]+x,0,1),a=side>0?'fr':'fl',b=side>0?'fl':'fr';
-  if(sev<1.5){add(nose?a:'rear',.12);add('floor',.05);}
+  if(sev<.6){add(nose?a:'rear',.035);add('floor',.012);}
+  else if(sev<1.5){add(nose?a:'rear',.12);add('floor',.05);}
   else if(sev<2.8){if(nose){D[a]=1;add(b,.3);}else add('rear',.7);add('floor',.5);}
   else{c.out=true;D[a]=1;D[b]=Math.max(D[b],sev>6?1:.7);D.floor=1;D.rear=1;}
   c.ev={sev,side,nose,out:c.out};}
@@ -357,7 +359,7 @@ function speedProfile(k=1){const T=TRACK,n=T.N,v=new Float64Array(n);
 function autopilot(c,prof,k=1){const T=TRACK,v=Math.max(3,c.vx),la=Math.round((5+v*.24)/T.DS),j=T.wrap(c.loc.i+la);
   const dx=T.lx[j]-c.x,dz=T.lz[j]-c.z,D=Math.hypot(dx,dz),al=T.ang(Math.atan2(dx,-dz)-Math.atan2(Math.sin(c.psi)*c.vx+Math.cos(c.psi)*c.vy,Math.cos(c.psi)*c.vx-Math.sin(c.psi)*c.vy));
   const kd=2*Math.sin(al)/D,x=clamp(kd*v*v/(latMax(v,mix(CAR.cla,CAR.claS,c.sm))*.97),-.98,.98);
-  const st=v<10?clamp(kd*CAR.L/.34,-1,1):clamp(Math.tan(Math.asin(x)/1.5)/1.732,-1,1);
+  const st=v<10?clamp(kd*CAR.L/.34,-1,1):clamp(x*1.04,-1,1);
   const vt=prof[T.wrap(c.loc.i+Math.round(v*.12/T.DS))]*k,e=vt-c.vx;
   return {steer:st,thr:e>-.3?clamp(.25+e*.6,0,1):0,kgf:e<-.8?clamp(-e*28,0,c.idealKgf*.95):0,boost:false,sm:T.inZone(c.loc.s)};}
 
@@ -415,6 +417,7 @@ function buildSky(renderer){
   const pm=new THREE.PMREMGenerator(renderer);const env=pm.fromEquirectangular(rt.texture).texture;return {bg:rt.texture,env};}
 const STANDS=[ // s開始, s終了, 側(0左/1右), 壁からの距離, 段数, 屋根
  [5585,5807+255,0,5,30,1],[455,790,0,6,17,0],[905,1040,0,5,11,0],[1130,1330,0,5,12,0],[2590,2760,1,6,14,0],[3560,3720,1,7,10,0],[4730,4850,1,6,8,0],[5030,5170,0,5,16,0],[5262,5500,0,6,18,0]];
+for(const s of STANDS){s[0]+=235;s[1]+=235;}
 function buildWorld(scene,renderer,hi){
   const T=TRACK,N=T.N,sky=buildSky(renderer);scene.background=sky.bg;scene.environment=sky.env;scene.fog=new THREE.FogExp2(0xaebcc8,.00062);
   const std=o=>new THREE.MeshStandardMaterial({roughness:.9,metalness:0,envMapIntensity:.55,...o});
@@ -422,7 +425,7 @@ function buildWorld(scene,renderer,hi){
   const asph=noiseTex(1024,'112,114,119',46,9000,(g,w,h)=>{for(let i=0;i<14;i++){g.strokeStyle=`rgba(20,20,22,${.05+rnd()*.12})`;g.lineWidth=1+rnd()*2;const x=rnd()*w;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+20,h*.3,x-20,h*.7,x,h);g.stroke();}});
   const roadM=std({map:asph,vertexColors:true,roughness:.78,envMapIntensity:.5});
   const cols=[];for(let k=0;k<=20;k++)cols.push(k/10-1);
-  scene.add(strip(0,N,1,i0=>{const i=T.wrap(i0),w=T.hw[i],s=i0*T.DS,brk=[[380,470],[2590,2675],[3490,3570],[5060,5160],[2150,2220],[540,585]].some(([a,b])=>s>a&&s<b)?.10:0;
+  scene.add(strip(0,N,1,i0=>{const i=T.wrap(i0),w=T.hw[i],s=(i0*T.DS-235+T.LEN)%T.LEN,brk=[[380,470],[2590,2675],[3490,3570],[5060,5160],[2150,2220],[540,585]].some(([a,b])=>s>a&&s<b)?.10:0;
     return cols.map(k=>{const d=k*w,q=d-T.line[i],rub=Math.exp(-q*q/3.2)*(.24+brk)+Math.exp(-((Math.abs(q)-.8)**2)/.06)*(.05+brk*.6);
       const e=.74-rub+.05*Math.sin(s*.021)*Math.sin(s*.0043+2),dust=Math.max(0,Math.abs(k)-.8)*.25;return [...tp(i,d),d/5,s/5,e+dust,e+dust*.9,e*1.01+dust*.7];});},roadM));
   // 白線
@@ -439,7 +442,7 @@ function buildWorld(scene,renderer,hi){
   const grassT=noiseTex(1024,'104,114,68',50,16000,(g,w,h)=>{for(let i=0;i<24000;i++){g.strokeStyle=`rgba(${66+rnd()*74},${84+rnd()*62},${34+rnd()*44},.5)`;g.lineWidth=1;const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-.5)*7,y-3-rnd()*7);g.stroke();}});
   const gravT=noiseTex(512,'176,160,132',70,12000,(g,w,h)=>{for(let i=0;i<5000;i++){const v=110+rnd()*110;g.fillStyle=`rgb(${v},${v*.93},${v*.79})`;g.beginPath();g.ellipse(rnd()*w,rnd()*h,1+rnd()*2.6,1+rnd()*1.8,rnd()*3,0,7);g.fill();}});
   const grassM=std({map:grassT,vertexColors:true,roughness:1,envMapIntensity:.35}),gravM=std({map:gravT,roughness:1,envMapIntensity:.4,polygonOffset:true,polygonOffsetFactor:-1}),tarM=std({map:asph,color:0xb9bcc2,polygonOffset:true,polygonOffsetFactor:-1});
-  const pit=i=>T.wrap(i)*T.DS>5560||T.wrap(i)*T.DS<330;
+  const pit=i=>{const s=(T.wrap(i)*T.DS-235+T.LEN)%T.LEN;return s>5560||s<330;};
   const ext=(i,q)=>{const j=T.wrap(i);if(T.cdist(j,T.OVR)<26)return .3;const room=T.free[q][j]/2-T.hw[j]-T.wall[q][j]-.5;if(pit(i)&&q)return 46;return Math.max(.3,Math.min(2.5,room));};
   for(const q of [0,1]){const sg=q?1:-1,fl=r=>sg<0?r.reverse():r;
     scene.add(strip(0,N,1,i=>{const j=T.wrap(i),w=T.hw[j],W=T.wall[q][j]+ext(i,q);return fl([0,.12,.3,.55,.8,1].map((f,k)=>{const d=w-.03+f*W,m=.82+.16*Math.sin(i*.13+k*2.1)*Math.sin(i*.031+k),z=Math.floor(i/6)%2?.05:0;return [...tp(i,d*sg,k?-.03:-.004),d/3,i*T.DS/3,m+z,m+z,m];}));},grassM));
@@ -498,7 +501,7 @@ function buildWorld(scene,renderer,hi){
       for(let i=i0;i<=i1;i+=8){const p=tp(i,(D(i)+dep-.6)*sg,ht/2+3),m=new THREE.Mesh(new THREE.BoxGeometry(.4,ht+8,.4),mtl);m.position.set(...p);scene.add(m);}}}
   // --- ピットビル ---
   const garT=canvasTex(512,256,(g,w,h)=>{g.fillStyle='#e6e9ea';g.fillRect(0,0,w,h);g.fillStyle='#16242c';g.fillRect(0,14,w,64);g.fillStyle='rgba(150,190,210,.55)';for(let k=0;k<8;k++)g.fillRect(k*64+4,18,56,56);g.fillStyle='#0c3a4a';g.fillRect(0,92,w,30);g.fillStyle='#fff';g.font='700 22px sans-serif';for(let k=0;k<4;k++)g.fillText('PIT '+(k+1),k*128+38,115);for(let k=0;k<4;k++){g.fillStyle='#22282d';g.fillRect(k*128+8,132,112,124);const s=g.createLinearGradient(0,132,0,256);s.addColorStop(0,'#fff6dc');s.addColorStop(.3,'#6d7276');s.addColorStop(1,'#2a2e33');g.fillStyle=s;g.fillRect(k*128+14,138,100,118);g.fillStyle='rgba(20,20,24,.7)';g.fillRect(k*128+30,196,68,34);}});
-  {const a=-105,b=125,D=22,gm=std({map:garT,roughness:.4,envMapIntensity:1,side:THREE.DoubleSide});
+  {const a=12,b=242,D=22,gm=std({map:garT,roughness:.4,envMapIntensity:1,side:THREE.DoubleSide});
    scene.add(strip(a,b,2,i=>[[...tp(i,D+7,0),-i*T.DS/24,0],[...tp(i,D+7,10.5),-i*T.DS/24,1]],gm,{cast:true}));scene.add(strip(a,b,2,i=>[tp(i,D+4,10.5),tp(i,D+22,10.9)],roofM,{cast:true}));
    for(const e of [a,b])scene.add(strip(0,1,1,z=>[tp(e,D+7+z*14,0),tp(e,D+7+z*14,10.5)],std({color:0xd5d8d8,side:THREE.DoubleSide}),{cast:true}));}
   // --- スタートのゲート ---
@@ -510,12 +513,12 @@ function buildWorld(scene,renderer,hi){
   // --- 距離看板・ストレートモード看板 ---
   const sign=(s,q,txt,bg,fg,w=1.1,h=1.1)=>{const i=T.S(s),sg=q?1:-1,d=(T.hw[i]+Math.min(T.wall[q][i]-.5,4.2))*sg,t=canvasTex(256,Math.round(256*h/w),(g,W,H)=>{g.fillStyle=bg;g.fillRect(0,0,W,H);g.fillStyle=fg;g.font=`800 ${H*.6}px "Saira Condensed",Arial,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(txt,W/2,H*.54,W*.88);},false);
     const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),std({map:t,side:THREE.DoubleSide,roughness:.5}));o.position.set(...tp(i,d,h/2+.55));o.rotation.y=-T.psi[i];o.castShadow=true;scene.add(o);box(.07,1.2,.07,mtl,tp(i,d,.5));};
-  for(const [s,q] of [[455,0],[2650,1],[3560,1],[5140,0],[2205,0]])for(const m of [150,100,50])sign(s-m,q,String(m),'#f4f4f0','#14181c');
+  for(const [s,q] of [[690,0],[2885,1],[3795,1],[5375,0],[2440,0]])for(const m of [150,100,50])sign(s-m,q,String(m),'#f4f4f0','#14181c');
   for(const [a] of T.ZONES)sign(a,0,'SM 開','#14694c','#fff',1.8,.9);for(const [,b] of T.ZONES)sign(b,0,'SM 閉','#7a1f1f','#fff',1.8,.9);
   // --- 観覧車(遊園地の目印) ---
   const wheelG=new THREE.Group();{const R=22,m=std({color:0xf2f4f5,roughness:.5}),tor=new THREE.TorusGeometry(R,.35,6,48);for(const z of [-1.2,1.2]){const o=new THREE.Mesh(tor,m);o.position.z=z;wheelG.add(o);}
    const pal=[0xff5a3c,0xf3d330,0x2b8fb8,0x3aa572,0xe06aa0];for(let k=0;k<16;k++){const a=k/16*6.283,sp=new THREE.Mesh(new THREE.BoxGeometry(R*2,.14,.14),m);sp.rotation.z=a/2;if(k<16)wheelG.add(sp);const g=new THREE.Mesh(new THREE.SphereGeometry(1.7,10,8),std({color:pal[k%5],roughness:.35}));g.position.set(Math.cos(a)*R,Math.sin(a)*R,0);wheelG.add(g);}
-   const p=tp(T.S(5215),-150),y=HT(p[0],p[2]);wheelG.position.set(p[0],y+28,p[2]);wheelG.rotation.y=.9;scene.add(wheelG);
+   const p=tp(T.S(5450),-150),y=HT(p[0],p[2]);wheelG.position.set(p[0],y+28,p[2]);wheelG.rotation.y=.9;scene.add(wheelG);
    for(const d of [-1,1]){const l=new THREE.Mesh(new THREE.BoxGeometry(1,32,1),m);l.position.set(p[0]+Math.cos(.9)*7*d,y+13,p[2]-Math.sin(.9)*7*d);l.rotation.set(0,.9,d*.25);scene.add(l);}}
   // --- 樹木 ---
   const treeT=v=>canvasTex(512,512,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='#4b4034';g.lineCap='round';const br=(x,y,a,l,t)=>{g.lineWidth=t;const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();if(l>16)for(let k=0;k<3;k++)br(X,Y,a+(rnd()-.5)*1.5,l*.68,t*.62);};if(!v)br(w/2,h,-1.57,h*.24,13);else{g.lineWidth=10;g.beginPath();g.moveTo(w/2,h);g.lineTo(w/2,h*.2);g.stroke();}
@@ -854,8 +857,8 @@ function readInput(dt){
     const now=g.buttons.map(b=>b.pressed),hit=i=>now[i]&&!pb[i];if(g.mapping==='standard'||!axes.steer){if(hit(2))act('ot');if(hit(3))act('sm');if(hit(1))act('map');if(hit(9))act('menu');if(hit(8))act('reset');if(hit(5))act('up');if(hit(4))act('down');}
     else{if(hit(4))act('up');if(hit(5))act('down');if(hit(1))act('ot');if(hit(2))act('sm');if(hit(3))act('map');}
     pb=now;inp.pb=!!now[0];}else inp.pb=false;
-  if(tch.on){if(TILT.on){inp.steer+=(TILT.steer(v)-inp.steer)*Math.min(1,dt*(34-TILT.smooth*.28));analog=true;}else if(tch.steer||tch.sOn){inp.steer+=(tch.steer-inp.steer)*Math.min(1,dt*16);analog=true;}th=Math.max(th,tch.thr);if(tch.kg>0){inp.kgf=tch.kg;br=-1;}}
-  if(!analog){const rate=(st===0||Math.sign(st)!==Math.sign(inp.steer)?6.5:mix(3.6,2.3,clamp(v/85,0,1)))*dt;inp.steer+=clamp(st-inp.steer,-rate,rate);}
+  if(tch.on){if(TILT.on){{const rt=mix(6,2.7,clamp((v-12)/60,0,1))*dt;inp.steer+=clamp((TILT.steer(v)-inp.steer)*Math.min(1,dt*(30-TILT.smooth*.24)),-rt,rt);}analog=true;}else if(tch.steer||tch.sOn){{const rt=mix(6,2.7,clamp((v-12)/60,0,1))*dt;inp.steer+=clamp((tch.steer-inp.steer)*Math.min(1,dt*16),-rt,rt);}analog=true;}th=Math.max(th,tch.thr);if(tch.kg>0){inp.kgf=tch.kg;br=-1;}}
+  if(!analog){const rate=(st===0||Math.sign(st)!==Math.sign(inp.steer)?mix(6,3.6,clamp(v/70,0,1)):mix(3.2,1.45,clamp(v/75,0,1)))*dt;inp.steer+=clamp(st-inp.steer,-rate,rate);}
   inp.thr+=clamp(th-inp.thr,-dt*9,dt*5);
   // キーボードは踏み込む時間で力が増える
   if(br>=0){const tgt=br?(hard?CAR.maxKgf:62):0,r=(tgt>inp.kgf?(hard?620:300):480)*dt;inp.kgf+=clamp(tgt-inp.kgf,-r,r);}
@@ -876,7 +879,7 @@ let hudT=0;function hud(dt){hudT+=dt;const c=car,k=c.vx*3.6;for(const m of [...m
   for(const [id,x] of [['dL','fl'],['dR','fr'],['dF','floor'],['dB','rear']])$(id).setAttribute('fill',dcol(c.dmg[x]));for(const [id,k] of [['dL','wl'],['dR','wr'],['dWl','whl'],['dWr','whr']])$(id).style.opacity=C.gone[k]?.12:1;
   $('tNow').textContent=fmt(clockLap);$('tNow').style.color=valid?'':'#ff8f7a';$('tLast').textContent=fmt(last);$('tBest').textContent=fmt(best);$('lapN').textContent=mode==='race'?`${order().findIndex(x=>x.me)+1}位  ${clamp(lapNo,1,3)}/3周`:(lapNo<1?'計測前':`${lapNo}周目`)+(valid?'':' 無効');
   $('delta').textContent=deltaV==null?'':(deltaV>=0?'+':'−')+Math.abs(deltaV).toFixed(2);$('delta').style.color=deltaV>0?'#ff9a86':'#3ddc97';
-  const s=c.loc.s;let nm='';for(const [a,n] of T.CORNERS)if(s>=a-60)nm=n;if(s>5480||s<370)nm='メインストレート';if(s>3870&&s<4630)nm='西ストレート';$('corN').textContent=nm;
+  const s=c.loc.s;let nm='';for(const [a,n] of T.CORNERS)if(s>=a-60)nm=n;if(s>5715||s<605)nm='メインストレート';if(s>4105&&s<4865)nm='西ストレート';$('corN').textContent=nm;
   const gp=(c.slope||0)*100,gt=Math.abs(gp)<.6?'平坦':(gp>0?'上り ':'下り ')+Math.abs(gp).toFixed(1)+'%';$('grd').textContent=gt;$('grI').style.transform=`rotate(${-clamp(gp,-12,12)*3}deg)`;$('grI').style.background=gp>.6?'#ff9a2c':gp<-.6?'#4aa8ff':'#dfe9ea';
   drawMap();if(mode==='race'){const L=order();const me=L.findIndex(x=>x.me);$('tower').replaceChildren(...L.map((x,i)=>{const d=document.createElement('div');if(x.me)d.className='me';const a=(t,cl)=>{const e=document.createElement('span');e.textContent=t;e.className='n';d.append(e);};a(i+1);const b=document.createElement('i');b.style.background=x.me?'#fff':x.r.team[1];d.append(b);a(x.me?'YOU':x.r.team[0]);const g=(L[0].p-x.p)/Math.max(25,x.v);a(i?'+'+Math.min(99.9,g).toFixed(1):'先頭');return d;}));}}
 const order=()=>[{me:true,p:car.lapDist+car.grid,v:car.vx},...rivals.map(r=>({r,p:r.p,v:r.v}))].sort((a,b)=>b.p-a.p);
@@ -907,13 +910,13 @@ function dirt(dt){const c=car,sn=Math.sin(c.psi),cs=Math.cos(c.psi),y=T.lerpA(T.
 function resetCar(s,d,v,batt=4e6){for(const o of [BD,HD])for(const k in o)o[k]=0;shake=0;C?.restore();DB?.clear();tscale=1;outT=0;car=newCar(T.S(s),d);car.vx=v;car.soc=batt;car.grid=0;car.gear=v>50?7:1;inp.steer=inp.thr=inp.kgf=0;}
 function begin(m){mode=m;finished=false;paused=false;raceT=0;clockLap=0;last=null;splits=[];valid=true;fix=0;deltaV=null;offAcc=0;for(const x of msgs)x.p.remove();msgs.length=0;rivals.forEach(r=>scene.remove(r.g));rivals=[];
   $('title').hidden=true;$('hud').hidden=false;$('tower').hidden=m!=='race';document.body.classList.toggle('tch',!!tch.on);$('touch').hidden=!tch.on;opts.abs=$('oAbs').checked;opts.tc=$('oTc').checked;opts.manual=!$('oGear').checked;W.guide.visible=$('oLine').checked;
-  if(m==='attack'){lapNo=0;resetCar(5330,null,48);car.otArmed=true;started=true;$('lights').hidden=true;W.lamps.forEach(l=>l.material.emissiveIntensity=0);say('スタートラインから計測します','',3);}
+  if(m==='attack'){lapNo=0;resetCar(5560,null,48);car.otArmed=true;started=true;$('lights').hidden=true;W.lamps.forEach(l=>l.material.emissiveIntensity=0);say('スタートラインから計測します','',3);}
   else{lapNo=0;started=false;lightT=0;const sk=+$('oD').value;TEAMS.forEach((t,k)=>{const slot=k<5?k:k+1,s=-(9+slot*8+2.7),d=slot%2?3.2:-3.2;const g=buildRival(t[1],t[2],t[3]);scene.add(g);rivals.push({team:t,g,p:s,s:(s+T.LEN)%T.LEN,d,v:0,k:sk*(1.018-k*.0055),shift:0,react:.12+Math.random()*.22,spin:0,yaw:0});});
     const s=-(9+5*8+2.7);resetCar(T.LEN+s,3.2,0);car.grid=s;car.lapDist=0;$('lights').hidden=false;say('ライトが消えたらスタート','',3);}
   $('gl').focus?.();}
 function pause(){if(mode==='demo'||finished)return;paused=true;SND.hush();$('pT').textContent='一時停止';$('pB').textContent='';$('pC').hidden=false;$('pF').hidden=$('pX').hidden=!tch.on;$('pZ').hidden=!TILT.on;$('dP').showModal();}
 function resume(){paused=false;if($('dP').open)$('dP').close();for(const k in K)K[k]=false;}
-function toTitle(){if($('dP').open)$('dP').close();SND.hush();mode='demo';paused=false;finished=false;rivals.forEach(r=>scene.remove(r.g));rivals=[];resetCar(5350,null,50);W.guide.visible=false;$('title').hidden=false;$('hud').hidden=true;$('touch').hidden=true;}
+function toTitle(){if($('dP').open)$('dP').close();SND.hush();mode='demo';paused=false;finished=false;rivals.forEach(r=>scene.remove(r.g));rivals=[];resetCar(5585,null,50);W.guide.visible=false;$('title').hidden=false;$('hud').hidden=true;$('touch').hidden=true;}
 function recover(rep){if(car.out)return;if(rep){C.restore();car.dmg={fl:0,fr:0,floor:0,rear:0};car.out=false;if(mode==='race'){fix=12;say('修理中 12秒','w',12);}else say('修理しました。この周は無効です','',2.5);}
   const i=car.loc.i,d=clamp(T.line[i],-3,3);car.x=T.px[i]-T.tz[i]*d;car.z=T.pz[i]+T.tx[i]*d;car.psi=T.psi[i];car.vx=car.vy=car.r=0;car.ax=car.ay=0;inp.steer=0;T.locate(car.x,car.z,i,car.loc);car.lastS=car.loc.s;valid=false;if(!rep)say('コースに戻しました。この周は無効です','',2.5);}
 function retire(){finished=true;SND.hush();$('pT').textContent='リタイア';$('pB').textContent=`衝撃 約${Math.round(car.peakG||0)}G${car.impKmh?`（${Math.round(car.impKmh)}km/hで接触）`:''}。修復できない損傷です。${mode==='race'?`${clamp(lapNo,1,3)}周目`:'走行'}を終了しました。`;$('pC').hidden=$('pF').hidden=$('pX').hidden=true;$('pZ').hidden=true;if(!$('dP').open)$('dP').showModal();}
@@ -922,29 +925,29 @@ function lineCross(prevS,s){if(prevS>T.LEN*.7&&s<T.LEN*.3){
     lapNo++;clockLap=0;splits=[];valid=!car.out;car.harv=0;car.used=0;car.ot=false;
     if(mode==='attack')car.otArmed=true;else{car.otArmed=!!car.otNext;car.otNext=false;if(car.otArmed){say(tch.on?'オーバーテイク使用可':'オーバーテイク使用可 Eキー','g',3);SND.beep(1000);}}
     if(mode==='race'&&lapNo>3)finish();}
-  if(mode==='race'&&prevS<5500&&s>=5500&&prevS>5000){const L=order(),m=L.findIndex(x=>x.me);car.otNext=m>0&&(L[m-1].p-L[m].p)/Math.max(20,car.vx)<1;}}
+  if(mode==='race'&&prevS<5735&&s>=5735&&prevS>5235){const L=order(),m=L.findIndex(x=>x.me);car.otNext=m>0&&(L[m-1].p-L[m].p)/Math.max(20,car.vx)<1;}}
 function finish(){finished=true;const L=order(),m=L.findIndex(x=>x.me)+1;SND.hush();$('pT').textContent=m===1?'優勝':`${m}位でフィニッシュ`;$('pB').textContent=`レース時間 ${fmt(raceT)}、ベストラップ ${fmt(best)}`;$('pC').hidden=$('pF').hidden=$('pX').hidden=true;$('pZ').hidden=true;setTimeout(()=>$('dP').showModal(),900);}
 function stepRivals(dt){const me={s:car.loc.s,d:car.loc.d,v:car.vx,p:car.lapDist+car.grid,me:true};
   for(const r of rivals){if(r.react>0){r.react-=dt;continue;}
     const i=T.wrap(Math.round(r.s/T.DS)),z=T.wrap(i+Math.round(r.v*.1/T.DS));let vt=prof[z]*r.k,want=T.line[i];
     // 2026年型らしい速度差: 直線の終わりで充電に入った車は急に遅くなる
-    const hz=(r.s>3130&&r.s<3470)||(r.s>4380&&r.s<4660)||(r.s>150&&r.s<380);if(hz&&!r.hz)r.hv=Math.random()<.34;r.hz=hz;if(!hz)r.hv=false;if(r.hv)vt=Math.min(vt,Math.max(45,prof[i]*r.k-12));
+    const hz=(r.s>3365&&r.s<3705)||(r.s>4615&&r.s<4895)||(r.s>385&&r.s<615);if(hz&&!r.hz)r.hv=Math.random()<.34;r.hz=hz;if(!hz)r.hv=false;if(r.hv)vt=Math.min(vt,Math.max(45,prof[i]*r.k-12));
     for(const o of [...rivals,me]){if(o===r)continue;let g=(o.p-r.p)%T.LEN;if(g<-T.LEN/2)g+=T.LEN;if(g>T.LEN/2)g-=T.LEN;const dd=o.d-r.d;
       if(g>0&&g<30+r.v*.25&&r.v>o.v-1.5&&Math.abs(dd)<2.6){const room=o.d>0?-1:1;want=clamp(o.d+room*2.9,-T.hw[i]+1.2,T.hw[i]-1.2);if(g<8+Math.max(0,r.v-o.v)*.9&&Math.abs(dd)<2.0)vt=Math.min(vt,o.v-1+(g-6)*.6);}
       if(Math.abs(g)<5.6&&Math.abs(dd)<2.3)want=clamp(r.d-Math.sign(dd||1)*1.2,-T.hw[i]+1,T.hw[i]-1);}
-    const ds=clamp(want-r.d,-1,1)*Math.min(3.2,r.v*.09)*dt*(Math.abs(want-r.d)>1?1:1);r.dv=ds/dt;r.d+=ds;
+    const vy=clamp((want-r.d)*.9,-1,1)*Math.min(2.2,r.v*.05);r.dv=(r.dv||0)+(vy-(r.dv||0))*Math.min(1,dt*2.6);const ds=r.dv*dt;r.d+=ds;
     const e=vt-r.v;r.v+=clamp(e,-42*dt,Math.min(12,(CAR.ice+200e3)/Math.max(12,r.v)/CAR.m*.9)*dt);r.br=e<-1;r.v=Math.max(0,r.v);const f=1-r.d*T.kap[i];r.p+=r.v*dt/f;r.s=((r.p%T.LEN)+T.LEN)%T.LEN;r.spin+=r.v/.355*dt;
     // 接触
     let g=(r.p-me.p)%T.LEN;if(g<-T.LEN/2)g+=T.LEN;if(g>T.LEN/2)g-=T.LEN;const dd=r.d-car.loc.d;
     if(Math.abs(g)<5.1&&Math.abs(dd)<1.9){const rel=car.vx-r.v;if(Math.abs(g)>3.6){if(g>0&&rel>0){car.vx=r.v-1;r.v+=rel*.3;if(rel>2){damage(car,rel>9?rel:rel>4?2.4:1,Math.sign(dd)||1,true);SND.thud(rel);shake=.5;}}else if(g<0&&rel<0){car.vx+=2;r.v=car.vx-2;}}
-      else{const p=Math.sign(dd||1)*(1.9-Math.abs(dd));r.d=clamp(r.d+p*.7,-T.hw[i]-1.5,T.hw[i]+1.5);car.x+=T.tz[i]*p*.12;car.z-=T.tx[i]*p*.12;car.vy-=Math.sign(dd)*.03;if(raceT-(car.tch||-9)>1.2){car.tch=raceT;damage(car,Math.abs(car.vy)>3?2:.9,Math.sign(dd),true);SND.thud(3);shake=.3;}}}
+      else{const p=Math.sign(dd||1)*(1.9-Math.abs(dd));r.d=clamp(r.d+p*.7,-T.hw[i]-1.5,T.hw[i]+1.5);car.x+=T.tz[i]*p*.12;car.z-=T.tx[i]*p*.12;car.vy-=Math.sign(dd)*.03;if(raceT-(car.tch||-9)>1.2){car.tch=raceT;damage(car,.4,Math.sign(dd),true);SND.thud(3);shake=.3;}}}
     // 後方気流
     if(g>4&&g<45&&Math.abs(dd)<1.6)inp.tow=Math.max(inp.tow||0,1-g/45);}}
 function placeRivals(){const Y=new THREE.Vector3(0,1,0),e=new THREE.Euler(0,0,0,'YXZ');for(const r of rivals){const i=Math.floor(r.s/T.DS)%T.N,f=r.s/T.DS-Math.floor(r.s/T.DS),x=T.lerpA(T.px,i,f),z=T.lerpA(T.pz,i,f);const tz=T.tz[i],tx=T.tx[i];r.g.position.set(x-tz*r.d,T.lerpA(T.py,i,f),z+tx*r.d);
     const a=T.psi[i],b=T.psi[T.wrap(i+1)],psi=a+T.ang(b-a)*f+Math.atan2(r.dv||0,Math.max(8,r.v));e.set(Math.atan(T.grade[i]),-psi,0);r.g.quaternion.setFromEuler(e);
     r.g.userData.W.forEach((w,k)=>{w.userData.spin.rotation.x=-r.spin;if(k<2)w.rotation.y=-Math.atan(3.4*T.lk[i])*1.1;});r.g.userData.rl.material.emissiveIntensity=r.hv?(Math.sin(raceT*26)>0?7:.1):r.br?5:.8;}}
 function sim(dt){
-  if(mode==='demo'){const a=autopilot(car,prof,.92);car.smOn=a.sm;car.map=1;Object.assign(inp,a);stepCar(car,inp,dt,{abs:true,tc:true});if(car.soc<4e5)car.map=0;car.ev=null;if(car.out||car.vx<2&&car.t>6)resetCar(5350,null,50);return;}
+  if(mode==='demo'){const a=autopilot(car,prof,.92);car.smOn=a.sm;car.map=1;Object.assign(inp,a);stepCar(car,inp,dt,{abs:true,tc:true});if(car.soc<4e5)car.map=0;car.ev=null;if(car.out||car.vx<2&&car.t>6)resetCar(5585,null,50);return;}
   if(!started||fix>0){car.vx=0;fix=Math.max(0,fix-dt);car.rpm+=((inp.thr>.1?10500:4600)-car.rpm)*dt*5;car.thr=0;car.kgf=inp.kgf;}
   else{if($('oSm').checked&&T.inZone(car.loc.s)&&inp.thr>.9&&inp.kgf<1&&car.vx>40&&Math.abs(inp.steer)<.25)car.smOn=true;
     const ps=car.loc.s;stepCar(car,inp,dt,opts);const ev=car.ev;if(ev){car.ev=null;smash(ev);if(ev.sev>1.5)SND.crunch(ev.g??ev.sev*4);SND.thud(ev.sev*(ev.out?2.5:1.2));shake=Math.max(shake,clamp(.15+(ev.g??ev.sev*3)/32,.2,1.6));if(car.imp){kick(car.imp);car.imp=null;}else if(ev.sev<3)HD.vx+=ev.side*-.12;if(ev.out&&!outT){outT=.001;tscale=calm<1?1:.42;valid=false;say('大破。走行不能です','w',4);}else if(!ev.out)say(ev.sev>=1.5?'部品が脱落。空力が不安定です':'接触','w',2.5);}if(outT){outT+=dt;if(outT>.55)tscale=1;if(outT>3.4&&!finished)retire();}
@@ -967,7 +970,7 @@ let mrt,mcam,frame=0;
 const prC=()=>Q?Math.min(devicePixelRatio||1,[1,2.2,3][Q]):Math.min(devicePixelRatio||1,1.25)*scale,pr0=()=>Q?Math.min(devicePixelRatio||1,[1,1.6,2][Q])*scale:prC();function size(){const de=document.documentElement;let w=de.clientWidth||innerWidth,h=de.clientHeight||innerHeight;if(!w||!h)return;const rot=TILT.rot=!!tch.on&&h>w;document.body.classList.toggle('rot',rot);if(rot)[w,h]=[h,w];const sg=$('stage').style;sg.width=w+'px';sg.height=h+'px';sg.transform=rot?`translateX(${h}px) rotate(90deg)`:'none';DB.pm.uniforms.h.value=h*pr0();const pr=prC(),pw=pr0();R.setPixelRatio(pr);R.setSize(w,h,false);const a=w/h;baseFov=a<1?74:a<1.5?62:a<1.9?56:51;for(const c of [cam,ccam]){c.aspect=a;c.fov=baseFov+SET.fov;c.updateProjectionMatrix();}
   if(P.a){const x=Math.floor(w*pr),y=Math.floor(h*pr);P.a.setSize(Math.floor(w*pw),Math.floor(h*pw));P.b.setSize(x,y);P.c.setSize(x>>2,y>>2);P.d.setSize(x>>2,y>>2);}
   const m=$('map').querySelector('canvas');m.width=380;m.height=208;mapC=m.getContext('2d');}
-const EYE=[.875,.075];const SET={shake:.8,move:.8,apex:.5,fov:0};let baseFov=58;
+let SWA=0;const EYE=[.875,.075];const SET={shake:.8,move:.8,apex:.35,fov:0};let baseFov=58;
 // ばねと減衰。w=固有角振動数, z=減衰比
 const BD={},HD={g:1};function spring(o,k,to,w,z,h){const x=o[k]||0,v=o['v'+k]||0,a=(to-x)*w*w-2*z*w*v,nv=v+a*h;o['v'+k]=nv;o[k]=x+nv*h;}
 // 衝突の速度変化(車体座標)を首に伝える。体は慣性で反対側へ持っていかれる
@@ -985,7 +988,7 @@ function view(dt){const c=car,L=c.loc,g=T.lerpA(T.grade,L.i,L.f),y=T.lerpA(T.py,
   // 頭: 首のばね(約2.5Hz)。Gで遅れて動き、行き過ぎて戻る
   spring(HD,'z',-clamp(c.ax,-55,18)*.00085*mv,16,.5,h);spring(HD,'x',-clamp(c.ay,-55,55)*.00062*mv,14,.55,h);const vg=clamp(T.lerpA(T.vcur,L.i,L.f)*c.vx*c.vx,-14,14);spring(HD,'h',-Math.abs(clamp(c.ax,-55,0))*.00022+bump*.0032*sk-vg*.0022*mv,30,.4,h);spring(HD,'n',clamp(c.ax,-55,18)*.00085*mv,15,.5,h);spring(HD,'t',clamp(c.ay,-55,55)*.0011*mv,13,.6,h);
   // 視線: 進む先のラインへ先回りして向く
-  const J=T.wrap(L.i+Math.round((9+c.vx*.62)/T.DS)),lx=T.lx[J]-c.x,lz=T.lz[J]-c.z,ap=clamp(T.ang(Math.atan2(lx,-lz)-c.psi),-.5,.5)*(c.out?0:clamp(c.vx/14,0,1))*SET.apex;headY+=(-ap-headY)*Math.min(1,dt*4.2);
+  const J=T.wrap(L.i+Math.round((9+c.vx*.62)/T.DS)),lx=T.lx[J]-c.x,lz=T.lz[J]-c.z,ap=clamp(T.ang(Math.atan2(lx,-lz)-c.psi),-.5,.5)*(c.out?0:clamp(c.vx/14,0,1))*SET.apex;headY+=(-ap-headY)*Math.min(1,dt*2.4);
   heave=BD.y;const nz=shake*sk;
   lean+=((c.out?((C.gone.whr||C.bent.whr)?-.07:0)+((C.gone.whl||C.bent.whl)?.07:0):0)-lean)*Math.min(1,dt*7);dive+=((c.out?.045:0)-dive)*Math.min(1,dt*7);
   eu.set(Math.atan(g*Math.cos(rel))+BD.p-dive+bump*.0016*sk,-c.psi,BD.r+lean+N1(s*.9+60)*.0016*v*sk);carQ.setFromEuler(eu);
@@ -995,7 +998,7 @@ function view(dt){const c=car,L=c.loc,g=T.lerpA(T.grade,L.i,L.f),y=T.lerpA(T.py,
   cam.position.set(c.x,y+heave,c.z).add(ex);cam.quaternion.copy(carQ).multiply(hq);C.g.quaternion.copy(carQ);C.g.updateMatrixWorld(true);C.inv.value.copy(C.g.matrixWorld).invert();C.g.position.set(0,heave*.25,0);ccam.position.copy(ex);ccam.quaternion.copy(cam.quaternion);
   const n=a=>Math.sin(c.t*a)*.6+Math.sin(c.t*a*1.71+1)*.4;
   spinA-=c.vx/.355*dt*(1-c.lock);C.W.forEach(w=>{if(C.pose(dt,w))return;w.spin.rotation.x=spinA;w.st.rotation.y=-c.delta;w.st.position.y=.355-heave*.5+bump*.004+(kb?Math.sin(s*2.09)*.005:0);});
-  C.sw.rotation.z=c.out?C.sw.rotation.z*.97+c.r*dt*.6:-c.steer*1.75+(kb+c.buffet)*N1(c.t*38)*.03*sk;
+  C.sw.rotation.z=c.out?C.sw.rotation.z*.97+c.r*dt*.6:-(SWA+=(clamp(c.delta*11.5,-2.3,2.3)*clamp(c.vx/6,0,1)+c.steer*1.6*(1-clamp(c.vx/6,0,1))-SWA)*Math.min(1,dt*16))+(kb+c.buffet)*N1(c.t*38)*.03*sk;
   C.fw.flaps.forEach((f,k)=>f.rotation.x=c.sm*(k%2?.42:.34));for(const [s,G] of [['fl',C.fw.L],['fr',C.fw.R]]){const d=c.dmg[s],sg=s==='fl'?-1:1;G.rotation.set(d*.10*(1+n(30)*v),0,-sg*d*.13);G.position.y=-d*.05;}
   const gy=y;DB.step(dt,gy,(p,q)=>{const i=L.i,dd=-(p.x-T.px[i])*T.tz[i]+(p.z-T.pz[i])*T.tx[i],s=dd>0?1:-1,k=dd>0?1:0,l=T.hw[i]+T.wall[k][i]-.2;if(Math.abs(dd)>l&&p.y<gy+1.2){const nx=-T.tz[i]*s,nz=T.tx[i]*s,e=Math.abs(dd)-l;p.x-=nx*e;p.z-=nz*e;const vn=q.x*nx+q.z*nz;if(vn>0){q.x-=nx*vn*1.5;q.z-=nz*vn*1.5;}}});dirt(dt);
   const U=Math.abs(L.i-T.UND)<4?0:1,sun=W.sun;sun.target.position.set(c.x+T.tx[L.i]*32,y,c.z+T.tz[L.i]*32);const tex=150/2048;sun.target.position.x=Math.round(sun.target.position.x/tex)*tex;sun.target.position.z=Math.round(sun.target.position.z/tex)*tex;sun.position.copy(sun.target.position).addScaledVector(SUN,200);
@@ -1028,7 +1031,7 @@ async function boot(){try{
   await step(30,'観客席と木を並べています');W=buildWorld(scene,R,Q>1);
   await step(70,'マシンを準備しています');C=buildCockpit(Q>1);DB=buildDebris(scene);cock.add(C.g);cock.environment=W.env;C.sun=new THREE.DirectionalLight(0xfff0d8,3.5);C.sun.position.copy(SUN).multiplyScalar(5);C.sun.castShadow=Q>0;C.sun.shadow.mapSize.set(Q>1?4096:2048,Q>1?4096:2048);const S=C.sun.shadow.camera;S.left=S.bottom=-1.9;S.right=S.top=1.9;S.near=.5;S.far=10;C.sun.target.position.set(0,.5,0);C.sun.shadow.bias=-.0004;C.sun.shadow.normalBias=.008;C.sun.shadow.radius=2;cock.add(C.sun,C.sun.target);
   mrt=new THREE.WebGLRenderTarget(Q>1?1024:640,Q>1?416:260,{type:THREE.HalfFloatType});mcam=new THREE.PerspectiveCamera(22,512/208,1,1500);C.mir.forEach((m,k)=>{const g=m.geometry.attributes.uv;for(let i=0;i<4;i++){const u=g.getX(i);g.setX(i,(1-u)*.62+(k?0:.38));}m.material.map=mrt.texture;m.material.color.setScalar(Q>0?.9:.6);if(!Q)m.material.map=null;m.material.needsUpdate=true;});
-  if(Q>0)setupPost();prof=speedProfile(.95);guideProf=speedProfile(.94);resetCar(5350,null,50);W.guide.visible=false;size();addEventListener('resize',size);addEventListener('orientationchange',()=>setTimeout(size,250));
+  if(Q>0)setupPost();prof=speedProfile(.95);guideProf=speedProfile(.94);resetCar(5585,null,50);W.guide.visible=false;size();addEventListener('resize',size);addEventListener('orientationchange',()=>setTimeout(size,250));
   await step(90);tick(.016);await step(100);$('load').hidden=true;$('title').hidden=false;requestAnimationFrame(t=>{tp0=t;loop(t);});
  }catch(e){console.error(e);$('loadT').textContent='3D表示を開始できませんでした。ブラウザのハードウェアアクセラレーションを有効にするか、別のブラウザで開いてください。';}}
 let going=false;const go=async(m,e)=>{if(going)return;going=true;SND.start();if(e.pointerType==='touch')tch.on=true;if(tch.on){if($('oTl').value==='tilt'){$('tiltM').textContent='傾きを確認しています';const er=await TILT.start();$('tiltM').textContent=er?er+'。今回は画面ドラッグで操舵します。':'';if(er)say(er,'w',5);}else TILT.on=false;
