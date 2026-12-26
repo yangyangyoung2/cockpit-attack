@@ -3,7 +3,7 @@
 <title>フォーミュラアタック</title>
 <meta name="claude:search" content="2026年型フォーミュラ風マシンの運転席視点で走る3Dレースゲーム。非公式の個人制作。架空チームの2026年型マシンで、スマホの傾き操舵、踏力式ブレーキ、バッテリーの充電と放電、オーバーテイクモード、可変空力、衝突で部品が外れる大破を扱う。1周の予選アタックと3周レース。結果はXに投稿でき、リンクを受け取った人が記録に挑戦できる。ブラウザで動くレーシングシミュレーター。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no">
-<meta name="description" content="2026年型フォーミュラ風マシンで1周アタック【非公式】。スマホを傾けて走る、運転席視点のレースゲーム。予選は1周勝負。"><meta property="og:type" content="website"><meta property="og:title" content="フォーミュラアタック"><meta property="og:description" content="2026年型フォーミュラ風マシンで1周アタック【非公式】。スマホを傾けて走る、運転席視点のレースゲーム。予選は1周勝負。この記録、破れる？"><meta property="og:url" content="https://yangyangyoung2.github.io/cockpit-attack/"><meta property="og:image" content="https://yangyangyoung2.github.io/cockpit-attack/og.png"><meta name="twitter:card" content="summary_large_image">
+<script>if(/github\.io$/.test(location.hostname)&&!/[?&]v=2/.test(location.search))try{history.replaceState(null,"",location.pathname+"?v=2"+location.hash)}catch(e){}</script><meta name="description" content="2026年型フォーミュラ風マシンで1周アタック【非公式】。スマホを傾けて走る、運転席視点のレースゲーム。予選は1周勝負。"><meta property="og:type" content="website"><meta property="og:title" content="フォーミュラアタック"><meta property="og:description" content="2026年型フォーミュラ風マシンで1周アタック【非公式】。スマホを傾けて走る、運転席視点のレースゲーム。予選は1周勝負。この記録、破れる？"><meta property="og:url" content="https://yangyangyoung2.github.io/cockpit-attack/?v=2"><meta property="og:image" content="https://yangyangyoung2.github.io/cockpit-attack/formula-attack.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="フォーミュラアタック"><meta name="twitter:title" content="フォーミュラアタック"><meta name="twitter:image" content="https://yangyangyoung2.github.io/cockpit-attack/formula-attack.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,500;0,700;0,800;1,800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#f7f4ec;--deep:#071c26;--plate:rgba(7,24,33,.74);--line:rgba(247,244,236,.2);--dim:#b4c6ca;--sea:#12506a;--coral:#ff5a3c;--mint:#3ddc97;--sun:#ffd23c;--elec:#46b4ff;--num:"Saira Condensed","Arial Narrow",sans-serif;--ja:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",sans-serif;--cut:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);--e:14px}
@@ -860,7 +860,7 @@ const TILT={on:false,ok:false,raw:0,zero:0,R:32,L:32,dead:1,smooth:40,curve:1.2,
 
 </script><script>
 // 結果画面とXへの投稿。文面とリンクはその場で作り、送信はXの投稿画面で本人が行う
-const GAME_URL='https://yangyangyoung2.github.io/cockpit-attack/';
+const GAME_URL='https://yangyangyoung2.github.io/cockpit-attack/?v=2';
 const SHARE={
   target:(()=>{const m=/^#t(\d{5,6})$/.exec(location.hash||'');const v=m?+m[1]/1000:0;return v>=70&&v<=400?v:null;})(),
   grade(t){return t<92?'ポールポジション級':t<96?'予選トップ10級':t<101?'予選第2ラウンド級':t<112?'予選通過レベル':t<130?'完走レベル':'慣熟走行レベル';},
