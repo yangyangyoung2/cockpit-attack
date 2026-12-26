@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="ja" data-theme="dark"><head><meta charset="utf-8">
 <title>鈴鹿コックピットアタック</title>
-<meta name="claude:search" content="鈴鹿サーキットの線形をドライバー視点で走る3Dレースゲーム。架空チームの2026年型マシンで、スマホの傾き操舵、踏力式ブレーキ、バッテリーの充電と放電、オーバーテイクモード、可変空力、衝突で部品が外れる大破を扱う。タイムアタックと3周レース。ブラウザで動くレーシングシミュレーター。">
+<meta name="claude:search" content="鈴鹿サーキットの線形をドライバー視点で走る3Dレースゲーム。架空チームの2026年型マシンで、スマホの傾き操舵、踏力式ブレーキ、バッテリーの充電と放電、オーバーテイクモード、可変空力、衝突で部品が外れる大破を扱う。1周の予選アタックと3周レース。結果はXに投稿でき、リンクを受け取った人が記録に挑戦できる。ブラウザで動くレーシングシミュレーター。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no">
+<meta name="description" content="スマホを傾けて走る、運転席視点のレースゲーム。予選は1周勝負。"><meta property="og:type" content="website"><meta property="og:title" content="鈴鹿コックピットアタック"><meta property="og:description" content="スマホを傾けて走る、運転席視点のレースゲーム。予選は1周勝負。この記録、破れる？"><meta property="og:url" content="https://yangyangyoung2.github.io/cockpit-attack/"><meta property="og:image" content="https://yangyangyoung2.github.io/cockpit-attack/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,500;0,700;0,800;1,800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#f4f6f4;--deep:#062631;--sea:#0b4a5c;--coral:#ff5a3c;--mint:#3ddc97;--sun:#f3d330;--elec:#4aa8ff;--num:"Saira Condensed","Arial Narrow",sans-serif;--ja:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",sans-serif}
@@ -40,6 +41,11 @@ button,select{font:700 15px var(--ja);color:inherit}button{cursor:pointer;border
 .mini{background:none;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0;color:#d8e6e8}
 dialog{border:0;border-radius:6px;background:#0a3644;color:var(--ink);max-width:min(620px,94vw);max-height:88vh;padding:24px;overflow:auto}dialog::backdrop{background:rgba(2,18,24,.72)}dialog h2{margin:0 0 10px;font-size:23px;line-height:1.25}dialog h3{margin:18px 0 3px;font-size:16px;color:var(--sun)}dialog p{margin:0 0 6px}.sb{min-height:44px;padding:0 18px;border-radius:4px;background:#f1f4f2;color:#062631}.sl{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:7px 0}.sl output{font:800 19px/1.3 var(--num);color:var(--sun)}.sl input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--coral);touch-action:pan-y}.sl small{grid-column:1/-1;font-size:13px;color:#b9d0d5}.n2{font-size:15px;font-weight:700}.tp{height:12px;margin:10px 0 12px;border-radius:6px;background:linear-gradient(90deg,#0b5a70 49.6%,#fff 49.6%,#fff 50.4%,#0b5a70 50.4%);position:relative}.tp i{position:absolute;top:-4px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--coral)}
 dialog .go button{min-height:48px;font-size:16px;padding:0 18px}
+#chal{margin-top:14px;display:inline-block;padding:8px 14px;border-radius:4px;background:#f3d330;color:#1c1a05;font-weight:700}#chal b{font-size:22px}
+#dRes{width:min(860px,94vw);max-width:none}.rg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px}#dRes h2{margin:0;font-size:19px}#rB{display:block;font:800 clamp(58px,9vw,92px)/.95 var(--num);margin:6px 0 4px}#rS{font-weight:900;font-size:18px;color:var(--sun);margin:0 0 10px}#dRes[data-k=crash]{background:#4a1109}#dRes[data-k=crash] #rB{color:#ff9a80}
+#rL div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-top:1px solid rgba(255,255,255,.16);font-size:15px}#rL b{font:700 18px/1.3 var(--num)}#rI{width:100%;aspect-ratio:16/9;display:block;border-radius:4px;-webkit-user-select:auto;user-select:auto}#dRes details{margin-top:8px;font-size:14px}#dRes summary{cursor:pointer;min-height:32px}#rT{white-space:pre-line;overflow-wrap:anywhere;background:rgba(0,0,0,.25);padding:10px;border-radius:4px}
+.sh{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:sticky;bottom:-24px;background:inherit;padding:10px 0 24px;margin-bottom:-24px}.sh a,.sh button{min-height:50px;padding:0 20px;border-radius:25px;font:900 16px var(--ja);display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:#f1f4f2;color:#062631}.sh a{background:#000;color:#fff;border:1px solid rgba(255,255,255,.45);flex:1 1 220px;justify-content:center;font-size:18px}.sh svg{width:20px;height:20px}
+@media(max-width:560px) and (min-height:600px){body:not(.rot) .rg{grid-template-columns:minmax(0,1fr)}}body.rot #dRes{width:min(860px,94vh)}body.rot #rB{font-size:58px}@media(max-height:460px){#rB{font-size:58px}#dRes{padding:16px 20px}}
 #load{position:absolute;inset:0;display:grid;place-content:center;background:var(--deep);gap:12px;text-align:center;font-weight:700}#load .bar{width:260px}
 #touch{position:absolute;inset:0;pointer-events:none}#touch>*{position:absolute;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border:2px solid rgba(255,255,255,.55);border-radius:10px;font-weight:700;font-size:13px;text-align:center;overflow:hidden}
 .pd{background:rgba(5,28,37,.42);width:104px;height:min(58cqh,210px);bottom:10px;display:grid;align-content:end;padding-bottom:9px}.pd i{position:absolute;left:0;right:0;height:0}.pd span{position:relative}#tB i{top:0;background:rgba(255,90,60,.75)}#tG i{bottom:0;background:rgba(61,220,151,.62)}#tB u{position:absolute;left:0;right:0;height:3px;background:#fff}
@@ -51,7 +57,7 @@ body.tch #ped,body.tch #tower{display:none}body.tch #dmg{top:84px;right:10px;wid
 body.tch #lap{left:10px;top:8px;width:142px;min-width:0;padding:6px 10px}body.tch #lap b{font-size:25px}body.tch #lap .r{margin-top:2px}body.tch #lap .r:nth-of-type(2){display:none}
 body.tch #pu{left:50%;right:auto;top:8px;bottom:auto;width:196px;transform:translateX(-50%);padding:7px 12px}body.tch #pu .t:nth-of-type(n+2),body.tch #hv,body.tch .chips{display:none}body.tch #pu .t{margin:5px 0 2px}body.tch #spd b{font-size:32px}body.tch #spd em{font-size:28px}body.tch #soc{height:12px}
 body.tch #cor{top:80px;font-size:15px}body.tch #msg{top:126px;font-size:14px}body.tch #lights{top:34%}
-body.rot dialog{transform:rotate(90deg);max-width:min(620px,94vh);max-height:90vw}
+body.rot dialog{position:fixed;inset:auto;left:50%;top:50%;margin:0;width:max-content;transform:translate(-50%,-50%) rotate(90deg);max-width:min(620px,94vh);max-height:90vw}
 body.coarse .keys,body.coarse #whl{display:none}.tonly{display:none!important}body.coarse .tonly{display:flex!important}body.coarse p.tonly{display:block!important}#tiltM:empty{display:none!important}
 @container(max-width:900px){#map{width:136px;height:76px}#dmg{top:98px;width:62px;height:96px}#pu{width:196px;padding:9px 11px}#spd b{font-size:46px}#spd em{font-size:34px}#ped{width:166px;padding:9px 11px}#cor{font-size:17px;top:10px;left:52%}#lap b{font-size:27px}#lap,#tower{min-width:0;width:148px}#tower{top:132px;font-size:13px}#title{background:rgba(4,32,42,.80)}}
 body.coarse .keys,body.coarse #whl{display:none}
@@ -72,7 +78,7 @@ body.coarse .keys,body.coarse #whl{display:none}
 <div id="touch" hidden><div id="tS">左右にドラッグで操舵</div><div id="tB" class="pd"><i id="tBf"></i><u id="tBl"></u><span>ブレーキ<br>下ほど強い</span></div><div id="tG" class="pd"><i id="tGf"></i><span>アクセル<br>上ほど強い</span></div><button id="bB" data-k="boost">BOOST</button><button id="bO" data-k="ot">OT</button><button id="bS" data-k="sm">直線翼</button><button id="bM" data-k="map">標準</button><button id="bP" data-k="menu">停止</button></div>
 <main id="title" hidden>
  <div><h1>鈴鹿<br>コックピット<wbr>アタック</h1><p>架空チーム「潮風グランプリ」の2026年型マシンSG-01で、鈴鹿の5.807kmを運転席から走ります。電気を貯めて使い、踏力でブレーキを合わせ、壁には触れないでください。</p>
- <div class="go"><button id="goA">タイムアタック</button><button id="goR">レース 3周・10台</button></div>
+ <div id="chal" hidden>挑戦状が届いています。<b id="chalT" class="n"></b> を破れますか？</div><div class="go"><button id="goA">予選アタック 1周</button><button id="goR">レース 3周・10台</button></div>
  <div class="opt"><label>相手の速さ <select id="oD"><option value=".80">やさしい</option><option value=".87" selected>ふつう</option><option value=".94">速い</option></select></label><label class="tonly">操舵 <select id="oTl"><option value="tilt">スマホを傾ける</option><option value="drag">画面をドラッグ</option></select></label><button class="sb" id="set">設定</button></div><p id="tiltM" class="tonly" role="status"></p></div>
  <div><div class="keys"><div><kbd>↑ W</kbd>アクセル</div><div><kbd>↓ S</kbd>ブレーキ 約60kgf</div><div><kbd>Shift+↓</kbd>強く踏む 140kgfまで</div><div><kbd>← → A D</kbd>ハンドル</div><div><kbd>Space</kbd>ブースト</div><div><kbd>E</kbd>オーバーテイク</div><div><kbd>Q</kbd>ストレートモード</div><div><kbd>1 2 3</kbd>充電 / 標準 / 攻め</div><div><kbd>Z X</kbd>手動変速 下 / 上</div><div><kbd>R</kbd>コースに復帰</div><div><kbd>T</kbd>修理（大破前のみ）</div><div><kbd>Esc</kbd>一時停止</div></div>
  <button class="mini" id="help">マシンの仕組みを読む</button> &nbsp; <button class="mini" id="whl">ハンドルコントローラーの設定</button></div>
@@ -81,12 +87,14 @@ body.coarse .keys,body.coarse #whl{display:none}
 <dialog id="dH"><h2>マシンの仕組み</h2>
 <h3>ブレーキ</h3><p>踏んだ力がそのまま制動力になります。踏力バーの白い線が、いまのグリップで耐えられる上限です。速いほどダウンフォースで上限が上がり、減速すると下がるので、最初に強く踏んで徐々に抜きます。ABSを切ると、線を越えた時点で前輪がロックして曲がらなくなります。</p>
 <h3>充電と放電</h3><p>ブレーキとアクセルオフで発電し、最大4MJまで貯めます。1周に回収できるのは8.5MJです。「充電」は電気を使わず、高速の全開中にも少し発電します。「標準」は6割、「攻め」は全量を自動で使います。Spaceを押している間は350kWを出します。</p>
-<h3>オーバーテイクモード</h3><p>レースでは、最終コーナー後の計測地点で前車と1秒以内なら次の1周で使えます。通常は290km/hから電気の出力が絞られますが、使用中は337km/hまで350kWが続き、回収枠も0.5MJ増えます。タイムアタックでは練習用に毎周使えます。</p>
+<h3>オーバーテイクモード</h3><p>レースでは、最終コーナー後の計測地点で前車と1秒以内なら次の1周で使えます。通常は290km/hから電気の出力が絞られますが、使用中は337km/hまで350kWが続き、回収枠も0.5MJ増えます。予選アタックではいつでも使えます。</p>
 <h3>ストレートモード</h3><p>メインストレートと西ストレートで前後の翼を寝かせ、空気抵抗を減らします。ブレーキを踏むかアクセルを戻すと閉じます。</p>
 <h3>損傷</h3><p>壁への衝突は、ほぼ一発で終わりです。前翼、機首、ミラーが飛び、車輪は折れて車体に引っかかります。強い衝撃では車輪も飛びます。修理はできずリタイアになり、受けた衝撃の目安をGで表示します。片輪が芝に落ちると、抵抗の差で車が巻き込まれます。高速でかすった場合や低速で当たった場合は前翼などが脱落し、ダウンフォースが抜けて車が左右に取られます。この段階なら修理できます。芝と砂利ではグリップが落ち、減速します。</p>
 <h3>コースについて</h3><p>平面形と道幅はTUMFTM/racetrack-database（LGPL-3.0）が元で、その原データは © OpenStreetMap contributors（ODbL）です。高低差は約40mの起伏と各区間の上り下りに合わせた近似で、壁の位置と建物も近似です。F1および鈴鹿サーキットの公式製品ではなく、チームと看板の企業は架空です。</p>
 <div class="go"><button data-close>閉じる</button></div></dialog>
 <dialog id="dW"><h2>ハンドルコントローラーの設定</h2><p id="wM">ゲームパッドは設定なしで使えます（左スティック、RT、LT）。ハンドルとペダルは、下のボタンを押してから3秒以内に動かしてください。ブレーキは踏んだ量がそのまま踏力になります。</p><div class="go"><button data-ax="steer">ハンドルを右へ</button><button data-ax="thr">アクセルを踏む</button><button data-ax="brk">ブレーキを踏む</button><button data-ax="clear">設定を消す</button><button data-close>閉じる</button></div></dialog>
+<dialog id="dRes" aria-labelledby="rH"><div class="rg"><div><h2 id="rH"></h2><strong id="rB" class="n"></strong><p id="rS"></p><div id="rL"></div></div><div><img id="rI" alt="投稿用の結果画像"><details><summary>投稿される文面</summary><p id="rT"></p></details></div></div>
+<div class="sh"><a id="xGo" target="_blank" rel="noopener" href="https://x.com/intent/post"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.500a2.100 2.100 0 0 1 3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Xに投稿する</a><button id="xIm" hidden>画像つきで共有</button><button id="rA">もう一度走る</button><button id="rM">タイトルへ</button></div></dialog>
 <dialog id="dP"><h2 id="pT">一時停止</h2><div id="pB"></div><div class="go"><button id="pC">続ける</button><button id="pZ" hidden>いまの角度を中央にする</button><button id="pF" hidden>コースに復帰</button><button id="pX" hidden>修理する</button><button id="pR">最初から</button><button id="pM">タイトルへ</button><button id="pS">設定</button></div></dialog>
 <div id="load"><span id="loadT">コースを組み立てています</span><div class="bar"><i id="loadB"></i></div></div>
 </div>
@@ -823,6 +831,30 @@ const TILT={on:false,ok:false,raw:0,zero:0,R:32,L:32,dead:1,smooth:40,curve:1.2,
     if(!this.ok)return app;this.on=true;this.center();return null;}};
 
 </script><script>
+// 結果画面とXへの投稿。文面とリンクはその場で作り、送信はXの投稿画面で本人が行う
+const GAME_URL='https://yangyangyoung2.github.io/cockpit-attack/';
+const SHARE={
+  target:(()=>{const m=/^#t(\d{5,6})$/.exec(location.hash||'');const v=m?+m[1]/1000:0;return v>=70&&v<=400?v:null;})(),
+  grade(t){return t<92?'ポールポジション級':t<96?'予選トップ10級':t<101?'予選第2ラウンド級':t<112?'予選通過レベル':t<130?'完走レベル':'慣熟走行レベル';},
+  text(r){const tag='#鈴鹿コックピットアタック';
+    if(r.kind==='crash')return `${r.place}の壁に${r.kmh}km/hで突っ込み、${r.g}Gの衝撃で${r.race?'レース':'予選'}終了💥\n\nスマホを傾けて走る、運転席視点のレースゲーム\n${tag}`;
+    if(r.kind==='race')return `3周レースで10台中${r.pos}位！${r.pos===1?'🏆':'🏁'}\n最高速 ${r.top}km/h\n\nスマホを傾けて走る、運転席視点のレースゲーム\n${tag}`;
+    if(!r.valid)return `予選アタックは ${r.time}…と思ったら、はみ出して記録抹消🏁\n\nスマホを傾けて走る、運転席視点のレースゲーム\n${tag}`;
+    return `予選アタック ${r.time} 🏁（${r.grade}）\n最高速 ${r.top}km/h\nこの記録、破れる？\n\nスマホを傾けて走る、運転席視点のレースゲーム\n${tag}`;},
+  link(r){return GAME_URL+(r.kind==='lap'&&r.valid?'#t'+Math.round(r.sec*1000):'');},
+  intent(r){return 'https://x.com/intent/post?text='+encodeURIComponent(this.text(r))+'&url='+encodeURIComponent(this.link(r));},
+  // 共有用の画像(1200×675): 走行中の画面を背景に、結果を大きく載せる
+  card(src,r){const c=document.createElement('canvas');c.width=1200;c.height=675;const g=c.getContext('2d'),F='"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",sans-serif',N='"Saira Condensed","Arial Narrow",Arial,sans-serif';g.fillStyle='#062631';g.fillRect(0,0,1200,675);
+    if(src){const s=Math.max(1200/src.width,675/src.height),w=src.width*s,h=src.height*s;g.drawImage(src,(1200-w)/2,(675-h)/2,w,h);}
+    const cr=r.kind==='crash',q=g.createLinearGradient(0,0,1200,0);q.addColorStop(0,cr?'rgba(70,10,4,.93)':'rgba(3,30,40,.93)');q.addColorStop(.52,cr?'rgba(70,10,4,.62)':'rgba(3,30,40,.6)');q.addColorStop(.85,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,1200,675);
+    const t=(s,x,y,sz,f,fam=F,wt=900,mw=1080)=>{g.font=`${wt} ${sz}px ${fam}`;g.fillStyle=f;g.textAlign='left';g.textBaseline='alphabetic';g.fillText(s,x,y,mw);};
+    t('鈴鹿コックピットアタック',60,92,36,'#fff');g.fillStyle='#ff5a3c';g.fillRect(60,112,76,7);
+    if(cr){t(r.place+'でクラッシュ',60,210,46,'#ffd9d0');t(String(r.g),54,440,250,'#fff',N,800,420);g.font=`800 250px ${N}`;const w=Math.min(420,g.measureText(String(r.g)).width);t('G',70+w,440,130,'#ff8a70',N,800);t(`の衝撃で${r.race?'レース':'予選'}終了`,60,520,54,'#fff');t(`${r.kmh}km/hで壁に接触`,60,588,34,'#ffd9d0',F,700);}
+    else if(r.kind==='race'){t('3周レース',60,210,46,'#bfe6ee');t(String(r.pos),54,440,250,'#fff',N,800);g.font=`800 250px ${N}`;t('位',76+g.measureText(String(r.pos)).width,436,96,'#ffdf3a');t(`10台中 / 最高速 ${r.top}km/h`,60,530,40,'#fff');}
+    else{t(r.valid?'予選アタック':'予選アタック（記録抹消）',60,210,46,r.valid?'#bfe6ee':'#ffb3a2');t(r.time,54,392,190,r.valid?'#fff':'#b9c4c8',N,800,760);t(r.valid?r.grade:'トラックリミット超過',60,464,46,'#ffdf3a');t(`S1 ${r.sec3[0]}   S2 ${r.sec3[1]}   S3 ${r.sec3[2]}`,60,532,40,'#fff',N,700);t(`最高速 ${r.top}km/h　最大横G ${r.lat}G`,60,590,34,'#cfe3e8',F,700);}
+    return c;}};
+
+</script><script>
 // 効果音はすべてその場で合成
 const SND=(()=>{let ac=null,o={},master,eb,fb,muted=false,V={m:.8,e:.8,f:.8};const lv=()=>muted?0:V.m*V.m*.8;
  function noise(){const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.start();return s;}
@@ -850,7 +882,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('sca.'+k))??d;}
 const fmt=t=>t==null||!isFinite(t)?'–':`${Math.floor(t/60)}:${(t%60).toFixed(3).padStart(6,'0')}`;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches?.15:1;const coarse=matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches;
 const TEAMS=[['BKR','#8e1230','#e9e2d0','#e0b23c'],['HKT','#e8ebee','#1d2a6b','#28b3e8'],['MGN','#1f6b3b','#f0d23a','#f4f4f0'],['ORC','#5b2d8c','#e8e8ee','#5fe0c0'],['TNK','#d98a1f','#1c1f24','#f4f4f0'],['KZM','#2a72c9','#f4f4f0','#f2559b'],['RVN','#23272d','#a9b1b8','#cfff3a'],['SKR','#ef8fb2','#2b2230','#ffffff'],['YMB','#3b7d8f','#e85d2a','#f1efe6']];
-let R,scene,cock,cam,ccam,W,C,prof,car,mode='demo',paused=false,rivals=[],started=false,raceT=0,lightT=0,laps=[],Q=2,scale=1,clockLap=0,lapNo=1,valid=true,offAcc=0,splits=[],best=store.get('best',null),bestSp=store.get('split',null),last=null,finished=false,fix=0,laneMsgT=0,shake=0,otUsed=false,ghostPos=0,simAcc=0,deltaV=null;
+let R,scene,cock,cam,ccam,W,C,prof,car,mode='demo',paused=false,rivals=[],started=false,raceT=0,lightT=0,laps=[],Q=2,scale=1,clockLap=0,lapNo=1,valid=true,offAcc=0,splits=[],best=store.get('best4',null),bestSp=store.get('split4',null),last=null,finished=false,fix=0,laneMsgT=0,shake=0,otUsed=false,ghostPos=0,simAcc=0,deltaV=null;
 const opts={abs:true,tc:true,manual:false};
 // ---------- 入力 ----------
 const K={},tch={steer:0,thr:0,kg:0,boost:false},inp={steer:0,thr:0,kgf:0,boost:false};let press={};
@@ -927,25 +959,40 @@ function dirt(dt){const c=car,sn=Math.sin(c.psi),cs=Math.cos(c.psi),y=T.lerpA(T.
   if(c.out&&Math.random()<dt*14)DB.emit(at(R(.4),.5,-1.6+R(.4)),V.clone().multiplyScalar(.6).add(V3(R(.4),.9,R(.4))),'smoke');}
 // ---------- 進行 ----------
 function resetCar(s,d,v,batt=4e6){for(const o of [BD,HD])for(const k in o)o[k]=0;shake=0;C?.restore();DB?.clear();tscale=1;outT=0;car=newCar(T.S(s),d);car.vx=v;car.soc=batt;car.grid=0;car.gear=v>50?7:1;inp.steer=inp.thr=inp.kgf=0;}
-function begin(m){mode=m;finished=false;paused=false;raceT=0;clockLap=0;last=null;splits=[];valid=true;fix=0;deltaV=null;offAcc=0;for(const x of msgs)x.p.remove();msgs.length=0;rivals.forEach(r=>scene.remove(r.g));rivals=[];
+function begin(m){secT=[0,0];stat={top:0,lat:0};shot=null;shotReq=null;if($('dRes').open)$('dRes').close();mode=m;finished=false;paused=false;raceT=0;clockLap=0;last=null;splits=[];valid=true;fix=0;deltaV=null;offAcc=0;for(const x of msgs)x.p.remove();msgs.length=0;rivals.forEach(r=>scene.remove(r.g));rivals=[];
   $('title').hidden=true;$('hud').hidden=false;$('tower').hidden=m!=='race';document.body.classList.toggle('tch',!!tch.on);$('touch').hidden=!tch.on;opts.abs=$('oAbs').checked;opts.tc=$('oTc').checked;opts.manual=!$('oGear').checked;W.guide.visible=$('oLine').checked;
-  if(m==='attack'){lapNo=0;resetCar(5560,null,48);car.otArmed=true;started=true;$('lights').hidden=true;W.lamps.forEach(l=>l.material.emissiveIntensity=0);say('スタートラインから計測します','',3);}
+  if(m==='attack'){lapNo=0;resetCar(5560,null,48);car.otArmed=true;started=true;$('lights').hidden=true;W.lamps.forEach(l=>l.material.emissiveIntensity=0);say(SHARE.target?`挑戦タイム ${fmt(SHARE.target)}。1周勝負です`:'スタートラインから1周だけ計測します','',3.5);}
   else{lapNo=0;started=false;lightT=0;const sk=+$('oD').value;TEAMS.forEach((t,k)=>{const slot=k<5?k:k+1,s=-(9+slot*8+2.7),d=slot%2?3.2:-3.2;const g=buildRival(t[1],t[2],t[3]);scene.add(g);rivals.push({team:t,g,p:s,s:(s+T.LEN)%T.LEN,d,v:0,k:sk*(1.018-k*.0055),shift:0,react:.12+Math.random()*.22,spin:0,yaw:0});});
     const s=-(9+5*8+2.7);resetCar(T.LEN+s,3.2,0);car.grid=s;car.lapDist=0;$('lights').hidden=false;say('ライトが消えたらスタート','',3);}
   $('gl').focus?.();}
 function pause(){if(mode==='demo'||finished)return;paused=true;SND.hush();$('pT').textContent='一時停止';$('pB').textContent='';$('pC').hidden=false;$('pF').hidden=$('pX').hidden=!tch.on;$('pZ').hidden=!TILT.on;$('dP').showModal();}
 function resume(){paused=false;if($('dP').open)$('dP').close();for(const k in K)K[k]=false;}
-function toTitle(){if($('dP').open)$('dP').close();SND.hush();mode='demo';paused=false;finished=false;rivals.forEach(r=>scene.remove(r.g));rivals=[];resetCar(5585,null,50);W.guide.visible=false;$('title').hidden=false;$('hud').hidden=true;$('touch').hidden=true;}
+function toTitle(){if($('dRes').open)$('dRes').close();if($('dP').open)$('dP').close();SND.hush();mode='demo';paused=false;finished=false;rivals.forEach(r=>scene.remove(r.g));rivals=[];resetCar(5585,null,50);W.guide.visible=false;$('title').hidden=false;$('hud').hidden=true;$('touch').hidden=true;}
 function recover(rep){if(car.out)return;if(rep){C.restore();car.dmg={fl:0,fr:0,floor:0,rear:0};car.out=false;if(mode==='race'){fix=12;say('修理中 12秒','w',12);}else say('修理しました。この周は無効です','',2.5);}
   const i=car.loc.i,d=clamp(T.line[i],-3,3);car.x=T.px[i]-T.tz[i]*d;car.z=T.pz[i]+T.tx[i]*d;car.psi=T.psi[i];car.vx=car.vy=car.r=0;car.ax=car.ay=0;inp.steer=0;T.locate(car.x,car.z,i,car.loc);car.lastS=car.loc.s;valid=false;if(!rep)say('コースに戻しました。この周は無効です','',2.5);}
-function retire(){finished=true;SND.hush();$('pT').textContent='リタイア';$('pB').textContent=`衝撃 約${Math.round(car.peakG||0)}G${car.impKmh?`（${Math.round(car.impKmh)}km/hで接触）`:''}。修復できない損傷です。${mode==='race'?`${clamp(lapNo,1,3)}周目`:'走行'}を終了しました。`;$('pC').hidden=$('pF').hidden=$('pX').hidden=true;$('pZ').hidden=true;if(!$('dP').open)$('dP').showModal();}
-function lineCross(prevS,s){if(prevS>T.LEN*.7&&s<T.LEN*.3){
-    if(lapNo>=1){last=clockLap;if(mode==='attack'&&valid||mode==='race'&&valid){if(best==null||last<best){best=last;bestSp=splits.slice();store.set('best',best);store.set('split',bestSp.map(x=>+x.toFixed(3)));say('自己ベスト '+fmt(best),'g',4);}else say(fmt(last),'',3);}else if(lapNo>=1)say(fmt(last)+(valid?'':' 無効'),'',3);}
+function retire(){finished=true;SND.hush();result({kind:'crash',race:mode==='race',g:Math.max(1,Math.round(car.peakG||0)),kmh:Math.round(car.impKmh||0),place:car.outAt||cornerAt(car.loc.s)});}
+function qualiEnd(){last=clockLap;finished=true;SND.hush();SND.beep(1040,.35);prevBest=best;const ok=valid,t=last;if(ok&&(best==null||t<best)){best=t;bestSp=splits.slice();store.set('best4',best);store.set('split4',bestSp.map(x=>x==null?null:+x.toFixed(3)));}
+  const f=x=>x>0?x.toFixed(3):'–';shotReq=true;setTimeout(()=>result({kind:'lap',valid:ok,sec:t,time:fmt(t),grade:SHARE.grade(t),sec3:[f(secT[0]),f(secT[1]-secT[0]),f(t-secT[1])],top:Math.round(stat.top*3.6),lat:stat.lat.toFixed(1)}),700);}
+let res=null;function result(r){res=r;const D=$('dRes');if($('dP').open)$('dP').close();D.dataset.k=r.kind;
+  const big=$('rB'),row=(k,v)=>{const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');a.textContent=k;b.textContent=v;d.append(a,b);return d;},R0=[];
+  if(r.kind==='crash'){$('rH').textContent=r.place+'でクラッシュ';big.textContent=r.g+'G';$('rS').textContent=`の衝撃で${r.race?'レース':'予選'}終了`;R0.push(row('接触速度',r.kmh+' km/h'));}
+  else if(r.kind==='race'){$('rH').textContent='3周レース';big.textContent=r.pos+'位';$('rS').textContent=r.pos===1?'優勝おめでとうございます':'10台中';R0.push(row('レース時間',r.total),row('最高速',r.top+' km/h'));}
+  else{$('rH').textContent=r.valid?'予選アタック終了':'トラックリミット超過';big.textContent=r.time;$('rS').textContent=r.valid?r.grade:'はみ出したため記録になりません';r.sec3.forEach((x,i)=>R0.push(row('S'+(i+1),x)));R0.push(row('最高速',r.top+' km/h'),row('最大横G',r.lat+' G'));
+    if(r.valid){const d=prevBest==null?null:r.sec-prevBest;R0.push(row('自己ベスト',d==null?'初記録':d<0?'更新 −'+(-d).toFixed(3):'+'+d.toFixed(3)));if(SHARE.target){const q=r.sec-SHARE.target;R0.push(row('挑戦タイム '+fmt(SHARE.target),q<0?'撃破 −'+(-q).toFixed(3):'届かず +'+q.toFixed(3)));}}}
+  $('rL').replaceChildren(...R0);$('xGo').href=SHARE.intent(r);$('rT').textContent=SHARE.text(r)+'\n'+SHARE.link(r);
+  const c=SHARE.card(shot,r);$('rI').src=c.toDataURL('image/jpeg',.9);r.file=null;$('xIm').hidden=true;c.toBlob(b=>{if(!b)return;const f=new File([b],'suzuka-cockpit-attack.png',{type:'image/png'});let ok=false;try{ok=!window.claude&&!!navigator.canShare?.({files:[f]});}catch(e){}if(ok&&res===r){r.file=f;$('xIm').hidden=false;}},'image/png');
+  D.scrollTop=0;if(!D.open)D.showModal();$('xGo').focus();}
+// 区間: S1=ダンロップ出口まで, S2=スプーン出口まで, S3=残り
+const SEC=[2060,4110];let secT=[0,0],stat={top:0,lat:0},prevBest=null,shotReq=null,shot=null;
+const cornerAt=s=>{let n='メインストレート';for(const [a,x] of T.CORNERS)if(s>=a-60)n=x;if(s>5715||s<605)n='メインストレート';if(s>4105&&s<4865)n='西ストレート';return n;};
+function lineCross(prevS,s){if(finished)return;for(let k=0;k<2;k++)if(lapNo>=1&&prevS<SEC[k]&&s>=SEC[k]&&prevS>SEC[k]-300)secT[k]=clockLap;if(prevS>T.LEN*.7&&s<T.LEN*.3){
+    if(mode==='attack'&&lapNo>=1)return qualiEnd();
+    if(lapNo>=1){last=clockLap;if(mode==='attack'&&valid||mode==='race'&&valid){if(best==null||last<best){best=last;bestSp=splits.slice();store.set('best4',best);store.set('split4',bestSp.map(x=>+x.toFixed(3)));say('自己ベスト '+fmt(best),'g',4);}else say(fmt(last),'',3);}else if(lapNo>=1)say(fmt(last)+(valid?'':' 無効'),'',3);}
     lapNo++;clockLap=0;splits=[];valid=!car.out;car.harv=0;car.used=0;car.ot=false;
     if(mode==='attack')car.otArmed=true;else{car.otArmed=!!car.otNext;car.otNext=false;if(car.otArmed){say(tch.on?'オーバーテイク使用可':'オーバーテイク使用可 Eキー','g',3);SND.beep(1000);}}
     if(mode==='race'&&lapNo>3)finish();}
   if(mode==='race'&&prevS<5735&&s>=5735&&prevS>5235){const L=order(),m=L.findIndex(x=>x.me);car.otNext=m>0&&(L[m-1].p-L[m].p)/Math.max(20,car.vx)<1;}}
-function finish(){finished=true;const L=order(),m=L.findIndex(x=>x.me)+1;SND.hush();$('pT').textContent=m===1?'優勝':`${m}位でフィニッシュ`;$('pB').textContent=`レース時間 ${fmt(raceT)}、ベストラップ ${fmt(best)}`;$('pC').hidden=$('pF').hidden=$('pX').hidden=true;$('pZ').hidden=true;setTimeout(()=>$('dP').showModal(),900);}
+function finish(){finished=true;const L=order(),p=L.findIndex(x=>x.me)+1;SND.hush();shotReq=true;setTimeout(()=>result({kind:'race',pos:p,total:fmt(raceT),top:Math.round(stat.top*3.6)}),900);}
 function stepRivals(dt){const me={s:car.loc.s,d:car.loc.d,v:car.vx,p:car.lapDist+car.grid,me:true};
   for(const r of rivals){if(r.react>0){r.react-=dt;continue;}
     const i=T.wrap(Math.round(r.s/T.DS)),z=T.wrap(i+Math.round(r.v*.1/T.DS));let vt=prof[z]*r.k,want=T.line[i];
@@ -969,7 +1016,7 @@ function sim(dt){
   if(mode==='demo'){const a=autopilot(car,prof,.92);car.smOn=a.sm;car.map=1;Object.assign(inp,a);stepCar(car,inp,dt,{abs:true,tc:true});if(car.soc<4e5)car.map=0;car.ev=null;if(car.out||car.vx<2&&car.t>6)resetCar(5585,null,50);return;}
   if(!started||fix>0){car.vx=0;fix=Math.max(0,fix-dt);car.rpm+=((inp.thr>.1?10500:4600)-car.rpm)*dt*5;car.thr=0;car.kgf=inp.kgf;}
   else{if($('oSm').checked&&T.inZone(car.loc.s)&&inp.thr>.9&&inp.kgf<1&&car.vx>40&&Math.abs(inp.steer)<.25)car.smOn=true;
-    const ps=car.loc.s;stepCar(car,inp,dt,opts);const ev=car.ev;if(ev){car.ev=null;smash(ev);if(ev.sev>1.5)SND.crunch(ev.g??ev.sev*4);SND.thud(ev.sev*(ev.out?2.5:1.2));shake=Math.max(shake,clamp(.15+(ev.g??ev.sev*3)/32,.2,1.6));if(car.imp){kick(car.imp);car.imp=null;}else if(ev.sev<3)HD.vx+=ev.side*-.12;if(ev.out&&!outT){outT=.001;tscale=calm<1?1:.42;valid=false;say('大破。走行不能です','w',4);}else if(!ev.out)say(ev.sev>=1.5?'部品が脱落。空力が不安定です':'接触','w',2.5);}if(outT){outT+=dt;if(outT>.55)tscale=1;if(outT>3.4&&!finished)retire();}
+    const ps=car.loc.s;stepCar(car,inp,dt,opts);if(!finished&&!car.out){stat.top=Math.max(stat.top,car.vx);stat.lat=Math.max(stat.lat,Math.min(6.5,Math.abs(car.ay)/G));}const ev=car.ev;if(ev){car.ev=null;smash(ev);if(ev.sev>1.5)SND.crunch(ev.g??ev.sev*4);SND.thud(ev.sev*(ev.out?2.5:1.2));shake=Math.max(shake,clamp(.15+(ev.g??ev.sev*3)/32,.2,1.6));if(car.imp){kick(car.imp);car.imp=null;}else if(ev.sev<3)HD.vx+=ev.side*-.12;if(ev.out&&!outT){outT=.001;car.outAt=cornerAt(car.loc.s);setTimeout(()=>shotReq=true,380);tscale=calm<1?1:.42;valid=false;say('大破。走行不能です','w',4);}else if(!ev.out)say(ev.sev>=1.5?'部品が脱落。空力が不安定です':'接触','w',2.5);}if(outT){outT+=dt;if(outT>.55)tscale=1;if(outT>3.4&&!finished)retire();}
     clockLap+=dt;if(car.loc.s!==ps)lineCross(ps,car.loc.s);
     const k=Math.floor(car.loc.s/20);if(lapNo>=1&&splits[k]==null){splits[k]=clockLap;if(bestSp&&bestSp[k]!=null&&k>1)deltaV=clockLap-bestSp[k];}
     if(!car.out&&Math.abs(car.loc.d)>T.hw[car.loc.i]+1.05){offAcc+=dt;if(offAcc>.12&&valid){valid=false;say('トラックリミット超過。この周は無効です','w',2.4);}}else offAcc=0;}
@@ -1036,10 +1083,11 @@ function draw(){frame++;
 let tp0=0,slow=0,fast=0;function loop(t){requestAnimationFrame(loop);const raw=(t-tp0)/1000;tp0=t;const dt=clamp(raw,0,.05);if(!R||paused&&frame>2)return;tick(dt);
   // 重いときは解像度を下げ、余裕があれば戻す
   if(raw>.024&&raw<.3)slow+=raw;else slow=Math.max(0,slow-dt*.7);if(raw<.0125)fast+=dt;else fast=0;if(slow>2.2&&scale>.55){scale=Math.max(.55,scale-.12);slow=0;size();}else if(fast>9&&scale<1){scale=Math.min(1,scale+.08);fast=0;size();}}
-function tick(dt){dt*=tscale;if(mode!=='demo'&&!finished)readInput(dt);if(finished){inp.thr=0;inp.kgf=20;}
+function tick(dt){dt*=tscale;if(mode!=='demo'&&!finished)readInput(dt);if(finished&&!car.out)Object.assign(inp,autopilot(car,prof,.7),{boost:false});
   if(mode==='race'&&!started){const p=lightT;lightT+=dt;const n=Math.floor((lightT-1.6)/.9)+1,go=1.6+.9*5+(car.goD??=.6+Math.random()*1.4);const ls=$('lights').children;for(let i=0;i<5;i++){const on=i<n&&lightT<go;if(on&&!ls[i].classList.contains('on'))SND.beep(520,.15);ls[i].classList.toggle('on',on);W.lamps[i].material.emissiveIntensity=on?5:0;}if(lightT>=go){started=true;SND.beep(1040,.3);setTimeout(()=>$('lights').hidden=true,500);}}
   simAcc+=dt;const h=1/240;let k=0;while(simAcc>=h&&k<14){sim(h);car.ev&&0;inp.up=inp.down=false;simAcc-=h;k++;}if(k>=14)simAcc=0;
-  view(dt);placeRivals();if(mode!=='demo')hud(dt);lcd(dt);SND.update(car,mode!=='demo'&&!finished);draw();}
+  view(dt);placeRivals();if(mode!=='demo')hud(dt);lcd(dt);SND.update(car,mode!=='demo'&&!finished);draw();
+  if(shotReq){shotReq=null;const g=$('gl'),k=Math.min(1,1280/g.width),c=document.createElement('canvas');c.width=g.width*k|0;c.height=g.height*k|0;try{c.getContext('2d').drawImage(g,0,0,c.width,c.height);shot=c;}catch(e){}}}
 // ---------- 起動 ----------
 const step=(p,t)=>new Promise(r=>{$('loadB').style.width=p+'%';if(t)$('loadT').textContent=t;setTimeout(r,30);});
 async function boot(){try{
@@ -1058,6 +1106,9 @@ let going=false;const go=async(m,e)=>{if(going)return;going=true;SND.start();if(
     try{await Promise.race([document.documentElement.requestFullscreen?.({navigationUI:'hide'}),new Promise(r=>setTimeout(r,400))]);await screen.orientation?.lock?.('landscape');}catch(x){}
     document.body.classList.toggle('tilt',TILT.on);size();}
   const note=tch.on&&$('oTl').value==='tilt'&&!TILT.on;begin(m);if(note)say('傾きを使えないため、左下のドラッグで操舵します','w',5);going=false;};
+$('rA').onclick=()=>begin(mode);$('rM').onclick=toTitle;$('dRes').addEventListener('cancel',e=>e.preventDefault());
+$('xIm').onclick=async()=>{if(!res?.file)return;try{await navigator.share({files:[res.file],text:SHARE.text(res)+'\n'+SHARE.link(res)});}catch(e){}};
+if(SHARE.target){$('chal').hidden=false;$('chalT').textContent=fmt(SHARE.target);}
 $('goA').onclick=e=>go('attack',e);$('goR').onclick=e=>go('race',e);$('pZ').onclick=()=>{TILT.center();resume();};$('pF').onclick=()=>{resume();recover(false);};$('pX').onclick=()=>{resume();recover(true);};
 $('set').onclick=$('pS').onclick=()=>{$('dS').showModal();};
 {const o=store.get('oTr',null);if(o&&store.get('oAr',null)==null){store.set('oAr',o);store.set('oAl',o);}}
@@ -1090,7 +1141,7 @@ for(const n of ['touchstart','touchmove','touchend'])for(const el of [$('touch')
 for(const n of ['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault();},{passive:false});document.addEventListener('contextmenu',e=>{if(tch.on)e.preventDefault();});
 let lastTap=0;document.addEventListener('touchend',e=>{const t=e.timeStamp;if(t-lastTap<350&&!e.target.closest('button,select,input,a,label')&&e.cancelable)e.preventDefault();lastTap=t;},{passive:false});
-window.__game={SET,HD,BD,kick,C:()=>C,DB:()=>DB,tch,size,EYE,readInput,order,get lap(){return {lapNo,last,best,valid,raceT,clockLap};},get car(){return car;},get rivals(){return rivals;},tick,begin,toTitle,act,K,sim,view,draw,get mode(){return mode;},stop(){paused=true;frame=9;},set auto(f){this._a=f;},inp,get finished(){return finished;}};
+window.__game={SET,HD,BD,kick,C:()=>C,DB:()=>DB,tch,size,EYE,readInput,order,get lap(){return {lapNo,last,best,valid,raceT,clockLap};},get car(){return car;},get rivals(){return rivals;},tick,begin,toTitle,act,K,sim,view,draw,get mode(){return mode;},stop(){paused=true;frame=9;},set auto(f){this._a=f;},inp,get finished(){return finished;},result,get res(){return res;}};
 boot();
 }
 
