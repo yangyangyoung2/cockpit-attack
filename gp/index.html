@@ -92,7 +92,7 @@ dialog{border:0;border-top:5px solid var(--coral);background:#0c2f3e;color:var(-
 #rL div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-top:1px solid var(--line);font-size:15px}#rL b{font:700 19px/1.3 var(--num)}#rI{width:100%;aspect-ratio:16/9;display:block;-webkit-user-select:auto;user-select:auto}#dRes details{margin-top:8px;font-size:14px}#dRes summary{cursor:pointer;min-height:32px}#rT{white-space:pre-line;overflow-wrap:anywhere;background:rgba(0,0,0,.25);padding:10px}
 .sh{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:sticky;bottom:-22px;background:inherit;padding:10px 0 22px;margin-bottom:-22px}.sh a,.sh button{min-height:52px;padding:0 20px;font:900 16px var(--ja);display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:rgba(247,244,236,.16);color:var(--ink)}.sh a{background:var(--ink);color:#0a1418;flex:1 1 220px;justify-content:center;font-size:18px}.sh svg{width:20px;height:20px}
 #dD{width:min(600px,94vw)}.fl{display:grid;gap:3px;font-size:14px}#dD input{min-height:46px;font:700 18px var(--ja);background:#071c26;color:var(--ink);border:1px solid #6d98a8;padding:0 12px;border-radius:0;width:100%;-webkit-user-select:auto;user-select:auto}.du2{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}.du2 h3{margin:14px 0 6px}.big{min-height:50px;width:100%;font-weight:900;font-size:17px;background:var(--coral);color:#fff;padding:0 14px}.jn{display:grid;grid-template-columns:1fr auto;gap:8px}.jn .big{background:#1f5fe0;width:auto;min-width:76px}#duCo{text-transform:uppercase;letter-spacing:.08em}
-#duK{display:block;font:italic 800 58px/1.1 var(--num);letter-spacing:.14em;color:var(--sun);-webkit-user-select:text;user-select:text}.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:6px 0 4px}.vs div{background:rgba(7,28,38,.6);padding:10px 14px;border-left:5px solid #1f5fe0}.vs div:last-child{border-left-color:#c62f22}.vs b{display:block;font-size:20px;font-weight:900;overflow-wrap:anywhere}.vs span{font-size:14px;color:var(--dim)}.vs span.ok,#duP.ok{color:var(--mint)}#duP{font-size:19px}#duP.mid{color:var(--sun)}#duP.ng{color:#ff9a80}.vs i{font:italic 800 34px var(--num)}#dD .opt{align-items:center}#duG:disabled{opacity:.6}#duM.bad{color:#ffb09c}#duM:empty{display:none}.nt{font-size:13px;color:#bcd2d8}.go .sub:first-child{background:rgba(247,244,236,.14);color:var(--ink)}
+.iv{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px}#duK{font:italic 800 40px/1 var(--num);letter-spacing:.12em;color:var(--sun);-webkit-user-select:text;user-select:text;margin-right:auto}.ph{display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px}.ph h3{margin:0}#duP{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:5px 8px}#duP div{display:grid;grid-template-columns:minmax(0,1fr) auto 5em;gap:10px;align-items:center;background:rgba(7,28,38,.6);padding:7px 12px}#duP b{overflow-wrap:anywhere;font-size:16px}#duP span{font-size:14px;color:var(--dim);text-align:right}#duP i{font:700 15px var(--num)}#duP .ok{color:var(--mint)}#duP .mid{color:var(--sun)}#duP .ng{color:#ff9a80}#dD [hidden]{display:none!important}#dD .opt{align-items:center}#duG:disabled{opacity:.6}#duM.bad{color:#ffb09c}#duM:empty{display:none}.nt{font-size:13px;color:#bcd2d8}.go .sub:first-child{background:rgba(247,244,236,.14);color:var(--ink)}
 @media(max-width:560px) and (min-height:600px){body:not(.rot) .du2{grid-template-columns:1fr;gap:0}}
 #load{position:absolute;inset:0;display:grid;place-content:center;background:var(--deep);gap:12px;text-align:center;font-weight:700}#load .bar{width:260px;height:6px}#load .bar i{background:var(--coral)}
 @media(max-width:560px) and (min-height:600px){body:not(.rot) .rg{grid-template-columns:minmax(0,1fr)}}body.rot #dRes{width:min(860px,94vh)}body.rot #rB{font-size:58px}@media(max-height:460px){#rB{font-size:58px}dialog{padding:14px 20px}.tab{top:-14px}.sh{bottom:-14px;padding-bottom:14px;margin-bottom:-14px}}
@@ -120,19 +120,18 @@ body.coarse .keys,body.coarse #whl{display:none}.tonly{display:none!important}bo
 <main id="title" hidden>
  <div><h1>フォーミュラ<wbr>アタック</h1><p class="ld" id="coL"></p><div id="coP" role="group" aria-label="コースを選ぶ"></div>
  <div id="chal" hidden>挑戦状が届いています。<b id="chalT" class="n"></b> を破れますか？</div>
- <div class="md"><button id="goA"><strong>予選アタック</strong><span>1周勝負<br>ベスト <b id="tiB">–</b><br>世界記録 <b id="tiW">–</b> <i id="tiN"></i></span></button><button id="goR"><strong>決勝レース</strong><span>3周<br>10台で競う</span></button><button id="goD"><strong>デュエル</strong><span>1対1<br>友だちと対戦</span></button></div>
+ <div class="md"><button id="goA"><strong>予選アタック</strong><span>1周勝負<br>ベスト <b id="tiB">–</b><br>世界記録 <b id="tiW">–</b> <i id="tiN"></i></span></button><button id="goR"><strong>決勝レース</strong><span>3周<br>10台で競う</span></button><button id="goD"><strong>みんなで対戦</strong><span>2〜8人<br>友だちと走る</span></button></div>
  <div class="opt"><label>相手の速さ<select id="oD"><option value=".80">やさしい</option><option value=".87" selected>ふつう</option><option value=".94">速い</option></select></label><label class="tonly">ハンドル<select id="oTl"><option value="tilt">スマホを傾ける</option><option value="drag">画面をドラッグ</option></select></label><button class="sb" id="set">設定</button></div><p id="tiltM" class="tonly" role="status"></p></div>
  <div><div class="keys"><div><kbd>↑ W</kbd>THROTTLE</div><div><kbd>↓ S</kbd>BRAKE 約60kgf</div><div><kbd>Shift+↓</kbd>強く踏む 140kgfまで</div><div><kbd>← → A D</kbd>ハンドル</div><div><kbd>Space</kbd>BOOST MODE</div><div><kbd>E</kbd>OVERTAKE MODE</div><div><kbd>Q</kbd>ACTIVE AERO</div><div><kbd>1 2 3</kbd>充電 / 標準 / 攻め</div><div><kbd>Z X</kbd>手動変速 下 / 上</div><div><kbd>R</kbd>コースに復帰</div><div><kbd>T</kbd>修理（大破前のみ）</div><div><kbd>V</kbd>視点切り替え</div><div><kbd>B</kbd>押す間ミラー</div><div><kbd>Esc</kbd>一時停止</div></div>
  <button class="mini" id="help">マシンの仕組みを読む</button> &nbsp; <button class="mini" id="whl">ハンドルコントローラーの設定</button></div>
 </main>
 <dialog id="dS"><h2>設定</h2><div class="tab" role="tablist"><button role="tab" data-tab="0" aria-selected="true">操作</button><button role="tab" data-tab="1" aria-selected="false">音</button><button role="tab" data-tab="2" aria-selected="false">画面</button><button role="tab" data-tab="3" aria-selected="false">補助</button></div><section role="tabpanel"><h3>ブレーキ(スマホ)</h3><div class="opt"><label>強さの決め方<select id="oBk"><option value="tap">画面をたたいた強さ</option><option value="pos">ボタンを押す位置</option></select></label></div><p>強くたたくほど強くかかり、離すまで続きます。踏んだまま指を下へずらすと強く、上へずらすと弱くなります。</p><div class="go"><button id="bkS">たたく強さを合わせる</button></div><p id="bkM" class="n2" role="status"></p><button id="bkT" hidden><b>ここをたたく</b></button><h3>振動</h3><div class="opt"><label><input type="checkbox" id="oHp" checked>縁石と砂利で振動させる</label><button class="sb" id="hpT">試す</button></div><p id="hpM" role="status"></p><h3>傾き操作</h3><div class="tp" aria-hidden="true"><i id="tpv"></i></div><p id="tpn" class="n2"></p><div class="go"><button id="setC">左右を測って合わせる</button><button id="setZ">いまの角度を中央にする</button></div><p id="calM" role="status"></p><label class="sl" for="oAr"><span>右にフルで切れる角度</span><output id="oArO"></output><input type="range" id="oAr" min="10" max="70" step="1" value="32" data-u="°"></label><label class="sl" for="oAl"><span>左にフルで切れる角度</span><output id="oAlO"></output><input type="range" id="oAl" min="10" max="70" step="1" value="32" data-u="°"><small>小さいほど敏感です。左右で効きが違うときは別々に変えられます</small></label><label class="sl" for="oAc"><span>中央付近の鈍さ</span><output id="oAcO"></output><input type="range" id="oAc" min="0" max="100" step="5" value="45" data-u="%"><small>上げると、小さな傾きでは切れにくく、大きく傾けると急に切れます</small></label><label class="sl" for="oAf"><span>高速時の効き</span><output id="oAfO"></output><input type="range" id="oAf" min="40" max="100" step="5" value="80" data-u="%"><small>下げると、直線でふらつきにくくなります</small></label><label class="sl" for="oTd"><span>中央の遊び</span><output id="oTdO"></output><input type="range" id="oTd" min="0" max="8" step="0.5" value="1" data-u="°"></label><label class="sl" for="oTm"><span>なめらかさ</span><output id="oTmO"></output><input type="range" id="oTm" min="0" max="100" step="5" value="40" data-u="%"><small>上げると手ぶれが減り、反応は少し遅れます</small></label></section><section role="tabpanel" hidden><h3>音量</h3><label class="sl" for="oVm"><span>全体</span><output id="oVmO"></output><input type="range" id="oVm" min="0" max="100" step="5" value="80" data-u="%"></label><label class="sl" for="oVe"><span>エンジン・モーター</span><output id="oVeO"></output><input type="range" id="oVe" min="0" max="100" step="5" value="80" data-u="%"></label><label class="sl" for="oVf"><span>路面・風・衝突・通知</span><output id="oVfO"></output><input type="range" id="oVf" min="0" max="100" step="5" value="80" data-u="%"></label></section><section role="tabpanel" hidden><h3>視点</h3><div class="opt"><label>カメラ<select id="oVw"><option value="top">ヘルメットの後ろ上</option><option value="eye">ドライバーの目線</option><option value="chase">車の後ろから</option></select></label></div><h3>画面の動き</h3><label class="sl" for="oMs"><span>路面の揺れ</span><output id="oMsO"></output><input type="range" id="oMs" min="0" max="150" step="5" value="80" data-u="%"></label><label class="sl" for="oMv"><span>頭の動き</span><output id="oMvO"></output><input type="range" id="oMv" min="0" max="150" step="5" value="80" data-u="%"><small>加減速と横Gで頭が振られる量です。酔うときは下げてください</small></label><label class="sl" for="oMa"><span>コーナーへの視線</span><output id="oMaO"></output><input type="range" id="oMa" min="0" max="100" step="5" value="35" data-u="%"></label><label class="sl" for="oMf"><span>視野角</span><output id="oMfO"></output><input type="range" id="oMf" min="-10" max="14" step="1" value="0" data-u="°"></label></section><section role="tabpanel" hidden><h3>運転補助と表示</h3><div class="opt"><label><input type="checkbox" id="oAbs" checked>ABS</label><label><input type="checkbox" id="oTc" checked>トラクション制御</label><label><input type="checkbox" id="oGear" checked>自動変速</label><label><input type="checkbox" id="oSm">ストレートモード自動</label><label><input type="checkbox" id="oLine" checked>走行ライン</label><label>ゴースト <select id="oGh"><option value="wr">世界記録</option><option value="me">自分のベスト</option><option value="off">出さない</option></select></label><label><input type="checkbox" id="oSnd" checked>音を出す</label><label>画質 <select id="oQ"><option value="2">高</option><option value="1">中</option><option value="0">低</option></select></label></div><p>画質を変えるとページを読み込み直します。補助は次の走行から反映されます。</p><p>ゴーストは予選アタックだけに出ます。世界記録を出すと、その走りと、自分で入力した名前がほかの人にも公開されます。「坂の効き」を変えた走りは世界記録になりません。</p><h3>コース</h3><label class="sl" for="oHk"><span>坂の効き</span><output id="oHkO"></output><input type="range" id="oHk" min="0" max="250" step="10" value="150" data-u="%"><small>100%が実際の物理です。上げると、上りで伸びにくく、下りで伸びやすくなります</small></label></section><div class="go"><button data-close>閉じる</button><button id="setR">スライダーを初期値に戻す</button></div></dialog>
-<dialog id="dD"><h2>デュエル（1対1）</h2>
+<dialog id="dD"><h2>みんなで対戦（2〜8人）</h2>
 <div id="duA"><p id="duIv" class="n2" hidden>対戦に招待されています。「入る」を押してください。</p>
-<label class="fl">名前（相手に表示、省略可）<input id="duNm" maxlength="10" autocomplete="off"></label>
-<div class="du2"><div><h3>相手を呼ぶ</h3><button class="big" id="duH">部屋を作る</button></div><div><h3>招待された</h3><div class="jn"><input id="duCo" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="あいことば 5文字" placeholder="あいことば"><button class="big" id="duJ">入る</button></div></div></div></div>
-<div id="duB" hidden><div id="duI"><p>このリンクかあいことばを相手に送ってください。</p><b id="duK" class="n"></b></div></div>
-<div id="duC" hidden><div class="vs"><div><b id="duN"></b><span id="duR1"></span></div><i class="n">VS</i><div><b id="duY"></b><span id="duR2"></span></div></div><div class="opt"><label>周回<select id="duL"><option value="1">1周</option><option value="3">3周</option></select></label><span>通信の遅れ <b id="duP" class="n"></b></span></div><div class="go"><button id="duG">準備OK、走る</button><button id="duQ">部屋を出る</button></div></div>
-<p id="duM" class="n2" role="status"></p><div class="go" id="duW" hidden><button id="duS">リンクを送る</button><button id="duCp">コピー</button><button id="duX" class="sub">やめる</button></div><p class="nt" id="duT">2台を直接つなぐため、相手側に接続情報（IPアドレス）が伝わります。知っている人と遊んでください。離れた場所どうしでも遊べます。</p><div class="go" id="duZ"><button data-close class="sub">閉じる</button></div></dialog>
+<label class="fl">名前（ほかの参加者に表示、省略可）<input id="duNm" maxlength="10" autocomplete="off"></label>
+<div class="du2"><div><h3>友だちを呼ぶ</h3><button class="big" id="duH">部屋を作る</button></div><div><h3>招待された</h3><div class="jn"><input id="duCo" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="あいことば 5文字" placeholder="あいことば"><button class="big" id="duJ">入る</button></div></div></div></div>
+<div id="duC" hidden><div class="iv"><span>あいことば</span><b id="duK" class="n"></b><button class="sb" id="duS">リンクを送る</button><button class="sb" id="duCp">コピー</button></div><div class="ph"><h3 id="duN"></h3><label>周回 <select id="duL"><option value="1">1周</option><option value="3">3周</option></select></label></div><div id="duP"></div><div class="go"><button id="duG">準備OK、走る</button><button id="duF" hidden>準備できた人だけで始める</button><button id="duQ" class="sub">部屋を出る</button></div></div>
+<p id="duM" class="n2" role="status"></p><div class="go" id="duW" hidden><button id="duX" class="sub">やめる</button></div><p class="nt" id="duT">部屋主の端末と直接つなぐため、部屋主と参加者のあいだで接続情報（IPアドレス）が伝わります。知っている人と遊んでください。部屋主が画面を閉じると、部屋も終わります。</p><div class="go" id="duZ"><button data-close class="sub">閉じる</button></div></dialog>
 <dialog id="dH"><h2>マシンの仕組み</h2>
 <h3>ブレーキ</h3><p>踏んだ力がそのまま制動力になります。踏力バーの白い線が、いまのグリップで耐えられる上限です。速いほどダウンフォースで上限が上がり、減速すると下がるので、最初に強く踏んで徐々に抜きます。ABSを切ると、線を越えた時点で前輪がロックして曲がらなくなります。</p>
 <h3>充電と放電</h3><p>ブレーキとアクセルオフで発電し、最大4MJまで貯めます。1周に回収できるのは予選<span id="hEq"></span>MJ、レース<span id="hEr"></span>MJです(コースごとに違い、2026年に使われた上限が元)。50km/h未満ではモーターを使えません。「充電」は電気を使わず、高速の全開中に最大350kWで発電します。「標準」は6割、「攻め」は全量を自動で使います。Spaceを押している間は350kWを出します。</p>
@@ -1117,7 +1116,7 @@ const SHARE={
   grade(t){const q=t/CO.ref;return q<.94?'ポールポジション級':q<.98?'予選トップ10級':q<1.036?'予選第2ラウンド級':q<1.146?'予選通過レベル':q<1.326?'完走レベル':'慣熟走行レベル';},
   text(r){const tag='#フォーミュラアタック';
     if(r.kind==='crash')return `${r.place}${r.car?'で前の車':'の壁'}に${r.kmh}km/hで突っ込み、${r.g}Gの衝撃でレース終了💥\n\n${CO.em} 2026年型フォーミュラ風マシンで1周アタック【非公式】\n${tag}`;
-    if(r.kind==='duel')return `1対1のデュエルで${r.w>0?(r.why==='hiscrash'?'相手のクラッシュにより勝利':(r.about?'約':'')+r.gap.toFixed(r.about?1:3)+'秒差で勝利')+'🏆':r.w<0?(r.why==='crash'?r.g+'Gの衝撃でクラッシュして敗北💥':'敗北…🏁'):r.cut?'は途中で中断🏁':'2台ともクラッシュ、引き分け💥'}\n次の挑戦者、募集中\n\n${CO.em} 2026年型フォーミュラ風マシンで1対1の勝負【非公式】\n${tag}`;
+    if(r.kind==='duel')return `${r.cut?'対戦が途中で中断🏁':r.n>2?`${r.n}人で対戦して${r.pos}位${r.pos===1?'🏆':r.g?`、${r.g}Gの衝撃でクラッシュ💥`:'🏁'}`:`1対1の対戦で${r.w>0?'勝利🏆':r.g?r.g+'Gの衝撃でクラッシュして敗北💥':'敗北…🏁'}`}\n次の挑戦者、募集中\n\n${CO.em} 2026年型フォーミュラ風マシンで友だちと対戦【非公式】\n${tag}`;
     if(r.kind==='race')return `3周レースで10台中${r.pos}位！${r.pos===1?'🏆':'🏁'}\n最高速 ${r.top}km/h\n\n${CO.em} 2026年型フォーミュラ風マシンで1周アタック【非公式】\n${tag}`;
     if(!r.valid)return `予選アタックは ${r.time}…と思ったら、はみ出して記録抹消🏁\n\n${CO.em} 2026年型フォーミュラ風マシンで1周アタック【非公式】\n${tag}`;
     return `予選アタック ${r.time} 🏁（${r.grade}）\n最高速 ${r.top}km/h\nこの記録、破れる？\n\n${CO.em} 2026年型フォーミュラ風マシンで1周アタック【非公式】\n${tag}`;},
@@ -1130,7 +1129,7 @@ const SHARE={
     const t=(s,x,y,sz,f,fam=F,wt=900,mw=1080)=>{g.font=`${wt} ${sz}px ${fam}`;g.fillStyle=f;g.textAlign='left';g.textBaseline='alphabetic';g.fillText(s,x,y,mw);};
     t('フォーミュラアタック',60,92,36,'#fff');flag(g,CID,430,58,60);g.fillStyle='#ff5a3c';g.fillRect(60,112,76,7);
     if(cr){t(r.place+'でクラッシュ',60,210,46,'#ffd9d0');t(String(r.g),54,440,250,'#fff',N,800,420);g.font=`800 250px ${N}`;const w=Math.min(420,g.measureText(String(r.g)).width);t('G',70+w,440,130,'#ff8a70',N,800);t('の衝撃でレース終了',60,520,54,'#fff');t(`${r.kmh}km/hで${r.car?'前の車に追突':'壁に接触'}`,60,588,34,'#ffd9d0',F,700);}
-    else if(r.kind==='duel'){t(`デュエル ${r.laps}周勝負`,60,210,46,'#bfe6ee');t(r.cut?'NO GAME':r.w>0?'WIN':r.w<0?'LOSE':'DRAW',54,440,230,r.w>0?'#ffdf3a':'#fff',N,800,700);t(r.gap!=null?`${r.about?'約':''}${r.gap.toFixed(r.about?1:3)}秒差`:r.why==='hiscrash'?'相手がクラッシュ':r.why==='crash'?`${r.g}Gの衝撃でクラッシュ`:r.why==='both'?'2台ともクラッシュ':'',60,530,44,'#fff');}
+    else if(r.kind==='duel'){t(r.cut?'対戦':`${r.n}人で対戦 ${r.laps}周勝負`,60,210,46,'#bfe6ee');t(r.cut?'NO GAME':r.n>2?`P${r.pos}`:r.w>0?'WIN':'LOSE',54,440,230,r.w>0?'#ffdf3a':'#fff',N,800,700);t(r.cut?'':r.line,60,530,44,'#fff');}
     else if(r.kind==='race'){t('3周レース',60,210,46,'#bfe6ee');t(String(r.pos),54,440,250,'#fff',N,800);g.font=`800 250px ${N}`;t('位',76+g.measureText(String(r.pos)).width,436,96,'#ffdf3a');t(`10台中 / 最高速 ${r.top}km/h`,60,530,40,'#fff');}
     else{t(r.valid?'予選アタック':'予選アタック（記録抹消）',60,210,46,r.valid?'#bfe6ee':'#ffb3a2');t(r.time,54,392,190,r.valid?'#fff':'#b9c4c8',N,800,760);t(r.valid?r.grade:'トラックリミット超過',60,464,46,'#ffdf3a');t(`S1 ${r.sec3[0]}   S2 ${r.sec3[1]}   S3 ${r.sec3[2]}`,60,532,40,'#fff',N,700);t(`最高速 ${r.top}km/h　最大横G ${r.lat}G`,60,590,34,'#cfe3e8',F,700);}
     return c;}};
@@ -1140,7 +1139,7 @@ const SHARE={
 // 直接つながらない回線のための中継。公開のMQTTサーバーに、あいことばから作った鍵で暗号化して流す
 class Relay{constructor(code,host,on){Object.assign(this,{code,host,on,ready:false,dead:false,buf:new Uint8Array(0)});this.go();}
   static S(x){const b=new TextEncoder().encode(x);return[b.length>>8,b.length&255,...b];}
-  async go(){try{if(!this.key){const E=new TextEncoder(),k=await crypto.subtle.importKey('raw',E.encode(this.code),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:E.encode('fmatk-'+CID+'-relay-1'),iterations:150000},k,384));this.key=await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['encrypt','decrypt']);const r='fmatk-'+CID+'/'+[...b.slice(32)].map(x=>x.toString(16).padStart(2,'0')).join('');this.tx=r+(this.host?'/g':'/h');this.rx=r+(this.host?'/h':'/g');}
+  async go(){try{if(!this.key){const E=new TextEncoder(),k=await crypto.subtle.importKey('raw',E.encode(this.code),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:E.encode('fmatk-'+CID+'-relay-2'),iterations:150000},k,384));this.key=await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['encrypt','decrypt']);const r='fmatk-'+CID+'/'+[...b.slice(32)].map(x=>x.toString(16).padStart(2,'0')).join('');this.tx=r+(this.host?'/g':'/h');this.rx=r+(this.host?'/h':'/g');}
       if(this.dead)return;const w=this.w=new WebSocket(window.__mq||'wss://broker.emqx.io:8084/mqtt','mqtt');w.binaryType='arraybuffer';this.buf=new Uint8Array(0);
       w.onopen=()=>this.pk(0x10,[...Relay.S('MQTT'),4,2,0,40,...Relay.S('fa'+[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16)).join(''))]);
       w.onmessage=e=>{if(w===this.w)this.feed(new Uint8Array(e.data));};w.onclose=()=>{if(w!==this.w)return;clearInterval(this.pi);const was=this.ready;this.ready=false;if(!this.dead){this.on('down',was);this.rt=setTimeout(()=>this.go(),2500);}};}catch(e){}}
@@ -1150,75 +1149,102 @@ class Relay{constructor(code,host,on){Object.assign(this,{code,host,on,ready:fal
   async open(b){try{if(b.length>4000)return;const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},this.key,b.slice(12));if(!this.dead)this.on('data',JSON.parse(new TextDecoder().decode(p)));}catch(e){}}
   async send(o){if(!this.ready)return;const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},this.key,new TextEncoder().encode(JSON.stringify(o))));this.pk(0x30,[...Relay.S(this.tx),...iv,...c]);}
   close(){this.dead=true;clearInterval(this.pi);clearTimeout(this.rt);try{this.w?.close();}catch(e){}}}
-// 1対1の対戦。2台のブラウザを直接つなぎ、各自が自分の車だけを計算して位置を送り合う
-const DUEL={on:false,A:null,peer:null,conn:null,host:false,code:'',laps:1,me:'',you:'相手',off:0,rtt:1e9,st:null,seen:0,t0:0,goD:1,phase:'idle',mine:null,his:null,rd:false,yrd:false,
-  AB:'ABCDEFGHJKMNPQRSTUVWXYZ23456789',ID:'fmatk-'+CID+'1-',
+// 2〜8人の対戦。全員が部屋主のブラウザとつながり、各自が自分の車だけを計算して位置を送り合う
+const DUEL={on:false,A:null,peer:null,conn:null,host:false,code:'',laps:1,me:'',id:0,off:0,rtt:1e9,seen:0,t0:0,goD:1,phase:'idle',mine:null,rd:false,rc:false,C:new Map(),room:[],pl:[],rv:new Map(),out:new Map(),MAX:8,
+  AB:'ABCDEFGHJKMNPQRSTUVWXYZ23456789',ID:'fmatk-'+CID+'2-',
   opt:window.__peerOpt||{},
   num:x=>typeof x==='number'&&isFinite(x),name:x=>String(x??'').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,10),
   invited:(()=>{const m=/^#d=([A-Z2-9]{5})$/i.exec(location.hash||'');return m?m[1].toUpperCase():null;})(),
   link(){return GAME_URL+'#d='+this.code;},
   ui(m,bad){this.A.lobby(m,bad);},
   lib(){return window.Peer?Promise.resolve():this._l??=new Promise((ok,ng)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';s.onload=ok;s.onerror=()=>{this._l=null;s.remove();ng(new Error('lib'));};document.head.append(s);});},
-  // 部屋を作る / 入る
-  async open(code){this.close();this.host=!code;const run=this.run=(this.run||0)+1;this.phase='wait';this.code=code||[...crypto.getRandomValues(new Uint8Array(5))].map(x=>this.AB[x%this.AB.length]).join('');this.ui('接続の準備をしています');
-    this.relay(run);clearTimeout(this.lim);this.lim=setTimeout(()=>{if(run===this.run&&!this.conn&&!this.peer?.open&&!this.rl?.ready)this.ui('つなぎ役のサーバーに届きません。公開ページ(github.io)で開いているか、通信状況を確認してください',true);},12000);
+  // 部屋を作る / 入る。全員が部屋主とつながり、部屋主がみんなの状態を配る
+  async open(code){this.close();this.host=!code;const run=this.run=(this.run||0)+1;this.id=0;this.nx=1;this.phase='wait';this.code=code||[...crypto.getRandomValues(new Uint8Array(5))].map(x=>this.AB[x%this.AB.length]).join('');
+    if(this.host){this.phase='room';this.off=0;this.pg=setInterval(()=>this.beatH(),1000);this.fl=setInterval(()=>this.flush(),20);this.roster();}this.ui('接続の準備をしています');
+    this.relay(run);clearTimeout(this.lim);this.lim=setTimeout(()=>{if(run===this.run&&!this.conn&&!this.C.size&&!this.peer?.open&&!this.rl?.ready)this.ui('つなぎ役のサーバーに届きません。公開ページ(github.io)で開いているか、通信状況を確認してください',true);},12000);
     try{await this.lib();}catch(e){return;}
     if(run!==this.run||this.conn||this.viaR)return;const p=this.peer=this.host?new Peer(this.ID+this.code,this.opt):new Peer(this.opt);
-    p.on('open',()=>{if(run!==this.run)return;if(this.host){if(!this.conn)this.ui('相手を待っています');}else if(!this.conn)this.dial(run);});
-    p.on('connection',c=>{if(!this.host||this.conn&&this.conn.peer!==c.peer){c.on('open',()=>{c.send({k:'full'});setTimeout(()=>c.close(),400);});return;}this.wire(c,run);});
+    p.on('open',()=>{if(run!==this.run)return;if(this.host)this.ui('');else if(!this.conn)this.dial(run);});
+    p.on('connection',c=>{if(!this.host)return;const q=()=>[...this.C.values()].find(x=>x.c===c),add=()=>{if(run===this.run&&!q())this.add(c);return q();};c.on('open',add);c.on('data',d=>{const x=q()||add();if(x)this.getH(d,x);});c.on('close',()=>{const x=q();if(x)this.gone(x);});c.on('error',()=>{});});
     p.on('disconnected',()=>{if(run===this.run&&!this.conn)setTimeout(()=>this.wake(),1200);});
-    p.on('error',e=>{if(run!==this.run)return;if(e.type==='peer-unavailable'){this.ui('部屋を探しています。相手がゲームの画面を開いているか確認してください');clearTimeout(this.rt);this.rt=setTimeout(()=>this.dial(run),2500);}else if(e.type==='unavailable-id'){if(!this.conn)this.open();}else if(!this.conn&&!this.rl?.ready&&e.type!=='network'&&e.type!=='disconnected')this.ui('つながりませんでした。もう一度試してください',true);});},
+    p.on('error',e=>{if(run!==this.run)return;if(e.type==='peer-unavailable'){this.ui('部屋を探しています。部屋を作った人がゲームの画面を開いているか確認してください');clearTimeout(this.rt);this.rt=setTimeout(()=>this.dial(run),2500);}else if(e.type==='unavailable-id'){if(!this.C.size)this.open();}else if(!this.conn&&!this.C.size&&!this.rl?.ready&&e.type!=='network'&&e.type!=='disconnected')this.ui('つながりませんでした。もう一度試してください',true);});},
   // 部屋主は最初から中継でも待つ。入る側は、直接つながらないまま7秒たったら中継に切り替える
-  relay(run){this.viaR=false;const T=performance.now(),id=this.gid=Math.random().toString(36).slice(2,10);let R;const ok=()=>run===this.run&&this.rl===R;
-    const use=o=>{if(this.conn===R.c)return;const old=this.conn;this.conn=null;try{old?.close();}catch(e){}R.c={open:true,relay:true,peer:o,send:m=>R.send({f:this.host?0:id,m}),close(){this.open=false;}};this.join(R.c,run);};
+  relay(run){this.viaR=false;const T=performance.now(),id=Math.random().toString(36).slice(2,10);let R;const ok=()=>run===this.run&&this.rl===R;
     R=this.rl=new Relay(this.code,this.host,(k,d)=>{if(!ok())return;
-      if(k==='up'){if(this.host&&!this.conn)this.ui('相手を待っています');}
-      else if(k==='down'){if(this.conn&&this.conn===R.c)this.lost();}
-      else if(this.host){if(d?.join){const g=String(d.join).slice(0,12);if(this.conn&&this.conn!==R.c&&this.conn.peer!==d.p||this.conn&&this.conn===R.c&&R.c.peer!==g){R.send({full:g});return;}R.send({ok:g});use(g);}else if(this.conn&&this.conn===R.c&&d?.f===R.c.peer)this.get(d.m,R.c);}
-      else if(d?.full===id){if(!this.conn){this.close();this.ui('この部屋はもう2人そろっています',true);}}
-      else if(d?.ok===id){if(!this.conn)use('h');}
-      else if(d?.f===0&&this.conn&&this.conn===R.c)this.get(d.m,R.c);});
+      if(k==='up'){if(this.host)this.ui('');}
+      else if(k==='down'){if(this.conn&&this.conn===R.c)this.lost();else if(this.host)for(const q of [...this.C.values()])if(q.c.relay)this.gone(q);}
+      else if(this.host){if(d?.join){const g=String(d.join).slice(0,12);let q=[...this.C.values()].find(x=>x.c.relay&&x.c.peer===g);if(!q){for(const x of [...this.C.values()])if(d.p&&x.c.peer===d.p)this.gone(x);if(this.C.size>=this.MAX-1){R.send({full:g});return;}R.send({ok:g});this.add({open:true,relay:true,peer:g,send:m=>R.send({to:g,m}),close(){this.open=false;}});}else R.send({ok:g});}
+        else{const q=[...this.C.values()].find(x=>x.c.relay&&x.c.peer===d?.f);if(q)this.getH(d.m,q);}}
+      else if(d?.full===id){if(!this.conn){this.close();this.ui('この部屋は満員です（8人まで）',true);}}
+      else if(d?.ok===id){if(!this.conn){R.c={open:true,relay:true,peer:'h',send:m=>R.send({f:id,m}),close(){this.open=false;}};this.join(R.c,run);}}
+      else if(this.conn&&this.conn===R.c&&(d?.f===0||d?.to===id))this.get(d.m,R.c);});
     clearInterval(this.ri);if(!this.host)this.ri=setInterval(()=>{if(!ok()||this.conn){clearInterval(this.ri);return;}if(performance.now()-T>(window.__rlWait??7000)&&R.ready){if(!this.viaR){this.viaR=true;this.pid=this.peer?.id;clearTimeout(this.rt);try{this.peer?.destroy();}catch(e){}this.ui('直接つながらないため、中継でつないでいます');}R.send({join:id,p:this.pid});}},1500);},
   // 招待を送るためにほかのアプリへ切り替えると接続が切れるので、戻ったときにつなぎ直す
-  wake(){const R=this.rl;if(R&&!R.dead&&!this.conn&&(!R.w||R.w.readyState>1)){clearTimeout(R.rt);R.go();}const p=this.peer;if(p&&!this.conn&&p.disconnected&&!p.destroyed)try{p.reconnect();}catch(e){}},
-  dial(run){if(run!==this.run||this.conn||this.viaR||!this.peer?.open)return;this.ui('相手につないでいます');const c=this.peer.connect(this.ID+this.code,{reliable:false,serialization:'json'});clearTimeout(this.rt);this.rt=setTimeout(()=>{if(run===this.run&&!this.conn){try{c.close();}catch(e){}this.tries=(this.tries||0)+1;if(this.tries>=3)this.ui('相手と直接つながれません。どちらかがWi-Fiに切り替えると、つながることがあります',true);this.dial(run);}},9000);this.wire(c,run);},
-  wire(c,run){c.on('open',()=>{if(run!==this.run||this.conn||this.viaR)return;this.join(c,run);});
-    c.on('data',d=>{if(run===this.run)this.get(d,c);});c.on('close',()=>{if(this.conn===c)this.lost();});c.on('error',()=>{});},
-  join(c,run){{clearTimeout(this.rt);clearInterval(this.ri);clearTimeout(this.lim);this.conn=c;this.phase='room';this.rd=this.yrd=false;this.rtt=1e9;this.seen=performance.now();this.send({k:'hi',n:this.me});for(let i=0;i<6;i++)setTimeout(()=>this.ping(),i*160);clearInterval(this.pg);this.pg=setInterval(()=>this.beat(),1000);this.ui();}},
-  send(o){try{if(this.conn?.open)this.conn.send(o);}catch(e){}},
-  ping(){this.send({k:'p',t:performance.now()});},
+  wake(){const R=this.rl;if(R&&!R.dead&&(!R.w||R.w.readyState>1)){clearTimeout(R.rt);R.go();}const p=this.peer;if(p&&!this.conn&&p.disconnected&&!p.destroyed)try{p.reconnect();}catch(e){}},
+  dial(run){if(run!==this.run||this.conn||this.viaR||!this.peer?.open)return;this.ui('部屋につないでいます');const c=this.peer.connect(this.ID+this.code,{reliable:false,serialization:'json'});clearTimeout(this.rt);this.rt=setTimeout(()=>{if(run===this.run&&!this.conn){try{c.close();}catch(e){}this.tries=(this.tries||0)+1;if(this.tries>=3)this.ui('部屋主と直接つながれません。どちらかがWi-Fiに切り替えると、つながることがあります',true);this.dial(run);}},9000);
+    c.on('open',()=>{if(run!==this.run||this.conn||this.viaR)return;this.join(c,run);});c.on('data',d=>{if(run===this.run)this.get(d,c);});c.on('close',()=>{if(this.conn===c)this.lost();});c.on('error',()=>{});},
+  join(c,run){clearTimeout(this.rt);clearInterval(this.ri);clearTimeout(this.lim);this.conn=c;this.phase='room';this.rd=false;this.room=[];this.rtt=1e9;this.seen=performance.now();this.send({k:'hi',n:this.me});for(let i=0;i<6;i++)setTimeout(()=>this.ping(),i*160);clearInterval(this.pg);this.pg=setInterval(()=>this.beat(),1000);this.ui('');},
+  // ---- 部屋主の仕事 ----
+  tell(q,o){try{if(q.c.open)q.c.send(o);}catch(e){}},
+  all(o){let r=false;for(const q of this.C.values())if(q.c.relay)r=true;else this.tell(q,o);if(r)this.rl?.send({f:0,m:o});},
+  add(c){if(this.C.size>=this.MAX-1){try{c.send({k:'full'});}catch(e){}setTimeout(()=>c.close(),400);return;}const q={id:this.nx++,n:'',c,seen:performance.now(),rd:false,rc:false,ms:null};this.C.set(q.id,q);this.tell(q,{k:'wel',i:q.id});this.roster();},
+  gone(q){if(!this.C.delete(q.id))return;try{q.c.close();}catch(e){}const m={k:'left',f:q.id};this.all(m);this.evt(m);this.roster();this.tryGo();},
+  roster(){this.room=[[0,this.me,this.rd,this.rc,0],...[...this.C.values()].map(q=>[q.id,q.n,q.rd,q.rc,q.ms])];this.all({k:'rm',v:this.room,l:this.laps});this.ui();},
+  beatH(){const n=performance.now();for(const q of [...this.C.values()])if(n-q.seen>7000)this.gone(q);this.all({k:'rm',v:this.room,l:this.laps});if(this.phase==='room'&&!this.on)this.ui();},
+  getH(d,q){if(!d||typeof d!=='object')return;q.seen=performance.now();const N=this.num,G=this.gid2();
+    if(d.k==='p'&&N(d.t)){this.tell(q,{k:'q',t:d.t,h:performance.now()});const m=N(d.r)?Math.round(d.r):null;if(m!==q.ms){q.ms=m;const e=this.room.find(x=>x[0]===q.id);if(e)e[4]=m;}}
+    else if(d.k==='hi'){q.n=this.name(d.n);this.roster();}
+    else if(d.k==='rd'){q.rd=true;this.roster();this.tryGo();}
+    else if(d.k==='s'&&this.okS(d.a)&&d.a[12]===G){this.out.set(q.id,d.a);this.state(q.id,d.a);}
+    else if((d.k==='fin'&&N(d.t)||d.k==='out')&&d.x===G){q.rc=false;const m={k:d.k,f:q.id,t:d.t,g:d.g,p:d.p,late:d.late,x:G};this.all(m);this.evt(m);this.roster();}
+    else if(d.k==='end'){if(q.rc){q.rc=false;this.roster();}}
+    else if(d.k==='hit'){const m={...d,f:q.id};if(d.to===0)this.evt(m);else{const t=this.C.get(d.to);if(t)this.tell(t,m);}}
+    else if(d.k==='bye')this.gone(q);},
+  flush(){const n=performance.now();if(!this.out.size||n-(this.lf||0)<([...this.C.values()].some(q=>q.c.relay)?62:38))return;this.lf=n;this.all({k:'S',v:[...this.out].map(([i,a])=>[i,...a])});this.out.clear();},
+  // 準備できた人で始める。並び順は毎回くじ引き。発進時刻は、全員の時計で同じ瞬間になる
+  can(force){if(!this.host||!this.rd||this.rc||[...this.C.values()].some(q=>q.rc))return null;const L=[[0,this.me],...[...this.C.values()].filter(q=>q.rd).map(q=>[q.id,q.n])];return L.length>1&&(force||L.length===this.C.size+1)?L:null;},
+  tryGo(force){const L=this.can(force);if(!L)return;for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]];}
+    const at=performance.now()+([...this.C.values()].some(q=>q.c.relay)?1900:1100),g=.6+Math.random()*1.6;this.all({k:'go',at,g,l:this.laps,pl:L});this.start(at,g,L);},
+  // ---- 全員 ----
+  send(o){if(this.host){if(o.k==='bye'){this.all({k:'bye'});return;}if(o.k==='fin'||o.k==='out'||o.k==='end'){const was=this.rc;this.rc=false;if(o.k!=='end')this.all({...o,f:0});if(was)this.roster();return;}if(o.k==='hit'){const q=this.C.get(o.to);if(q)this.tell(q,{...o,f:0});}return;}
+    try{if(this.conn?.open)this.conn.send(o);}catch(e){}},
+  ping(){this.send({k:'p',t:performance.now(),r:this.rtt<1e8?this.lag:undefined});},
   beat(){this.ping();if(this.conn&&performance.now()-this.seen>7000)this.lost();},
-  lost(){const live=this.phase==='race';this.drop();this.phase='idle';if(live&&this.on)this.A.end({cut:true});else this.ui('相手との接続が切れました',true);},
-  drop(){clearInterval(this.pg);clearTimeout(this.rt);clearTimeout(this.lim);clearInterval(this.ri);const c=this.conn;this.conn=null;try{c?.close();}catch(e){}},
-  close(){this.run=(this.run||0)+1;this.drop();const R=this.rl;this.rl=null;if(R)setTimeout(()=>R.close(),300);try{this.peer?.destroy();}catch(e){}this.peer=null;this.phase='idle';this.on=false;this.rd=this.yrd=false;this.st=null;this.tries=0;},
+  lost(){const live=this.phase==='race';this.drop();this.phase='idle';if(live&&this.on)this.A.end({cut:true});else this.ui('部屋主との接続が切れました',true);},
+  drop(){clearInterval(this.pg);clearInterval(this.fl);clearTimeout(this.rt);clearTimeout(this.lim);clearInterval(this.ri);const c=this.conn;this.conn=null;try{c?.close();}catch(e){}for(const q of this.C.values())try{q.c.close();}catch(e){}this.C.clear();this.out.clear();},
+  close(){this.run=(this.run||0)+1;const w=this.host&&this.C.size?300:0,R=this.rl,p=this.peer;this.rl=null;this.peer=null;if(w){const L=[...this.C.values()];this.C.clear();setTimeout(()=>{for(const q of L)try{q.c.close();}catch(e){}},w);}this.drop();if(R)setTimeout(()=>R.close(),300);if(p)setTimeout(()=>{try{p.destroy();}catch(e){}},w);this.phase='idle';this.on=false;this.rd=this.rc=false;this.room=[];this.tries=0;},
+  okS(a){return Array.isArray(a)&&a.length===13&&a.every(this.num);},
   get(d,c){if(!d||typeof d!=='object')return;this.seen=performance.now();const N=this.num;
-    if(d.k==='full'){this.close();this.ui('この部屋はもう2人そろっています',true);return;}
+    if(d.k==='full'){this.close();this.ui('この部屋は満員です（8人まで）',true);return;}
     if(c!==this.conn)return;
-    if(d.k==='p'&&N(d.t))this.send({k:'q',t:d.t,h:performance.now()});
-    else if(d.k==='q'&&N(d.t)&&N(d.h)){const n=performance.now(),rt=n-d.t;if(rt>=0&&rt<this.rtt*1.02+1){this.rtt=Math.min(this.rtt,rt);this.off=d.h-(d.t+rt/2);}this.lag=rt;if(this.phase==='room')this.ui();}
-    else if(d.k==='hi'){this.you=this.name(d.n)||'相手';this.ui();}
-    else if(d.k==='laps'&&!this.host){this.laps=d.v===3?3:1;this.ui();}
-    else if(d.k==='rd'){this.yrd=true;if(this.host)this.send({k:'laps',v:this.laps});this.ui();this.tryGo();}
-    else if(d.k==='go'&&!this.host&&N(d.at)&&N(d.g)){this.laps=d.l===3?3:1;this.start(d.at-this.off,clamp(d.g,.3,3));}
-    else if(d.k==='s'&&Array.isArray(d.a)&&d.a.length>=12&&d.a.every(N)){if((d.a[12]===undefined||!this.on||d.a[12]===this.gid2())&&(!this.st||d.a[0]>this.st[0])){this.st=d.a;this.stAt=performance.now();}}
-    else if(d.k==='fin'&&N(d.t)&&this.on&&!this.his){this.his={t:clamp(d.t,20,3600)};this.A.his();}
-    else if(d.k==='out'&&this.on&&!this.his){this.his={out:true,g:N(d.g)?clamp(Math.round(d.g),1,300):0};this.A.his();}
-    else if(d.k==='hit'&&this.on&&N(d.c)&&d.c>0)this.hit={c:Math.min(d.c,120),d:d.d>0?1:-1,s:d.s>0?1:-1};
-    else if(d.k==='bye')this.lost();},
-  ready(){this.rd=true;this.send({k:'rd'});this.ui();this.tryGo();},
-  setLaps(n){if(!this.host)return;this.laps=n===3?3:1;this.send({k:'laps',v:this.laps});this.ui();},
-  // 部屋主が、両方の時計で同じ瞬間になる発進時刻を決める
-  tryGo(){if(!this.host||!this.rd||!this.yrd||!this.conn)return;const at=performance.now()+(this.conn.relay?1700:900),g=.6+Math.random()*1.6;this.send({k:'go',at,g,l:this.laps});this.start(at,g);},
-  start(at,g){this.rd=this.yrd=false;this.t0=at;this.goD=g;this.st=null;this.mine=this.his=this.hit=null;this.on=true;this.phase='race';this.A.begin();},
-  // 自分の車の状態を約25回/秒送る
-  push(c,p,C){const n=performance.now();if(!this.conn||n-(this.lp||0)<(this.conn.relay?62:38))return;this.lp=n;const f=x=>Math.round(x*1000)/1000,s=Math.sin(c.psi),k=Math.cos(c.psi);let m=0;['tip','wl','wr','whl','whr'].forEach((q,i)=>{if(C.gone[q])m|=1<<i;});
-    this.send({k:'s',a:[f(n),f(c.x),f(c.z),f(c.psi),f(s*c.vx+k*c.vy),f(-k*c.vx+s*c.vy),f(c.out?0:c.r),f(c.delta),f(c.kgf),f(p),(c.out?1:0)|(c.smOn?2:0),m,this.gid2()]});},
+    if(d.k==='q'&&N(d.t)&&N(d.h)){const n=performance.now(),rt=n-d.t;if(rt>=0&&rt<this.rtt*1.02+1){this.rtt=Math.min(this.rtt,rt);this.off=d.h-(d.t+rt/2);}this.lag=rt;}
+    else if(d.k==='wel'&&N(d.i))this.id=d.i;
+    else if(d.k==='rm'&&Array.isArray(d.v)){this.laps=d.l===3?3:1;this.room=d.v.slice(0,this.MAX).filter(Array.isArray).map(x=>[+x[0],this.name(x[1]),!!x[2],!!x[3],N(x[4])?x[4]:null]);if(!this.on||this.phase==='room')this.ui();}
+    else if(d.k==='go'&&N(d.at)&&N(d.g)&&Array.isArray(d.pl)){this.laps=d.l===3?3:1;this.start(d.at-this.off,clamp(d.g,.3,3),d.pl.slice(0,this.MAX).map(x=>[+x[0],this.name(x[1])]),d.g);}
+    else if(d.k==='S'&&Array.isArray(d.v)){for(const v of d.v.slice(0,this.MAX))if(Array.isArray(v)&&v[0]!==this.id&&this.okS(v.slice(1))&&v[13]===this.gid2())this.state(v[0],v.slice(1));}
+    else if(d.k==='bye')this.lost();
+    else this.evt(d);},
+  state(id,a){const v=this.rv.get(id);if(v&&(!v.a||a[0]>v.a[0])){v.a=a;v.at=performance.now();}},
+  // ほかの人のゴール、クラッシュ、退出、接触
+  evt(d){const N=this.num,v=this.rv.get(d.f);if(!this.on||!v)return;
+    if(d.k==='hit'){if(N(d.c)&&d.c>0)v.hit={c:Math.min(d.c,120),d:d.d>0?1:-1,s:d.s>0?1:-1};return;}
+    if(d.k==='left'){v.left=true;if(!v.fin){v.fin={left:true,p:v.p||0};this.A.ev(v);}return;}
+    if(d.x!==this.gid2()||v.fin)return;const p=N(d.p)?d.p:v.p||0;
+    if(d.k==='fin'&&N(d.t))v.fin={t:clamp(d.t,20,3600),p};else if(d.k==='out')v.fin={out:true,late:!!d.late,g:N(d.g)?clamp(Math.round(d.g),1,300):0,p};else return;this.A.ev(v);},
+  ready(){this.rd=true;if(this.host){this.roster();this.tryGo();}else{this.send({k:'rd'});this.ui();}},
+  setLaps(n){if(!this.host)return;this.laps=n===3?3:1;this.roster();},
+  nm(id,n){return id===this.id?(this.me||'あなた'):n||`プレイヤー${id+1}`;},
+  start(at,g,pl){this.goR=g;const S=new Set(pl.map(x=>x[0]));if(this.host){this.rc=S.has(0);for(const q of this.C.values()){q.rc=S.has(q.id);q.rd=false;}}if(!S.has(this.id)){this.ui();return;}
+    this.rd=false;this.t0=at;this.goD=g;this.pl=pl;this.rv=new Map(pl.filter(x=>x[0]!==this.id).map(([id,n])=>[id,{id,n:this.nm(id,n),a:null,at:0,fin:null,hit:null,p:0}]));this.out.clear();this.mine=null;this.lastOut=null;this.on=true;this.phase='race';if(this.host)this.roster();this.A.begin();},
+  // 自分の車の状態を約25回/秒送る。時刻は部屋主の時計にそろえる
+  push(c,p,C){const n=performance.now();if(!this.host&&!this.conn||n-(this.lp||0)<(this.conn?.relay?62:38))return;this.lp=n;const f=x=>Math.round(x*1000)/1000,s=Math.sin(c.psi),k=Math.cos(c.psi);let m=0;['tip','wl','wr','whl','whr'].forEach((q,i)=>{if(C.gone[q])m|=1<<i;});
+    const a=[f(n+this.off),f(c.x),f(c.z),f(c.psi),f(s*c.vx+k*c.vy),f(-k*c.vx+s*c.vy),f(c.out?0:c.r),f(c.delta),f(c.kgf),f(p),(c.out?1:0)|(c.smOn?2:0),m,this.gid2()];if(this.host)this.out.set(0,a);else this.send({k:'s',a});},
   // どの対戦の状態かを示す番号。前の対戦の遅れて届いた位置を混ぜない
   gid2(){return Math.round((this.goD||0)*1e6);},
   // 相手の車: 届いた状態から今の位置を予測し、ずれは少しずつ詰める
-  move(r,dt,T){const a=this.st;if(!a)return;r.away=performance.now()-this.stAt>2500;if(r.away){r.x=null;return;}const lag=clamp((performance.now()+this.off-a[0])/1000,0,.45),h=a[3]+a[6]*lag,tx=a[1]+a[4]*lag,tz=a[2]+a[5]*lag;
+  move(r,dt,T){const V=r.o,a=V.a;if(!a){r.away=false;return;}r.away=V.left||performance.now()-V.at>2500;if(r.away){r.x=null;return;}const lag=clamp((performance.now()+this.off-a[0])/1000,0,.45),h=a[3]+a[6]*lag,tx=a[1]+a[4]*lag,tz=a[2]+a[5]*lag;
     if(r.x==null||Math.hypot(tx-r.x,tz-r.z)>9){r.x=tx;r.z=tz;r.psi=h;}else{r.x+=a[4]*dt;r.z+=a[5]*dt;const e=1-Math.exp(-dt*9);r.x+=(tx-r.x)*e;r.z+=(tz-r.z)*e;r.psi+=T.ang(h-r.psi)*(1-Math.exp(-dt*12));}
-    r.loc??={i:0,f:0,s:0,d:0};T.locate(r.x,r.z,r.loc.i&&r.ok?r.loc.i:T.wrap(Math.round((((a[9]%T.LEN)+T.LEN)%T.LEN)/T.DS)),r.loc);r.ok=true;const i=r.loc.i,al=a[4]*T.tx[i]+a[5]*T.tz[i];r.s=r.loc.s;r.d=r.loc.d;r.p=a[9]+al*lag;r.v=Math.max(0,al);r.spin+=Math.hypot(a[4],a[5])/.355*dt;r.br=a[8]>4;r.st=a[7];r.sm=!!(a[10]&2);r.dead=!!(a[10]&1);r.mask=a[11]|0;}};
+    r.loc??={i:0,f:0,s:0,d:0};T.locate(r.x,r.z,r.loc.i&&r.ok?r.loc.i:T.wrap(Math.round((((a[9]%T.LEN)+T.LEN)%T.LEN)/T.DS)),r.loc);r.ok=true;const i=r.loc.i,al=a[4]*T.tx[i]+a[5]*T.tz[i];r.s=r.loc.s;r.d=r.loc.d;r.p=V.p=a[9]+al*lag;r.v=Math.max(0,al);r.spin+=Math.hypot(a[4],a[5])/.355*dt;r.br=a[8]>4;r.st=a[7];r.sm=!!(a[10]&2);r.dead=!!(a[10]&1);r.mask=a[11]|0;}};
 addEventListener('visibilitychange',()=>{if(!document.hidden)DUEL.wake();});addEventListener('pagehide',()=>DUEL.send({k:'bye'}));
 
 </script><script>
@@ -1313,7 +1339,7 @@ const REV=$('rev').children;const pop=(e,show,on)=>{e.classList.toggle('show',!!
   const s=c.loc.s;$('corN').textContent=T.place(s);
   const gp=(c.slope||0)*100,gt=Math.abs(gp)<.6?'平坦':(gp>0?'上り ':'下り ')+Math.abs(gp).toFixed(1)+'%';$('grd').textContent=gt;$('grI').style.transform=`rotate(${-clamp(gp,-12,12)*3}deg)`;$('grI').style.background=gp>.6?'#ff9a2c':gp<-.6?'#4aa8ff':'#dfe9ea';
   drawMap();if(mode==='race'){const L=order(),me=L.findIndex(x=>x.me),n=tch.on?3:7,a0=clamp(me-(n>>1),0,Math.max(0,L.length-n)),my=L[me];$('tower').replaceChildren(...L.slice(a0,a0+n).map((x,k)=>{const d=document.createElement('div'),a=(t,g)=>{const e=document.createElement(g);e.textContent=t;d.append(e);return e;};if(x.me)d.className='me';a(a0+k+1,'span');a('','i').style.background=x.me?'#ff5a3c':x.r.team[1];a(x.me?'YOU':x.r.team[0],'b').style.textAlign='left';const g=(my.p-x.p)/Math.max(25,x.me?25:Math.min(x.v,my.v));a(x.me?'':(g>0?'+':'−')+Math.min(99.9,Math.abs(g)).toFixed(1),'span');return d;}));}}
-const lapsN=()=>DUEL.on?DUEL.laps:3;const order=()=>[{me:true,p:car.lapDist+car.grid,v:car.vx},...rivals.map(r=>({r,p:r.p,v:r.v}))].sort((a,b)=>b.p-a.p);
+const lapsN=()=>DUEL.on?DUEL.laps:3;const order=()=>[{me:true,p:car.lapDist+car.grid,v:car.vx},...rivals.filter(r=>!r.o?.left).map(r=>({r,p:r.p,v:r.v}))].sort((a,b)=>b.p-a.p);
 // ハンドルの液晶
 let lcdT=0;function lcd(dt){lcdT+=dt;if(lcdT<.05)return;lcdT=0;const g=C.cv.getContext('2d'),c=car,w=512,h=304;g.setTransform(2,0,0,2,0,0);g.fillStyle='#030708';g.fillRect(0,0,w,h);const tx=(t,x,y,s,col='#fff',al='center')=>{g.font=`800 ${s}px "Saira Condensed","Arial Narrow",Arial,sans-serif`;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y);},bx=(x,y,W,H,f)=>{g.fillStyle=f;g.beginPath();g.roundRect(x,y,W,H,4);g.fill();};
   if(c.out){bx(8,8,w-16,h-16,'#a3170c');tx('STOP',w/2,170,120);tx('CAR DAMAGE',w/2,226,44,'#ffd9d2');if(Math.sin(c.t*31)>.6){g.fillStyle='#030708';for(let k=0;k<6;k++)g.fillRect(0,Math.random()*h,w,4+Math.random()*16);}C.ct.needsUpdate=true;C.leds.forEach((m,i)=>m.material.color.setRGB(Math.sin(c.t*12)>0?2.2:.05,0,0));return;}
@@ -1392,8 +1418,8 @@ function clearRivals(){for(const g of POOL.values())scene.remove(g);rivals=[];}
 function begin(m){REP.reset();$('rsc').hidden=true;stuck=0;if(m!=='race')DUEL.on=false;dEnd=0;DUEL.done=false;secT=[0,0];stat={top:0,lat:0};shot=null;shotReq=null;if($('dRes').open)$('dRes').close();mode=m;finished=false;paused=false;raceT=0;clockLap=0;last=null;splits=[];valid=true;fix=0;deltaV=null;offAcc=0;for(const x of msgs)x.p.remove();msgs.length=0;clearRivals();
   $('title').hidden=true;$('hud').hidden=false;$('tower').hidden=m!=='race';document.body.classList.toggle('tch',!!tch.on);tch.kg=tch.thr=0;$('touch').hidden=!tch.on;opts.abs=$('oAbs').checked;opts.tc=$('oTc').checked;opts.quali=m==='attack';opts.manual=!$('oGear').checked;W.guide.visible=$('oLine').checked;
   if(m==='attack'){lapNo=0;resetCar(CO.go[0],null,CO.go[1]);car.otArmed=true;started=true;$('lights').hidden=true;W.lamps.forEach(l=>l.material.emissiveIntensity=0);say(SHARE.target?`挑戦タイム ${fmt(SHARE.target)}。1周勝負です`:'スタートラインから1周だけ計測します','',3.5);}
-  else if(DUEL.on){lapNo=0;started=false;lightT=0;const s=-13,t=['','#c62f22','#f3f1ea','#ffc52e'],g=rivalCar('net',t);scene.add(g);rivals.push({net:true,team:[DUEL.you,...t.slice(1)],g,p:s,s:T.LEN+s,d:DUEL.host?-3.2:3.2,v:0,k:1,shift:0,react:0,spin:0});
-    resetCar(T.LEN+s,DUEL.host?3.2:-3.2,0);car.grid=s;car.lapDist=0;car.goD=DUEL.goD;$('lights').hidden=false;say(`${DUEL.you} との対戦。ライトが消えたらスタート`,'o',4);}
+  else if(DUEL.on){lapNo=0;started=false;lightT=0;const G=k=>[-13-(k>>1)*10,k%2?-3.2:3.2],mk=DUEL.pl.findIndex(x=>x[0]===DUEL.id),NC=[['#c62f22','#f3f1ea','#ffc52e'],['#e8ebee','#1d2a6b','#28b3e8'],['#1f6b3b','#f0d23a','#f4f4f0'],['#d98a1f','#1c1f24','#f4f4f0'],['#5b2d8c','#e8e8ee','#5fe0c0'],['#ef8fb2','#2b2230','#ffffff'],['#23272d','#a9b1b8','#cfff3a']];let q=0;DUEL.pl.forEach(([id],k)=>{if(k===mk)return;const o=DUEL.rv.get(id),t=NC[q%7],g=rivalCar('net'+q++,['',...t]),[gs,gd]=G(k);scene.add(g);rivals.push({net:true,id,o,team:[o.n,...t],g,p:gs,s:T.LEN+gs,d:gd,v:0,k:1,shift:0,react:0,spin:0});});const [s,d0]=G(mk);
+    resetCar(T.LEN+s,d0,0);car.grid=s;car.lapDist=0;car.goD=DUEL.goD;$('lights').hidden=false;say(`${DUEL.pl.length===2?rivals[0].o.n+' との対戦':DUEL.pl.length+'人で対戦'}。ライトが消えたらスタート`,'o',4);}
   else{lapNo=0;started=false;lightT=0;const sk=+$('oD').value;TEAMS.forEach((t,k)=>{const slot=k<5?k:k+1,s=-(9+slot*8+2.7),d=slot%2?3.2:-3.2;const g=rivalCar(k,t);scene.add(g);rivals.push({team:t,g,p:s,s:(s+T.LEN)%T.LEN,d,v:0,k:sk*(1.018-k*.0055),shift:0,react:.12+Math.random()*.22,spin:0,yaw:0});});
     const s=-(9+5*8+2.7);resetCar(T.LEN+s,3.2,0);car.grid=s;car.lapDist=0;$('lights').hidden=false;say('ライトが消えたらスタート','',3);}
   rec=[];recBad=false;GH.start();if(GH.on)say(`${GH.on.wr?'世界記録':'自己ベスト'} ${fmt(GH.on.G.t)}${GH.on.wr&&GH.on.G.name?' '+GH.on.G.name:''} のゴーストと走ります`,'o',4);
@@ -1407,29 +1433,26 @@ function retire(){if(DUEL.on)return;finished=true;SND.hush();result({kind:'crash
 function qualiEnd(){last=clockLap;finished=true;SND.hush();SND.beep(1040,.35);prevBest=best;const ok=valid,t=last;let wr=null;if(ok&&!recBad){while(rec.length>Math.ceil(t*10-.05))rec.pop();rec.push([car.x,car.z,car.psi]);wr=WR.claim(t,rec);}if(ok)WR.sync().then(()=>wrShow());if(ok&&(best==null||t<best)){best=t;bestSp=splits.slice();store.set('best_'+CID,best);store.set('split_'+CID,bestSp.map(x=>x==null?null:+x.toFixed(3)));}
   const f=x=>x>0?x.toFixed(3):'–';shotReq=true;setTimeout(()=>result({kind:'lap',wr,bad:recBad,valid:ok,sec:t,time:fmt(t),grade:SHARE.grade(t),sec3:[f(secT[0]),f(secT[1]-secT[0]),f(t-secT[1])],top:Math.round(stat.top*3.6),lat:stat.lat.toFixed(1)}),700);}
 // ---------- デュエルのリプレイ ----------
-// 直前5秒の2台の動きを常に覚えておき、勝負を決めた出来事(クラッシュかゴール)の前後を、外からのカメラで見せる
+// 直前5秒の全車の動きを常に覚えておき、勝負を決めた出来事(クラッシュかゴール)の前後を、外からのカメラで見せる。a=自分、数字=ほかの人の番号
 const REP={on:false,clk:0,buf:[],ev:{},last:null,
   reset(){this.stop();this.clk=0;this.buf=[];this.ev={};this.last=null;$('rP').hidden=true;},
   st(o,v){return {p:o.position.clone(),q:o.quaternion.clone(),...v};},
-  rec(dt){this.clk+=dt;const c=car,r=rivals[0],L=c.loc;let m=0;['tip','wl','wr','whl','whr'].forEach((k,i)=>{if(C.gone[k])m|=1<<i;});
-    const f={t:this.clk,a:{p:V3(c.x,T.lerpA(T.py,L.i,L.f),c.z),q:carQ.clone(),st:c.delta,sp:spinA,sm:c.sm,m,bl:!!C.bent.whl,br:!!C.bent.whr,b:c.kgf>4,ok:true,i:L.i,d:L.d,dead:c.out},
-      b:r?.x!=null&&!r.away?this.st(r.g,{st:r.st||0,sp:-r.spin,sm:r.sm?1:0,m:r.mask|0,b:!!r.br,ok:true,i:r.loc.i,d:r.d,dead:!!r.dead}):{ok:false}};
+  rec(dt){this.clk+=dt;const c=car,L=c.loc,o={};for(const r of rivals)o[r.id]=r.x!=null&&!r.away?this.st(r.g,{st:r.st||0,sp:-r.spin,sm:r.sm?1:0,m:r.mask|0,b:!!r.br,ok:true,i:r.loc.i,d:r.d,dead:!!r.dead}):{ok:false};let m=0;['tip','wl','wr','whl','whr'].forEach((k,i)=>{if(C.gone[k])m|=1<<i;});
+    const f={t:this.clk,a:{p:V3(c.x,T.lerpA(T.py,L.i,L.f),c.z),q:carQ.clone(),st:c.delta,sp:spinA,sm:c.sm,m,bl:!!C.bent.whl,br:!!C.bent.whr,b:c.kgf>4,ok:true,i:L.i,d:L.d,dead:c.out},...o};
     this.buf.push(f);while(this.buf[0].t<this.clk-5)this.buf.shift();for(const k in this.ev){const e=this.ev[k];if(f.t<e.t+3)e.f.push(f);}},
-  // k: a=自分 b=相手
-  mark(k,kind,ago=0){if(this.ev[k]||!this.buf.length)return;let t=this.clk-ago;if(k==='b'&&kind==='out'){const d=this.buf.find(f=>f.b.dead);t=d?d.t:this.clk-.15;}this.ev[k]={k,kind,t,f:this.buf.slice()};},
-  pick(o){const {a,b}=this.ev;let e=null;if(o.cut)return null;if(o.why==='both')e=a&&b?(a.t<=b.t?a:b):a||b;else if(o.why==='crash')e=a;else if(o.why==='hiscrash'||o.why==='fin')e=b;else if(o.gap!=null)e=o.w>0?a:b;
-    if(!e)return null;const f=e.f.filter(x=>x[e.k].ok);return f.length>12&&f.at(-1).t-f[0].t>.8&&f[0].t<e.t&&f.at(-1).t>=e.t-.3?{...e,f}:null;},
-  play(e,o){this.on=true;this.e=e;this.o=o;this.last=e;const F=e.f,k=e.k,near=F.reduce((x,y)=>Math.abs(y.t-e.t)<Math.abs(x.t-e.t)?y:x),n=near[k],z=near[k==='a'?'b':'a'];this.t=Math.max(F[0].t,e.t-3);this.i=0;this.hit=false;this.pic=false;this.pm=null;this.cut='';DB.clear();
+  mark(k,kind,ago=0){if(this.ev[k]||!this.buf.length)return;let t=this.clk-ago;if(k!=='a'&&kind==='out'){const d=this.buf.find(f=>f[k]?.dead);t=d?d.t:this.clk-.15;}this.ev[k]={k,kind,t,f:this.buf.slice()};},
+  pick(k){const e=this.ev[k];if(!e)return null;const f=e.f.filter(x=>x[e.k]?.ok);return f.length>12&&f.at(-1).t-f[0].t>.8&&f[0].t<e.t&&f.at(-1).t>=e.t-.3?{...e,f}:null;},
+  play(e,o){this.on=true;this.e=e;this.o=o;this.last=e;const F=e.f,k=e.k,near=F.reduce((x,y)=>Math.abs(y.t-e.t)<Math.abs(x.t-e.t)?y:x),n=near[k],z=['a',...rivals.map(r=>r.id)].filter(x=>x!==k&&near[x]?.ok).map(x=>near[x]).sort((x,y)=>x.p.distanceTo(n.p)-y.p.distanceTo(n.p))[0]||{ok:false};this.t=Math.max(F[0].t,e.t-3);this.i=0;this.hit=false;this.pic=false;this.pm=null;this.cut='';DB.clear();
     const cr=e.kind==='out',sd=cr?(n.d>0?-1:1):((n.d+(z.ok&&z.p.distanceTo(n.p)<30?z.d:n.d))>0?-1:1),j=T.wrap(n.i+Math.round((cr?11:17)/T.DS)),h=T.hw[j]-.5;this.side=sd;this.box=V3(T.px[j]-T.tz[j]*sd*h,T.py[j]+(cr?2.1:1.5),T.pz[j]+T.tx[j]*sd*h);
-    const w=k==='a'?'あなた':DUEL.you;$('reT').textContent=cr?`${w}のクラッシュ`:`${w}が先にゴール`;$('reP').textContent=cr?cornerAt(n.i*T.DS):'';$('rep').hidden=false;$('hud').hidden=true;$('touch').hidden=true;$('rsc').hidden=true;},
+    const w=k==='a'?'あなた':DUEL.rv.get(k)?.n||'相手';$('reT').textContent=cr?`${w}のクラッシュ`:DUEL.pl.length>2?`${w}が1位でゴール`:`${w}が先にゴール`;$('reP').textContent=cr?cornerAt(n.i*T.DS):'';$('rep').hidden=false;$('hud').hidden=true;$('touch').hidden=true;$('rsc').hidden=true;},
   stop(){if(!this.on)return;this.on=false;$('rep').hidden=true;$('hud').hidden=false;$('touch').hidden=!tch.on;DB.clear();chY=null;},
   end(){if(!this.on)return;const o=this.o;this.stop();if(!shot)shotReq=true;setTimeout(()=>{if(finished&&!this.on)result(o);},120);},
   pose(g,A,B,u,own){const on=A.ok&&B.ok;g.visible=on;if(!on)return;g.position.lerpVectors(A.p,B.p,u);g.quaternion.slerpQuaternions(A.q,B.q,u);const U=g.userData,s=mix(A.sp,B.sp,u),d=mix(A.st,B.st,u);U.W.forEach((w,k)=>{w.userData.spin.rotation.x=s;if(k<2)w.g3.rotation.y=-d;});U.flap.rotation.x=A.sm*.40;U.fl.forEach(f=>f.rotation.x=A.sm*.34);['tip','wl','wr','whl','whr'].forEach((k,i)=>U.P[k].visible=!(A.m>>i&1));if(own){U.P.whl.rotation.z=A.bl?-.4:0;U.P.whr.rotation.z=A.br?.4:0;}U.rl.material.emissiveIntensity=A.b?5:.9;},
   // 外れた部品と火花を、録画の中の同じ瞬間にもう一度出す
   burst(g,k,A,v){const R=x=>(Math.random()-.5)*2*x,m0=this.pm?.[k];if(m0!=null&&A.ok&&A.m&~m0)['tip','wl','wr','whl','whr'].forEach((n,i)=>{if(!((A.m&~m0)>>i&1))return;const p=g.userData.P[n],o=p.clone(true);p.updateWorldMatrix(true,false);p.matrixWorld.decompose(o.position,o.quaternion,o.scale);const c=new THREE.Box3().setFromObject(p).getCenter(V3(0,0,0));o.visible=true;if(n[1]!=='h'){const w=new THREE.Group();w.position.copy(c);o.position.sub(c);w.add(o);DB.fly(w,v.clone().multiplyScalar(.7).add(V3(R(2.5),3+R(1.5),R(2.5))),V3(R(9),R(9),R(9)),.08);}else DB.fly(o,v.clone().multiplyScalar(.75).add(V3(R(3),4+R(1.5),R(3))),V3(R(12),R(12),R(12)),.33);});},
   step(dt){const e=this.e,F=e.f,x=this.t-e.t,cr=e.kind==='out',sl=x>-.55&&x<(cr?.75:.45),sp=sl?.25:x<=-.55?1:cr?.6:.7;$('reS').hidden=!sl;const h=dt*sp;this.t+=h;while(this.i<F.length-2&&F[this.i+1].t<=this.t)this.i++;
-    const A=F[this.i],B=F[Math.min(F.length-1,this.i+1)],u=B.t>A.t?clamp((this.t-A.t)/(B.t-A.t),0,1):0,g=rivals[0]?.g,fo=e.k==='a'?EX:g;outside=true;W.guide.visible=false;this.pose(EX,A.a,B.a,u,true);if(g)this.pose(g,A.b,B.b,u,false);if(!fo){this.end();return;}
-    const J=F[Math.max(0,this.i-4)],K2=F[Math.min(F.length-1,this.i+4)],v=K2.t>J.t?K2[e.k].p.clone().sub(J[e.k].p).divideScalar(K2.t-J.t):V3(0,0,0);this.burst(EX,'a',A.a,v);if(g)this.burst(g,'b',A.b,v);this.pm={a:A.a.m,b:A.b.ok?A.b.m:this.pm?.b};
+    const A=F[this.i],B=F[Math.min(F.length-1,this.i+1)],u=B.t>A.t?clamp((this.t-A.t)/(B.t-A.t),0,1):0,fo=e.k==='a'?EX:rivals.find(r=>r.id===e.k)?.g,none={ok:false};outside=true;W.guide.visible=false;this.pose(EX,A.a,B.a,u,true);for(const r of rivals)this.pose(r.g,A[r.id]||none,B[r.id]||none,u,false);if(!fo){this.end();return;}
+    const J=F[Math.max(0,this.i-4)],K2=F[Math.min(F.length-1,this.i+4)],v=K2.t>J.t?K2[e.k].p.clone().sub(J[e.k].p).divideScalar(K2.t-J.t):V3(0,0,0);this.burst(EX,'a',A.a,v);const pm={a:A.a.m};for(const r of rivals){const x=A[r.id];if(x?.ok){this.burst(r.g,r.id,x,v);pm[r.id]=x.m;}else pm[r.id]=this.pm?.[r.id];}this.pm=pm;
     const p=fo.position,n=A[e.k],R=q=>(Math.random()-.5)*2*q,sd=n.d>0?1:-1,out=V3(-T.tz[n.i]*sd,0,T.tx[n.i]*sd);
     if(!this.hit&&this.t>=e.t){this.hit=true;if(cr){SND.crunch(30);const at=p.clone().addScaledVector(out,.8).add(V3(0,.4,0));DB.shards(at,v,40,shardCol);for(let k=0;k<44;k++)DB.emit(at.clone().add(V3(R(.3),R(.3),R(.3))),v.clone().multiplyScalar(.7).addScaledVector(out,-Math.random()*4).add(V3(R(3),Math.random()*5,R(3))),'spark');for(let k=0;k<22;k++)DB.emit(at.clone(),v.clone().multiplyScalar(.35).add(V3(R(2),1+Math.random()*2,R(2))),k%3?'dust':'smoke');}}
     if(cr&&this.t>e.t&&v.length()>5&&Math.random()<h*70)DB.emit(p.clone().add(V3(R(.7),.15,R(.7))),v.clone().multiplyScalar(.7).add(V3(R(2),Math.random()*3,R(2))),'spark');if(cr&&this.t>e.t&&Math.random()<h*22)DB.emit(p.clone().add(V3(R(.4),.5,R(.4))),v.clone().multiplyScalar(.5).add(V3(0,1,0)),'smoke');
@@ -1444,18 +1467,24 @@ const REP={on:false,clk:0,buf:[],ev:{},last:null,
     if(!this.pic&&this.t>=e.t+(cr?.12:0)){this.pic=true;shot=null;shotReq=true;}
     if(this.t>=Math.min(F.at(-1).t,e.t+(cr?2.6:1.1)))this.end();}};
 // ---------- 対戦の勝敗 ----------
-let dEnd=0;function duelFin(){if(DUEL.mine)return;DUEL.mine={t:(performance.now()-DUEL.t0)/1000-(1.6+.9*5+DUEL.goD)};REP.mark('a','fin');DUEL.send({k:'fin',t:DUEL.mine.t});finished=true;SND.beep(1040,.4);shotReq=true;dEnd=performance.now()+(DUEL.his?600:900);}
-function duelStep(){const D=DUEL,n=performance.now();if(!D.on||D.done)return;if(car.out&&!D.mine){D.mine={out:true,g:Math.max(1,Math.round(car.peakG||0)),place:car.outAt||cornerAt(car.loc.s)};REP.mark('a','out');D.send({k:'out',g:D.mine.g});dEnd=n+3400;}
-  if(!dEnd||n<dEnd)return;const m=D.mine,h=D.his,r=rivals[0],o={kind:'duel',you:D.you,laps:D.laps,top:Math.round(stat.top*3.6),g:m?.g,place:m?.place};
-  if(m?.out)Object.assign(o,h?.out?{w:0,why:'both'}:{w:-1,why:h?'fin':'crash'});
-  else if(m){if(h?.t!=null)Object.assign(o,{w:m.t<h.t?1:-1,gap:Math.abs(m.t-h.t)});else Object.assign(o,h?.out?{w:1,why:'hiscrash'}:{w:1,gap:Math.max(.05,(car.lapDist+car.grid-r.p)/Math.max(30,r.v)),about:true});o.time=fmt(m.t);}
-  else if(h?.out)Object.assign(o,{w:1,why:'hiscrash'});else return;
-  duelEnd(o);}
-function duelEnd(o){DUEL.done=true;DUEL.phase='room';finished=true;SND.hush();const e=REP.pick(o);$('rP').hidden=!e;if(e){REP.play(e,o);return;}if(!shot)shotReq=true;setTimeout(()=>result(o),120);}
-let res=null;function result(r){res=r;$('rP').hidden=r.kind!=='duel'||!REP.last;const D=$('dRes');if($('dP').open)$('dP').close();D.dataset.k=r.kind;
+let dEnd=0;const raceNow=()=>(performance.now()-DUEL.t0)/1000-(1.6+.9*5+DUEL.goD),myP=()=>car.lapDist+car.grid;
+function duelFin(){if(DUEL.mine)return;DUEL.mine={t:raceNow(),p:myP()};REP.mark('a','fin');DUEL.send({k:'fin',t:DUEL.mine.t,p:DUEL.mine.p,x:DUEL.gid2()});finished=true;SND.beep(1040,.4);shotReq=true;dEnd=performance.now()+900;}
+// 順位: ゴールした順 → 走行中(進んだ距離) → 走れなくなった人(進んだ距離)
+function stand(){const D=DUEL,L=[{me:true,id:D.id,n:D.me||'あなた',f:D.mine,p:D.mine?.p??myP()},...[...D.rv.values()].map(v=>({id:v.id,n:v.n,f:v.fin,p:v.fin?.p??v.p}))],c=x=>x.f?.t!=null?0:!x.f||x.f.win?1:2;return L.sort((a,b)=>c(a)-c(b)||(c(a)?b.p-a.p:a.f.t-b.f.t));}
+function duelRes(){const L=stand(),k=L.findIndex(x=>x.me),m=L[k].f||{},n=L.length,F=L.filter(x=>x.f?.t!=null),s=x=>x.toFixed(3)+'秒差',o={n,pos:k+1,w:k?-1:1,time:m.t!=null?fmt(m.t):null,g:m.g,place:m.place};
+  o.line=m.late?'時間切れ':m.out?`${m.place}でクラッシュ`:m.win?(n===2?'相手が走れなくなりました':'ほかの全員が走れなくなりました'):k===0?(F[1]?`${n===2?'':'2位と'}${s(F[1].f.t-m.t)}`:n===2&&L[1].f?'相手が走れなくなりました':n===2?'相手はまだ走行中':L[1].f?'ほかの人は完走できませんでした':'2位はまだ走行中'):`${n===2?'':'1位と'}${s(m.t-F[0].f.t)}`;
+  o.list=L.map((x,i)=>[`${i+1}  ${x.n}${x.me&&DUEL.me?'（あなた）':''}`,x.f?.t!=null?(i?'+'+(x.f.t-F[0].f.t).toFixed(3):fmt(x.f.t)):x.f?.late?'時間切れ':x.f?.out?'クラッシュ':x.f?.left?'退出':x.f?.win?'勝ち残り':'走行中']);return o;}
+function duelStep(){const D=DUEL,n=performance.now();if(!D.on||D.done)return;if(car.out&&!D.mine){D.mine={out:true,p:myP(),g:Math.max(1,Math.round(car.peakG||0)),place:car.outAt||cornerAt(car.loc.s)};REP.mark('a','out');D.send({k:'out',g:D.mine.g,p:D.mine.p,x:D.gid2()});dEnd=n+3400;}
+  // 先頭のゴールから一定時間で打ち切る(先頭のタイムの6割、短くても60秒)。残された人が次のレースを待ち続けないように
+  if(!D.mine){const f=Math.min(...[...D.rv.values()].map(v=>v.fin?.t??1e9)),l=f+Math.max(60,f*.6);if(raceNow()>l){D.mine={out:true,late:true,p:myP()};D.send({k:'out',late:1,p:D.mine.p,x:D.gid2()});finished=true;dEnd=n+300;}}
+  // 走っているのが自分だけになったら、その時点で勝ち
+  if(!D.mine&&[...D.rv.values()].every(v=>v.fin&&v.fin.t==null)){if([...D.rv.values()].every(v=>v.fin.left)){duelEnd({kind:'duel',cut:true});return;}D.mine={win:true,p:myP()};finished=true;dEnd=n+2500;}
+  if(!dEnd||n<dEnd||!D.mine)return;const L=stand();duelEnd({kind:'duel',key:D.mine.out?'a':D.mine.win?D.lastOut:L[0].me?'a':L[0].id});}
+function duelEnd(o){if(DUEL.done)return;Object.assign(o,{laps:DUEL.laps,top:Math.round(stat.top*3.6),race:DUEL.pl});DUEL.done=true;if(DUEL.phase==='race')DUEL.phase='room';finished=true;SND.hush();DUEL.send({k:'end'});const e=o.cut?null:REP.pick(o.key);if(e){REP.play(e,o);return;}if(!shot)shotReq=true;setTimeout(()=>result(o),120);}
+let res=null;function result(r){res=r;if(r.kind==='duel'&&!r.cut&&r.race===DUEL.pl)Object.assign(r,duelRes());$('rP').hidden=r.kind!=='duel'||!REP.last;const D=$('dRes');if($('dP').open)$('dP').close();D.dataset.k=r.kind;
   const big=$('rB'),row=(k,v)=>{const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');a.textContent=k;b.textContent=v;d.append(a,b);return d;},R0=[];
   const du=r.kind==='duel';$('rA').textContent=du?(r.cut?'もう一度つなぐ':'再戦する'):'もう一度走る';
-  if(du){big.textContent=r.cut?'中断':r.w>0?'WIN':r.w<0?'LOSE':'DRAW';$('rH').textContent=`デュエル  対 ${r.you}`;$('rS').textContent=r.cut?'相手との接続が切れました':r.why==='both'?'2台ともクラッシュ':r.why==='hiscrash'?'相手がクラッシュ':r.why==='crash'?`${r.place}でクラッシュ`:r.why==='fin'?'相手が先にゴール':`${r.about?'約':''}${r.gap.toFixed(r.about?1:3)}秒差`;if(r.time)R0.push(row('走行時間',r.time));if(r.g)R0.push(row('衝撃',r.g+' G'));if(r.top)R0.push(row('最高速',r.top+' km/h'));}
+  if(du){big.textContent=r.cut?'中断':r.n>2?r.pos+'位':r.w>0?'WIN':'LOSE';$('rH').textContent=r.cut?'対戦':`${r.n}人で対戦　${r.laps}周`;$('rS').textContent=r.cut?'接続が切れました':r.line;if(!r.cut)for(const [a,b] of r.list)R0.push(row(a,b));if(r.g)R0.push(row('衝撃',r.g+' G'));if(r.top)R0.push(row('最高速',r.top+' km/h'));}
   else if(r.kind==='crash'){$('rH').textContent=r.place+'でクラッシュ';big.textContent=r.g+'G';$('rS').textContent='の衝撃でレース終了';R0.push(row('接触速度',r.kmh+' km/h'));}
   else if(r.kind==='race'){$('rH').textContent='3周レース';big.textContent=r.pos+'位';$('rS').textContent=r.pos===1?'優勝おめでとうございます':'10台中';R0.push(row('レース時間',r.total),row('最高速',r.top+' km/h'));}
   else{$('rH').textContent=r.valid?'予選アタック終了':'トラックリミット超過';big.textContent=r.time;$('rS').textContent=r.valid?r.grade:'はみ出したため記録になりません';r.sec3.forEach((x,i)=>R0.push(row('S'+(i+1),x)));R0.push(row('最高速',r.top+' km/h'),row('最大横G',r.lat+' G'));
@@ -1480,7 +1509,7 @@ function finish(){if(DUEL.on)return duelFin();finished=true;const L=order(),p=L.
 function stepRivals(dt){const me={s:car.loc.s,d:car.loc.d,v:(Math.sin(car.psi)*car.vx+Math.cos(car.psi)*car.vy)*T.tx[car.loc.i]+(-Math.cos(car.psi)*car.vx+Math.sin(car.psi)*car.vy)*T.tz[car.loc.i],p:car.lapDist+car.grid,me:true};
   for(const r of rivals){if(r.react>0){r.react-=dt;continue;}
     if(r.out){r.v=Math.max(0,r.v-9*dt);const j=T.wrap(Math.round(r.s/T.DS));r.d=clamp(r.d+(r.dv||0)*dt*Math.min(1,r.v/8),-T.hw[j]-4,T.hw[j]+4);}
-    const i=T.wrap(Math.round(r.s/T.DS)),z=T.wrap(i+Math.round(r.v*.1/T.DS));let vt=prof[z]*r.k,want=T.line[i];if(r.net){DUEL.move(r,dt,T);r.g.visible=!r.away;if(r.away)continue;const h=DUEL.hit;DUEL.hit=null;if(h&&!car.out&&!finished&&performance.now()-(r.ht||-1e4)>700){r.ht=performance.now();bump(-h.d,h.c,-h.s,car.loc.i);}}else{
+    const i=T.wrap(Math.round(r.s/T.DS)),z=T.wrap(i+Math.round(r.v*.1/T.DS));let vt=prof[z]*r.k,want=T.line[i];if(r.net){DUEL.move(r,dt,T);r.g.visible=!r.away;if(r.away||!r.o.a)continue;const h=r.o.hit;r.o.hit=null;if(h&&!car.out&&!finished&&performance.now()-(r.ht||-1e4)>700){r.ht=performance.now();bump(-h.d,h.c,-h.s,car.loc.i);}}else{
     // 2026年型らしい速度差: 直線の終わりで充電に入った車は急に遅くなる
     const hz=CO.hz.some(([a,b])=>r.s>a&&r.s<b);if(hz&&!r.hz)r.hv=Math.random()<.34;r.hz=hz;if(!hz)r.hv=false;if(r.hv)vt=Math.min(vt,Math.max(45,prof[i]*r.k-12));
     for(const o of [...rivals,me]){if(o===r)continue;let g=(o.p-r.p)%T.LEN;if(g<-T.LEN/2)g+=T.LEN;if(g>T.LEN/2)g-=T.LEN;const dd=o.d-r.d;
@@ -1493,7 +1522,7 @@ function stepRivals(dt){const me={s:car.loc.s,d:car.loc.d,v:(Math.sin(car.psi)*c
     let g=(r.p-me.p)%T.LEN;if(g<-T.LEN/2)g+=T.LEN;if(g>T.LEN/2)g-=T.LEN;const dd=r.d-car.loc.d;
     const rl2=car.psi-T.psi[i],hz2=2.55+2.55*Math.abs(Math.cos(rl2))+.95*Math.abs(Math.sin(rl2)),wd=.95+.95*Math.abs(Math.cos(rl2))+2.55*Math.abs(Math.sin(rl2));
     if(Math.abs(g)<hz2&&Math.abs(dd)<wd){const cls=g>0?me.v-r.v:r.v-me.v,dir=g>0?1:-1;if(Math.abs(g)>hz2*.68||cls>12){const push=(hz2-Math.abs(g))*.6;if(cls>0||r.net){car.x-=T.tx[i]*dir*push;car.z-=T.tz[i]*dir*push;}
-          if(cls>0&&!(r.net&&performance.now()-(r.ht||-1e4)<700)){const sd=Math.sign(dd)||1,dv=cls*.55;if(r.net){r.ht=performance.now();DUEL.send({k:'hit',c:cls,d:dir,s:sd});}me.v-=dir*dv;r.v=Math.max(0,r.v+dir*dv);if(cls>30&&!r.net){r.out=true;r.dv=sd*3;}bump(dir,cls,sd,i);}}
+          if(cls>0&&!(r.net&&performance.now()-(r.ht||-1e4)<700)){const sd=Math.sign(dd)||1,dv=cls*.55;if(r.net){r.ht=performance.now();DUEL.send({k:'hit',to:r.id,c:cls,d:dir,s:sd});}me.v-=dir*dv;r.v=Math.max(0,r.v+dir*dv);if(cls>30&&!r.net){r.out=true;r.dv=sd*3;}bump(dir,cls,sd,i);}}
       else{const p=Math.sign(dd||1)*(1.9-Math.abs(dd));r.d=clamp(r.d+p*.7,-T.hw[i]-1.5,T.hw[i]+1.5);car.x+=T.tz[i]*p*.12;car.z-=T.tx[i]*p*.12;car.vy-=Math.sign(dd)*.03;if(raceT-(car.tch||-9)>1.2){car.tch=raceT;damage(car,.4,Math.sign(dd),true);SND.thud(3);shake=.3;}}}
     // 後方気流
     if(g>4&&g<45&&Math.abs(dd)<1.6)inp.tow=Math.max(inp.tow||0,1-g/45);}}
@@ -1615,23 +1644,26 @@ const prep=async e=>{SND.start();if(e.pointerType==='touch')tch.on=true;if(tch.o
     try{await Promise.race([document.documentElement.requestFullscreen?.({navigationUI:'hide'}),new Promise(r=>setTimeout(r,400))]);await screen.orientation?.lock?.('landscape');}catch(x){}
     document.body.classList.toggle('tilt',TILT.on);size();}
   return tch.on&&$('oTl').value==='tilt'&&!TILT.on;};
-$('rA').onclick=()=>{if(res?.kind==='duel'){toTitle();$('dD').showModal();if(DUEL.conn)DUEL.ready();else DUEL.open(DUEL.host?null:DUEL.code);return;}begin(mode);};$('rM').onclick=()=>{const d=DUEL.on||res?.kind==='duel';toTitle();if(d){DUEL.send({k:'bye'});DUEL.close();}};$('dRes').addEventListener('cancel',e=>e.preventDefault());
+$('rA').onclick=()=>{if(res?.kind==='duel'){toTitle();$('dD').showModal();if(DUEL.conn||DUEL.host&&DUEL.phase==='room')DUEL.ready();else DUEL.open(DUEL.host?null:DUEL.code);return;}begin(mode);};$('rM').onclick=()=>{const d=DUEL.on||res?.kind==='duel';toTitle();if(d){DUEL.send({k:'bye'});DUEL.close();}};$('dRes').addEventListener('cancel',e=>e.preventDefault());
 $('xIm').onclick=async()=>{if(!res?.file)return;try{await navigator.share({files:[res.file],text:SHARE.text(res)+'\n'+SHARE.link(res)});}catch(e){}};
 if(SHARE.target){$('chal').hidden=false;$('chalT').textContent=fmt(SHARE.target);}
 // ---------- 対戦の待合室 ----------
-DUEL.A={begin(){for(const d of ['dD','dRes','dP','dS'])if($(d).open)$(d).close();begin('race');},his(){const h=DUEL.his;REP.mark('b',h.out?'out':'fin',h.out?0:clamp((performance.now()-DUEL.t0)/1000-(1.6+.9*5+DUEL.goD)-h.t,0,2));if(h.out){say(DUEL.you+' がクラッシュ','g',3);if(!DUEL.mine)dEnd=performance.now()+2500;}else if(!DUEL.mine)say(DUEL.you+' がゴールしました','w',4);else dEnd=Math.min(dEnd,performance.now()+300);},
-  end(o){duelEnd({kind:'duel',you:DUEL.you,laps:DUEL.laps,top:Math.round(stat.top*3.6),...o});},
-  lobby(m,bad){const D=DUEL,room=D.phase==='room',w=D.phase==='wait';$('duA').hidden=room||w;$('duB').hidden=!w;$('duC').hidden=!room;$('duI').hidden=$('duS').hidden=$('duCp').hidden=!(w&&D.host);$('duW').hidden=!w;$('duT').hidden=$('duZ').hidden=w||room;$('duK').textContent=D.code;
-    if(m!=null){$('duM').textContent=m;$('duM').classList.toggle('bad',!!bad);}else if(room)$('duM').textContent='';
-    if(room){const ms=isFinite(D.rtt)&&D.rtt<1e8?Math.round(D.rtt):null;$('duY').textContent=D.you;$('duN').textContent=D.me||'あなた';$('duP').textContent=ms==null?'測定中':`${ms} ms${D.conn?.relay?'（中継）':''}`;$('duP').className='n '+(ms==null?'':ms<120?'ok':ms<400?'mid':'ng');$('duL').disabled=!D.host;$('duL').value=D.laps;$('duR1').textContent=D.rd?'準備OK':'準備中';$('duR2').textContent=D.yrd?'準備OK':'準備中';$('duR1').className=D.rd?'ok':'';$('duR2').className=D.yrd?'ok':'';$('duG').disabled=D.rd;$('duG').textContent=D.rd?'相手の準備を待っています':'準備OK、走る';}}};
+DUEL.A={begin(){for(const d of ['dD','dRes','dP','dS'])if($(d).open)$(d).close();begin('race');},
+  ev(v){const f=v.fin;if(f.t!=null)REP.mark(v.id,'fin',clamp(raceNow()-f.t,0,2));else if(f.out&&!f.late){DUEL.lastOut=v.id;REP.mark(v.id,'out');}
+    if(f.t!=null&&!DUEL.done&&!DUEL.mine&&DUEL.pl.length>2&&[...DUEL.rv.values()].filter(q=>q.fin?.t!=null).length===1)say(`残り${Math.round(Math.max(60,f.t*.6))}秒で終了です`,'o',5);if(!DUEL.done)say(v.n+(f.t!=null?' がゴールしました':f.late?' は時間切れ':f.out?' がクラッシュ':' が退出しました'),f.t!=null?'w':'g',3);else if($('dRes').open&&res?.kind==='duel'&&!res.cut)result(res);},
+  end(o){duelEnd({kind:'duel',...o});},
+  lobby(m,bad){const D=DUEL,room=D.phase==='room'||D.phase==='race',w=D.phase==='wait';$('duA').hidden=room||w;$('duC').hidden=!room;$('duW').hidden=!w;$('duT').hidden=$('duZ').hidden=w||room;$('duK').textContent=D.code;
+    if(m!=null){$('duM').textContent=m;$('duM').classList.toggle('bad',!!bad);}
+    if(!room)return;const R=D.room,n=R.length,busy=R.some(x=>x[3]);$('duP').replaceChildren(...R.map(([id,nm,rd,rc,ms])=>{const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span'),i=document.createElement('i');b.textContent=(id===D.id?(nm||'あなた')+(nm?'（あなた）':''):nm||`プレイヤー${id+1}`);s.textContent=rc?'走行中':rd?'準備OK':'準備中';s.className=rd&&!rc?'ok':'';i.textContent=id===0?'部屋主':ms==null?'':`${ms} ms`;i.className=id===0||ms==null?'':ms<120?'ok':ms<400?'mid':'ng';d.append(b,i,s);return d;}));
+    $('duN').textContent=`参加者 ${n}/${D.MAX}`;$('duL').disabled=!D.host;$('duL').value=D.laps;const me=R.find(x=>x[0]===D.id),rd=D.rd||!!me?.[2];$('duG').disabled=rd;$('duG').textContent=!rd?'準備OK、走る':n<2?'参加を待っています':busy?'前のレースが終わるのを待っています':'ほかの人の準備を待っています';$('duF').hidden=!(D.host&&D.can(true)&&!D.can());}};
 {const nm=()=>{DUEL.me=DUEL.name($('duNm').value);store.set('duN',DUEL.me);};$('duNm').value=store.get('duN','')||'';DUEL.me=DUEL.name($('duNm').value);$('duNm').onchange=nm;
   $('goD').onclick=()=>{if(DUEL.phase==='idle'){$('duM').textContent='';DUEL.A.lobby();}$('dD').showModal();};
   $('duH').onclick=()=>{nm();DUEL.open();};const join=()=>{nm();const c=$('duCo').value.toUpperCase().replace(/[^A-Z2-9]/g,'');if(c.length!==5){DUEL.A.lobby('あいことばは5文字です',true);return;}DUEL.open(c);};$('duJ').onclick=join;$('duCo').onkeydown=e=>{if(e.key==='Enter')join();};
-  const txt=()=>`フォーミュラアタックで1対1の勝負！\nあいことば: ${DUEL.code}`;
+  const txt=()=>`フォーミュラアタックで対戦しよう！（8人まで）\nあいことば: ${DUEL.code}`;
   $('duS').onclick=async()=>{const u=DUEL.link();if(navigator.share)try{await navigator.share({text:txt(),url:u});return;}catch(e){if(e.name==='AbortError')return;}copy();};
-  const copy=async()=>{let ok=false;try{await navigator.clipboard.writeText(DUEL.link());ok=true;}catch(e){}$('duM').textContent=ok?'リンクをコピーしました。相手に送ってください':'コピーできませんでした。あいことばを伝えてください';};$('duCp').onclick=copy;
-  $('duX').onclick=()=>{DUEL.close();DUEL.A.lobby('');};$('duQ').onclick=()=>{DUEL.send({k:'bye'});DUEL.close();DUEL.A.lobby('');};$('duL').onchange=()=>DUEL.setLaps(+$('duL').value);
-  $('duG').onclick=async e=>{$('duG').disabled=true;await prep({pointerType:e.pointerType});if(DUEL.conn)DUEL.ready();else DUEL.A.lobby();};
+  const copy=async()=>{let ok=false;try{await navigator.clipboard.writeText(DUEL.link());ok=true;}catch(e){}$('duM').textContent=ok?'リンクをコピーしました。友だちに送ってください':'コピーできませんでした。あいことばを伝えてください';};$('duCp').onclick=copy;
+  $('duF').onclick=()=>DUEL.tryGo(true);$('duX').onclick=()=>{DUEL.close();DUEL.A.lobby('');};$('duQ').onclick=()=>{DUEL.send({k:'bye'});DUEL.close();DUEL.A.lobby('');};$('duL').onchange=()=>DUEL.setLaps(+$('duL').value);
+  $('duG').onclick=async e=>{$('duG').disabled=true;await prep({pointerType:e.pointerType});if(DUEL.conn||DUEL.host&&DUEL.phase==='room')DUEL.ready();else DUEL.A.lobby();};
   $('dD').addEventListener('cancel',e=>{if(DUEL.phase!=='idle')e.preventDefault();});
   if(DUEL.invited){$('duCo').value=DUEL.invited;$('duIv').hidden=false;const iv=setInterval(()=>{if(!$('title').hidden){clearInterval(iv);if(!$('dD').open)$('dD').showModal();}},200);}}
 $('oGh').value=store.get('oGh','wr');$('oGh').onchange=()=>store.set('oGh',$('oGh').value);$('wrS').onclick=()=>{const c=WR.cur;if(!c?.mine)return;const n=DUEL.name($('wrN').value);store.set('wrN',n);c.m.n=c.G.name=n;WR.set(c);WR.sync().then(wrShow);$('wrM').textContent='登録しています';};WR.init();
