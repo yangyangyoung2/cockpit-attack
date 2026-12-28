@@ -1158,31 +1158,35 @@ const DUEL={on:false,A:null,peer:null,conn:null,host:false,code:'',laps:1,me:'',
   link(){return GAME_URL+'#d='+this.code;},
   ui(m,bad){this.A.lobby(m,bad);},
   lib(){return window.Peer?Promise.resolve():this._l??=new Promise((ok,ng)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';s.onload=ok;s.onerror=()=>{this._l=null;s.remove();ng(new Error('lib'));};document.head.append(s);});},
+  // あいことばの1文字目でコースも表す。違うコースを開いている人が入力しても、同じ部屋にたどり着ける
+  mk(){const K=Object.keys(COURSES),n=K.length,m=Math.floor(this.AB.length/n),q=[...crypto.getRandomValues(new Uint8Array(5))],i=K.indexOf(CID)+n*(q[0]%m);return this.AB[i]+q.slice(1).map(x=>this.AB[x%this.AB.length]).join('');},
+  where(c){const K=Object.keys(COURSES),i=this.AB.indexOf(c[0]);return i<0||i>=Math.floor(this.AB.length/K.length)*K.length||[...c].some(x=>!this.AB.includes(x))?null:K[i%K.length];},
+  look(m){if(this.host)return;this.ui(performance.now()-this.op>16000?'部屋がまだ見つかりません。部屋を作った人がゲームの画面を開いたままか、あいことばが合っているかを確認してください。このまま探し続けます':m);},
   // 部屋を作る / 入る。全員が部屋主とつながり、部屋主がみんなの状態を配る
-  async open(code){this.close();this.host=!code;const run=this.run=(this.run||0)+1;this.id=0;this.nx=1;this.phase='wait';this.code=code||[...crypto.getRandomValues(new Uint8Array(5))].map(x=>this.AB[x%this.AB.length]).join('');
+  async open(code){this.close();this.host=!code;const run=this.run=(this.run||0)+1;this.id=0;this.nx=1;this.op=performance.now();this.phase='wait';this.code=code||this.mk();
     if(this.host){this.phase='room';this.off=0;this.pg=setInterval(()=>this.beatH(),1000);this.fl=setInterval(()=>this.flush(),20);this.roster();}this.ui('接続の準備をしています');
     this.relay(run);clearTimeout(this.lim);this.lim=setTimeout(()=>{if(run===this.run&&!this.conn&&!this.C.size&&!this.peer?.open&&!this.rl?.ready)this.ui('つなぎ役のサーバーに届きません。公開ページ(github.io)で開いているか、通信状況を確認してください',true);},12000);
     try{await this.lib();}catch(e){return;}
-    if(run!==this.run||this.conn||this.viaR)return;const p=this.peer=this.host?new Peer(this.ID+this.code,this.opt):new Peer(this.opt);
+    if(run!==this.run||this.conn)return;const p=this.peer=this.host?new Peer(this.ID+this.code,this.opt):new Peer(this.opt);
     p.on('open',()=>{if(run!==this.run)return;if(this.host)this.ui('');else if(!this.conn)this.dial(run);});
     p.on('connection',c=>{if(!this.host)return;const q=()=>[...this.C.values()].find(x=>x.c===c),add=()=>{if(run===this.run&&!q())this.add(c);return q();};c.on('open',add);c.on('data',d=>{const x=q()||add();if(x)this.getH(d,x);});c.on('close',()=>{const x=q();if(x)this.gone(x);});c.on('error',()=>{});});
     p.on('disconnected',()=>{if(run===this.run&&!this.conn)setTimeout(()=>this.wake(),1200);});
-    p.on('error',e=>{if(run!==this.run)return;if(e.type==='peer-unavailable'){this.ui('部屋を探しています。部屋を作った人がゲームの画面を開いているか確認してください');clearTimeout(this.rt);this.rt=setTimeout(()=>this.dial(run),2500);}else if(e.type==='unavailable-id'){if(!this.C.size)this.open();}else if(!this.conn&&!this.C.size&&!this.rl?.ready&&e.type!=='network'&&e.type!=='disconnected')this.ui('つながりませんでした。もう一度試してください',true);});},
-  // 部屋主は最初から中継でも待つ。入る側は、直接つながらないまま7秒たったら中継に切り替える
+    p.on('error',e=>{if(run!==this.run)return;if(e.type==='peer-unavailable'){if(this.host)return;this.look('部屋を探しています');clearTimeout(this.rt);this.rt=setTimeout(()=>this.dial(run),2500);}else if(e.type==='unavailable-id'){if(!this.C.size)this.open();}else if(!this.conn&&!this.C.size&&!this.rl?.ready&&e.type!=='network'&&e.type!=='disconnected')this.ui('つながりませんでした。もう一度試してください',true);});},
+  // 部屋主は最初から中継でも待つ。入る側は、7秒たっても直接つながらなければ中継も試し、先につながったほうを使う
   relay(run){this.viaR=false;const T=performance.now(),id=Math.random().toString(36).slice(2,10);let R;const ok=()=>run===this.run&&this.rl===R;
     R=this.rl=new Relay(this.code,this.host,(k,d)=>{if(!ok())return;
       if(k==='up'){if(this.host)this.ui('');}
       else if(k==='down'){if(this.conn&&this.conn===R.c)this.lost();else if(this.host)for(const q of [...this.C.values()])if(q.c.relay)this.gone(q);}
-      else if(this.host){if(d?.join){const g=String(d.join).slice(0,12);let q=[...this.C.values()].find(x=>x.c.relay&&x.c.peer===g);if(!q){for(const x of [...this.C.values()])if(d.p&&x.c.peer===d.p)this.gone(x);if(this.C.size>=this.MAX-1){R.send({full:g});return;}R.send({ok:g});this.add({open:true,relay:true,peer:g,send:m=>R.send({to:g,m}),close(){this.open=false;}});}else R.send({ok:g});}
+      else if(this.host){if(d?.join){const g=String(d.join).slice(0,12);let q=[...this.C.values()].find(x=>x.c.relay&&x.c.peer===g);if(!q){if(this.C.size>=this.MAX-1){R.send({full:g});return;}R.send({ok:g});this.add({open:true,relay:true,peer:g,send:m=>R.send({to:g,m}),close(){this.open=false;}});}else R.send({ok:g});}
         else{const q=[...this.C.values()].find(x=>x.c.relay&&x.c.peer===d?.f);if(q)this.getH(d.m,q);}}
       else if(d?.full===id){if(!this.conn){this.close();this.ui('この部屋は満員です（8人まで）',true);}}
-      else if(d?.ok===id){if(!this.conn){R.c={open:true,relay:true,peer:'h',send:m=>R.send({f:id,m}),close(){this.open=false;}};this.join(R.c,run);}}
+      else if(d?.ok===id){if(this.conn&&this.conn!==R.c)R.send({f:id,m:{k:'bye'}});else if(!this.conn){R.c={open:true,relay:true,peer:'h',send:m=>R.send({f:id,m}),close(){this.open=false;}};this.join(R.c,run);}}
       else if(this.conn&&this.conn===R.c&&(d?.f===0||d?.to===id))this.get(d.m,R.c);});
-    clearInterval(this.ri);if(!this.host)this.ri=setInterval(()=>{if(!ok()||this.conn){clearInterval(this.ri);return;}if(performance.now()-T>(window.__rlWait??7000)&&R.ready){if(!this.viaR){this.viaR=true;this.pid=this.peer?.id;clearTimeout(this.rt);try{this.peer?.destroy();}catch(e){}this.ui('直接つながらないため、中継でつないでいます');}R.send({join:id,p:this.pid});}},1500);},
+    clearInterval(this.ri);if(!this.host)this.ri=setInterval(()=>{if(!ok()||this.conn){clearInterval(this.ri);return;}if(performance.now()-T>(window.__rlWait??7000)&&R.ready){this.viaR=true;this.look('部屋を探しています（中継サーバーも使っています）');R.send({join:id});}},1500);},
   // 招待を送るためにほかのアプリへ切り替えると接続が切れるので、戻ったときにつなぎ直す
   wake(){const R=this.rl;if(R&&!R.dead&&(!R.w||R.w.readyState>1)){clearTimeout(R.rt);R.go();}const p=this.peer;if(p&&!this.conn&&p.disconnected&&!p.destroyed)try{p.reconnect();}catch(e){}},
-  dial(run){if(run!==this.run||this.conn||this.viaR||!this.peer?.open)return;this.ui('部屋につないでいます');const c=this.peer.connect(this.ID+this.code,{reliable:false,serialization:'json'});clearTimeout(this.rt);this.rt=setTimeout(()=>{if(run===this.run&&!this.conn){try{c.close();}catch(e){}this.tries=(this.tries||0)+1;if(this.tries>=3)this.ui('部屋主と直接つながれません。どちらかがWi-Fiに切り替えると、つながることがあります',true);this.dial(run);}},9000);
-    c.on('open',()=>{if(run!==this.run||this.conn||this.viaR)return;this.join(c,run);});c.on('data',d=>{if(run===this.run)this.get(d,c);});c.on('close',()=>{if(this.conn===c)this.lost();});c.on('error',()=>{});},
+  dial(run){if(this.host||run!==this.run||this.conn||!this.peer?.open)return;if(!this.viaR)this.look('部屋につないでいます');const c=this.peer.connect(this.ID+this.code,{reliable:false,serialization:'json'});clearTimeout(this.rt);this.rt=setTimeout(()=>{if(run===this.run&&!this.conn){try{c.close();}catch(e){}this.dial(run);}},9000);
+    c.on('open',()=>{if(run!==this.run||this.conn){try{c.close();}catch(e){}return;}this.join(c,run);});c.on('data',d=>{if(run===this.run)this.get(d,c);});c.on('close',()=>{if(this.conn===c)this.lost();});c.on('error',()=>{});},
   join(c,run){clearTimeout(this.rt);clearInterval(this.ri);clearTimeout(this.lim);this.conn=c;this.phase='room';this.rd=false;this.room=[];this.rtt=1e9;this.seen=performance.now();this.send({k:'hi',n:this.me});for(let i=0;i<6;i++)setTimeout(()=>this.ping(),i*160);clearInterval(this.pg);this.pg=setInterval(()=>this.beat(),1000);this.ui('');},
   // ---- 部屋主の仕事 ----
   tell(q,o){try{if(q.c.open)q.c.send(o);}catch(e){}},
@@ -1653,19 +1657,19 @@ DUEL.A={begin(){for(const d of ['dD','dRes','dP','dS'])if($(d).open)$(d).close()
     if(f.t!=null&&!DUEL.done&&!DUEL.mine&&DUEL.pl.length>2&&[...DUEL.rv.values()].filter(q=>q.fin?.t!=null).length===1)say(`残り${Math.round(Math.max(60,f.t*.6))}秒で終了です`,'o',5);if(!DUEL.done)say(v.n+(f.t!=null?' がゴールしました':f.late?' は時間切れ':f.out?' がクラッシュ':' が退出しました'),f.t!=null?'w':'g',3);else if($('dRes').open&&res?.kind==='duel'&&!res.cut)result(res);},
   end(o){duelEnd({kind:'duel',...o});},
   lobby(m,bad){const D=DUEL,room=D.phase==='room'||D.phase==='race',w=D.phase==='wait';$('duA').hidden=room||w;$('duC').hidden=!room;$('duW').hidden=!w;$('duT').hidden=$('duZ').hidden=w||room;$('duK').textContent=D.code;
-    if(m!=null){$('duM').textContent=m;$('duM').classList.toggle('bad',!!bad);}
+    if(m==null&&room&&D.host&&/^この画面/.test($('duM').textContent)&&D.room.length>1)m='';if(m===''&&room&&D.host&&D.room.length<2)m='この画面を開いたまま待ってください。ほかのアプリに切り替えている間は、友だちが入れません';if(m!=null){$('duM').textContent=m;$('duM').classList.toggle('bad',!!bad);}
     if(!room)return;const R=D.room,n=R.length,busy=R.some(x=>x[3]);$('duP').replaceChildren(...R.map(([id,nm,rd,rc,ms])=>{const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span'),i=document.createElement('i');b.textContent=(id===D.id?(nm||'あなた')+(nm?'（あなた）':''):nm||`プレイヤー${id+1}`);s.textContent=rc?'走行中':rd?'準備OK':'準備中';s.className=rd&&!rc?'ok':'';i.textContent=id===0?'部屋主':ms==null?'':`${ms} ms`;i.className=id===0||ms==null?'':ms<120?'ok':ms<400?'mid':'ng';d.append(b,i,s);return d;}));
     $('duN').textContent=`参加者 ${n}/${D.MAX}`;$('duL').disabled=!D.host;$('duL').value=D.laps;const me=R.find(x=>x[0]===D.id),rd=D.rd||!!me?.[2];$('duG').disabled=rd;$('duG').textContent=!rd?'準備OK、走る':n<2?'参加を待っています':busy?'前のレースが終わるのを待っています':'ほかの人の準備を待っています';$('duF').hidden=!(D.host&&D.can(true)&&!D.can());}};
 {const nm=()=>{DUEL.me=DUEL.name($('duNm').value);store.set('duN',DUEL.me);};$('duNm').value=store.get('duN','')||'';DUEL.me=DUEL.name($('duNm').value);$('duNm').onchange=nm;
   $('goD').onclick=()=>{if(DUEL.phase==='idle'){$('duM').textContent='';DUEL.A.lobby();}$('dD').showModal();};
-  $('duH').onclick=()=>{nm();DUEL.open();};const join=()=>{nm();const c=$('duCo').value.toUpperCase().replace(/[^A-Z2-9]/g,'');if(c.length!==5){DUEL.A.lobby('あいことばは5文字です',true);return;}DUEL.open(c);};$('duJ').onclick=join;$('duCo').onkeydown=e=>{if(e.key==='Enter')join();};
+  $('duH').onclick=()=>{nm();DUEL.open();};const join=()=>{nm();const c=$('duCo').value.toUpperCase().replace(/[^A-Z2-9]/g,'');if(c.length!==5){DUEL.A.lobby('あいことばは5文字です',true);return;}const k=DUEL.where(c);if(!k){DUEL.A.lobby('あいことばが違うようです。もう一度確認してください',true);return;}if(k!==CID){DUEL.A.lobby('部屋のコースに切り替えています');try{sessionStorage.setItem('sca.join',c);localStorage.setItem('sca.course',k);}catch(e){}const u=new URL(location.href);u.searchParams.set('c',k);u.hash='d='+c;history.replaceState(null,'',u);location.reload();return;}DUEL.open(c);};$('duJ').onclick=join;$('duCo').onkeydown=e=>{if(e.key==='Enter')join();};
   const txt=()=>`フォーミュラアタックで対戦しよう！（8人まで）\nあいことば: ${DUEL.code}`;
   $('duS').onclick=async()=>{const u=DUEL.link();if(navigator.share)try{await navigator.share({text:txt(),url:u});return;}catch(e){if(e.name==='AbortError')return;}copy();};
   const copy=async()=>{let ok=false;try{await navigator.clipboard.writeText(DUEL.link());ok=true;}catch(e){}$('duM').textContent=ok?'リンクをコピーしました。友だちに送ってください':'コピーできませんでした。あいことばを伝えてください';};$('duCp').onclick=copy;
   $('duF').onclick=()=>DUEL.tryGo(true);$('duX').onclick=()=>{DUEL.close();DUEL.A.lobby('');};$('duQ').onclick=()=>{DUEL.send({k:'bye'});DUEL.close();DUEL.A.lobby('');};$('duL').onchange=()=>DUEL.setLaps(+$('duL').value);
   $('duG').onclick=async e=>{$('duG').disabled=true;await prep({pointerType:e.pointerType});if(DUEL.conn||DUEL.host&&DUEL.phase==='room')DUEL.ready();else DUEL.A.lobby();};
   $('dD').addEventListener('cancel',e=>{if(DUEL.phase!=='idle')e.preventDefault();});
-  if(DUEL.invited){$('duCo').value=DUEL.invited;$('duIv').hidden=false;const iv=setInterval(()=>{if(!$('title').hidden){clearInterval(iv);if(!$('dD').open)$('dD').showModal();}},200);}}
+  if(DUEL.invited){$('duCo').value=DUEL.invited;$('duIv').hidden=false;const iv=setInterval(()=>{if(!$('title').hidden){clearInterval(iv);if(!$('dD').open)$('dD').showModal();let j=null;try{j=sessionStorage.getItem('sca.join');sessionStorage.removeItem('sca.join');}catch(e){}if(j===DUEL.invited)join();}},200);}}
 $('oGh').value=store.get('oGh','wr');$('oGh').onchange=()=>store.set('oGh',$('oGh').value);$('wrS').onclick=()=>{const c=WR.cur;if(!c?.mine)return;const n=DUEL.name($('wrN').value);store.set('wrN',n);c.m.n=c.G.name=n;WR.set(c);WR.sync().then(wrShow);$('wrM').textContent='登録しています';};WR.init();
 $('reX').onclick=()=>REP.end();$('rP').onclick=()=>{const o=res,e=REP.last;if(!e||!rivals.length)return;$('dRes').close();REP.play(e,o);};addEventListener('keydown',e=>{if(REP.on&&(e.code==='Enter'||e.code==='Escape')){e.preventDefault();REP.end();}});
 $('rsc').onclick=()=>recover(false);$('goA').onclick=e=>go('attack',e);$('goR').onclick=e=>go('race',e);$('pZ').onclick=()=>{TILT.center();resume();};$('pF').onclick=()=>{resume();recover(false);};$('pX').onclick=()=>{resume();recover(true);};
