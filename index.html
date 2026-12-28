@@ -515,9 +515,12 @@ function buildWorld(scene,renderer,hi){
   const kerbM=std({map:kerbT,roughness:.62});
   for(const q of [0,1]){const sg=q?1:-1;scene.add(strip(0,N,1,i=>{const j=T.wrap(i);if(!T.kerb[q][j])return null;const w=T.hw[j],s=i*T.DS/3;const r=[[w,.0],[w+.35,.045],[w+1.05,.06],[w+1.3,.0]].map(([d,h],k)=>[...tp(i,d*sg,h+.012),k/3,s]);return sg<0?r.reverse():r;},kerbM));}
   // --- 芝・砂利・舗装のランオフ ---
-  const grassT=noiseTex(1024,'104,114,68',50,16000,(g,w,h)=>{for(let i=0;i<24000;i++){g.strokeStyle=`rgba(${66+rnd()*74},${84+rnd()*62},${34+rnd()*44},.5)`;g.lineWidth=1;const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-.5)*7,y-3-rnd()*7);g.stroke();}});
-  const gravT=noiseTex(512,'176,160,132',70,12000,(g,w,h)=>{for(let i=0;i<5000;i++){const v=110+rnd()*110;g.fillStyle=`rgb(${v},${v*.93},${v*.79})`;g.beginPath();g.ellipse(rnd()*w,rnd()*h,1+rnd()*2.6,1+rnd()*1.8,rnd()*3,0,7);g.fill();}});
-  const grassM=std({map:grassT,vertexColors:true,roughness:1,envMapIntensity:.35}),gravM=std({map:gravT,roughness:1,envMapIntensity:.4,polygonOffset:true,polygonOffsetFactor:-1}),tarM=std({map:asph,color:0xb9bcc2,polygonOffset:true,polygonOffsetFactor:-1});
+  const grassT=noiseTex(hi?1024:512,'112,134,66',50,16000,(g,w,h)=>{for(let i=0;i<24000;i++){g.strokeStyle=`rgba(${66+rnd()*74},${84+rnd()*62},${34+rnd()*44},.5)`;g.lineWidth=1;const x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-.5)*7,y-3-rnd()*7);g.stroke();}});
+  const gravT=noiseTex(512,'196,176,138',70,12000,(g,w,h)=>{for(let i=0;i<5000;i++){const v=110+rnd()*110;g.fillStyle=`rgb(${v},${v*.93},${v*.79})`;g.beginPath();g.ellipse(rnd()*w,rnd()*h,1+rnd()*2.6,1+rnd()*1.8,rnd()*3,0,7);g.fill();}});
+  // 絵が読み込めない・影の計算が狂う端末でも、芝は緑、砂利は砂色に見えるようにする
+  const keep=(m,r,g,b)=>{m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',`vec4 gt=texture2D(map,vUv);vec3 gb=vec3(${r},${g},${b});if(gt.r+gt.g+gt.b<.03)gt.rgb=gb;diffuseColor.rgb*=gt.rgb;`).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*.16;`);};m.customProgramCacheKey=()=>'gk'+r+g+b;return m;};
+  const grassM=std({map:grassT,vertexColors:true,roughness:1,envMapIntensity:.7}),gravM=std({map:gravT,roughness:1,envMapIntensity:.7,polygonOffset:true,polygonOffsetFactor:-1}),tarM=std({map:asph,color:0xb9bcc2,polygonOffset:true,polygonOffsetFactor:-1});
+  keep(grassM,'.16','.24','.055');keep(gravM,'.55','.43','.25');
   const pit=i=>{const s=(T.wrap(i)*T.DS-235+T.LEN)%T.LEN;return s>5560||s<330;};
   const ext=(i,q)=>{const j=T.wrap(i);if(T.cdist(j,T.OVR)<26)return .3;const room=T.free[q][j]/2-T.hw[j]-T.wall[q][j]-.5;if(pit(i)&&q)return 46;return Math.max(.3,Math.min(2.5,room));};
   for(const q of [0,1]){const sg=q?1:-1,fl=r=>sg<0?r.reverse():r;
@@ -1086,7 +1089,7 @@ const DUEL={on:false,A:null,peer:null,conn:null,host:false,code:'',laps:1,me:'',
     else if(d.k==='laps'&&!this.host){this.laps=d.v===3?3:1;this.ui();}
     else if(d.k==='rd'){this.yrd=true;if(this.host)this.send({k:'laps',v:this.laps});this.ui();this.tryGo();}
     else if(d.k==='go'&&!this.host&&N(d.at)&&N(d.g)){this.laps=d.l===3?3:1;this.start(d.at-this.off,clamp(d.g,.3,3));}
-    else if(d.k==='s'&&Array.isArray(d.a)&&d.a.length>=12&&d.a.every(N)){if(!this.st||d.a[0]>this.st[0])this.st=d.a;}
+    else if(d.k==='s'&&Array.isArray(d.a)&&d.a.length>=12&&d.a.every(N)){if((d.a[12]===undefined||!this.on||d.a[12]===this.gid2())&&(!this.st||d.a[0]>this.st[0])){this.st=d.a;this.stAt=performance.now();}}
     else if(d.k==='fin'&&N(d.t)&&this.on&&!this.his){this.his={t:clamp(d.t,20,3600)};this.A.his();}
     else if(d.k==='out'&&this.on&&!this.his){this.his={out:true,g:N(d.g)?clamp(Math.round(d.g),1,300):0};this.A.his();}
     else if(d.k==='hit'&&this.on&&N(d.c)&&d.c>0)this.hit={c:Math.min(d.c,120),d:d.d>0?1:-1,s:d.s>0?1:-1};
@@ -1098,9 +1101,11 @@ const DUEL={on:false,A:null,peer:null,conn:null,host:false,code:'',laps:1,me:'',
   start(at,g){this.rd=this.yrd=false;this.t0=at;this.goD=g;this.st=null;this.mine=this.his=this.hit=null;this.on=true;this.phase='race';this.A.begin();},
   // 自分の車の状態を約25回/秒送る
   push(c,p,C){const n=performance.now();if(!this.conn||n-(this.lp||0)<(this.conn.relay?62:38))return;this.lp=n;const f=x=>Math.round(x*1000)/1000,s=Math.sin(c.psi),k=Math.cos(c.psi);let m=0;['tip','wl','wr','whl','whr'].forEach((q,i)=>{if(C.gone[q])m|=1<<i;});
-    this.send({k:'s',a:[f(n),f(c.x),f(c.z),f(c.psi),f(s*c.vx+k*c.vy),f(-k*c.vx+s*c.vy),f(c.out?0:c.r),f(c.delta),f(c.kgf),f(p),(c.out?1:0)|(c.smOn?2:0),m]});},
+    this.send({k:'s',a:[f(n),f(c.x),f(c.z),f(c.psi),f(s*c.vx+k*c.vy),f(-k*c.vx+s*c.vy),f(c.out?0:c.r),f(c.delta),f(c.kgf),f(p),(c.out?1:0)|(c.smOn?2:0),m,this.gid2()]});},
+  // どの対戦の状態かを示す番号。前の対戦の遅れて届いた位置を混ぜない
+  gid2(){return Math.round((this.goD||0)*1e6);},
   // 相手の車: 届いた状態から今の位置を予測し、ずれは少しずつ詰める
-  move(r,dt,T){const a=this.st;if(!a)return;const lag=clamp((performance.now()+this.off-a[0])/1000,0,.45),h=a[3]+a[6]*lag,tx=a[1]+a[4]*lag,tz=a[2]+a[5]*lag;
+  move(r,dt,T){const a=this.st;if(!a)return;r.away=performance.now()-this.stAt>2500;if(r.away){r.x=null;return;}const lag=clamp((performance.now()+this.off-a[0])/1000,0,.45),h=a[3]+a[6]*lag,tx=a[1]+a[4]*lag,tz=a[2]+a[5]*lag;
     if(r.x==null||Math.hypot(tx-r.x,tz-r.z)>9){r.x=tx;r.z=tz;r.psi=h;}else{r.x+=a[4]*dt;r.z+=a[5]*dt;const e=1-Math.exp(-dt*9);r.x+=(tx-r.x)*e;r.z+=(tz-r.z)*e;r.psi+=T.ang(h-r.psi)*(1-Math.exp(-dt*12));}
     r.loc??={i:0,f:0,s:0,d:0};T.locate(r.x,r.z,r.loc.i&&r.ok?r.loc.i:T.wrap(Math.round((((a[9]%T.LEN)+T.LEN)%T.LEN)/T.DS)),r.loc);r.ok=true;const i=r.loc.i,al=a[4]*T.tx[i]+a[5]*T.tz[i];r.s=r.loc.s;r.d=r.loc.d;r.p=a[9]+al*lag;r.v=Math.max(0,al);r.spin+=Math.hypot(a[4],a[5])/.355*dt;r.br=a[8]>4;r.st=a[7];r.sm=!!(a[10]&2);r.dead=!!(a[10]&1);r.mask=a[11]|0;}};
 addEventListener('visibilitychange',()=>{if(!document.hidden)DUEL.wake();});addEventListener('pagehide',()=>DUEL.send({k:'bye'}));
@@ -1216,17 +1221,20 @@ function dirt(dt){const c=car,sn=Math.sin(c.psi),cs=Math.cos(c.psi),y=T.lerpA(T.
   if(c.out&&Math.random()<dt*14)DB.emit(at(R(.4),.5,-1.6+R(.4)),V.clone().multiplyScalar(.6).add(V3(R(.4),.9,R(.4))),'smoke');}
 // ---------- 進行 ----------
 function resetCar(s,d,v,batt=4e6){for(const o of [BD,HD])for(const k in o)o[k]=0;shake=0;C?.restore();DB?.clear();tscale=1;outT=0;car=newCar(T.S(s),d);car.vx=v;car.soc=batt;car.grid=0;car.gear=v>50?7:1;inp.steer=inp.thr=inp.kgf=0;}
-function begin(m){$('rsc').hidden=true;stuck=0;if(m!=='race')DUEL.on=false;dEnd=0;DUEL.done=false;secT=[0,0];stat={top:0,lat:0};shot=null;shotReq=null;if($('dRes').open)$('dRes').close();mode=m;finished=false;paused=false;raceT=0;clockLap=0;last=null;splits=[];valid=true;fix=0;deltaV=null;offAcc=0;for(const x of msgs)x.p.remove();msgs.length=0;rivals.forEach(r=>scene.remove(r.g));rivals=[];
+// 相手の車は作り直さず使い回す。毎回作ると古い車の形がGPUに残り続け、スマホでは地面の絵が消える原因になる
+const POOL=new Map();function rivalCar(k,t){let g=POOL.get(k);if(!g)POOL.set(k,g=buildRival(t[1],t[2],t[3]));const U=g.userData;for(const n in U.P)U.P[n].visible=true;U.flap.rotation.x=0;for(const w of U.W){w.userData.spin.rotation.x=0;w.g3.rotation.y=0;}g.visible=true;g.rotation.set(0,0,0);return g;}
+function clearRivals(){for(const g of POOL.values())scene.remove(g);rivals=[];}
+function begin(m){$('rsc').hidden=true;stuck=0;if(m!=='race')DUEL.on=false;dEnd=0;DUEL.done=false;secT=[0,0];stat={top:0,lat:0};shot=null;shotReq=null;if($('dRes').open)$('dRes').close();mode=m;finished=false;paused=false;raceT=0;clockLap=0;last=null;splits=[];valid=true;fix=0;deltaV=null;offAcc=0;for(const x of msgs)x.p.remove();msgs.length=0;clearRivals();
   $('title').hidden=true;$('hud').hidden=false;$('tower').hidden=m!=='race';document.body.classList.toggle('tch',!!tch.on);tch.kg=tch.thr=0;$('touch').hidden=!tch.on;opts.abs=$('oAbs').checked;opts.tc=$('oTc').checked;opts.quali=m==='attack';opts.manual=!$('oGear').checked;W.guide.visible=$('oLine').checked;
   if(m==='attack'){lapNo=0;resetCar(5560,null,48);car.otArmed=true;started=true;$('lights').hidden=true;W.lamps.forEach(l=>l.material.emissiveIntensity=0);say(SHARE.target?`挑戦タイム ${fmt(SHARE.target)}。1周勝負です`:'スタートラインから1周だけ計測します','',3.5);}
-  else if(DUEL.on){lapNo=0;started=false;lightT=0;const s=-13,t=['','#c62f22','#f3f1ea','#ffc52e'],g=buildRival(t[1],t[2],t[3]);scene.add(g);rivals.push({net:true,team:[DUEL.you,...t.slice(1)],g,p:s,s:T.LEN+s,d:DUEL.host?-3.2:3.2,v:0,k:1,shift:0,react:0,spin:0});
+  else if(DUEL.on){lapNo=0;started=false;lightT=0;const s=-13,t=['','#c62f22','#f3f1ea','#ffc52e'],g=rivalCar('net',t);scene.add(g);rivals.push({net:true,team:[DUEL.you,...t.slice(1)],g,p:s,s:T.LEN+s,d:DUEL.host?-3.2:3.2,v:0,k:1,shift:0,react:0,spin:0});
     resetCar(T.LEN+s,DUEL.host?3.2:-3.2,0);car.grid=s;car.lapDist=0;car.goD=DUEL.goD;$('lights').hidden=false;say(`${DUEL.you} との対戦。ライトが消えたらスタート`,'o',4);}
-  else{lapNo=0;started=false;lightT=0;const sk=+$('oD').value;TEAMS.forEach((t,k)=>{const slot=k<5?k:k+1,s=-(9+slot*8+2.7),d=slot%2?3.2:-3.2;const g=buildRival(t[1],t[2],t[3]);scene.add(g);rivals.push({team:t,g,p:s,s:(s+T.LEN)%T.LEN,d,v:0,k:sk*(1.018-k*.0055),shift:0,react:.12+Math.random()*.22,spin:0,yaw:0});});
+  else{lapNo=0;started=false;lightT=0;const sk=+$('oD').value;TEAMS.forEach((t,k)=>{const slot=k<5?k:k+1,s=-(9+slot*8+2.7),d=slot%2?3.2:-3.2;const g=rivalCar(k,t);scene.add(g);rivals.push({team:t,g,p:s,s:(s+T.LEN)%T.LEN,d,v:0,k:sk*(1.018-k*.0055),shift:0,react:.12+Math.random()*.22,spin:0,yaw:0});});
     const s=-(9+5*8+2.7);resetCar(T.LEN+s,3.2,0);car.grid=s;car.lapDist=0;$('lights').hidden=false;say('ライトが消えたらスタート','',3);}
   $('gl').focus?.();}
 function pause(){if(mode==='demo'||finished||$('dP').open)return;const du=DUEL.on;if(!du){paused=true;SND.hush();}$('pT').textContent=du?'対戦中':'一時停止';$('pB').textContent=du?'対戦は止まりません。車はそのまま走り続けます':'';$('pR').hidden=du;tch.thr=tch.kg=0;$('pC').hidden=false;$('pF').hidden=$('pX').hidden=!tch.on;$('pZ').hidden=!TILT.on;$('dP').showModal();}
 function resume(){paused=false;if($('dP').open)$('dP').close();for(const k in K)K[k]=false;}
-function toTitle(keep){$('rsc').hidden=true;if(DUEL.on){DUEL.on=false;if(keep!==true&&!finished){DUEL.send({k:'bye'});DUEL.close();}}if($('dRes').open)$('dRes').close();if($('dP').open)$('dP').close();SND.hush();mode='demo';paused=false;finished=false;rivals.forEach(r=>scene.remove(r.g));rivals=[];resetCar(5585,null,50);W.guide.visible=false;$('title').hidden=false;$('tiB').textContent=fmt(best);$('hud').hidden=true;$('touch').hidden=true;}
+function toTitle(keep){$('rsc').hidden=true;if(DUEL.on){DUEL.on=false;if(keep!==true&&!finished){DUEL.send({k:'bye'});DUEL.close();}}if($('dRes').open)$('dRes').close();if($('dP').open)$('dP').close();SND.hush();mode='demo';paused=false;finished=false;clearRivals();resetCar(5585,null,50);W.guide.visible=false;$('title').hidden=false;$('tiB').textContent=fmt(best);$('hud').hidden=true;$('touch').hidden=true;}
 function recover(rep){if(car.out)return;stuck=0;$('rsc').hidden=true;if(rep){C.restore();car.dmg={fl:0,fr:0,floor:0,rear:0};car.out=false;if(mode==='race'){fix=12;say('修理中 12秒','w',12);}else say('修理しました。この周は無効です','',2.5);}
   const i=car.loc.i,d=clamp(T.line[i],-3,3);car.x=T.px[i]-T.tz[i]*d;car.z=T.pz[i]+T.tx[i]*d;car.psi=T.psi[i];car.vx=car.vy=car.r=0;car.ax=car.ay=0;inp.steer=0;T.locate(car.x,car.z,i,car.loc);car.lastS=car.loc.s;valid=false;if(!rep)say('コースに戻しました。この周は無効です','',2.5);}
 function retire(){if(DUEL.on)return;finished=true;SND.hush();result({kind:'crash',race:mode==='race',g:Math.max(1,Math.round(car.peakG||0)),kmh:Math.round(car.impKmh||0),place:car.outAt||cornerAt(car.loc.s),car:!!car.hitCar});}
@@ -1266,7 +1274,7 @@ function finish(){if(DUEL.on)return duelFin();finished=true;const L=order(),p=L.
 function stepRivals(dt){const me={s:car.loc.s,d:car.loc.d,v:(Math.sin(car.psi)*car.vx+Math.cos(car.psi)*car.vy)*T.tx[car.loc.i]+(-Math.cos(car.psi)*car.vx+Math.sin(car.psi)*car.vy)*T.tz[car.loc.i],p:car.lapDist+car.grid,me:true};
   for(const r of rivals){if(r.react>0){r.react-=dt;continue;}
     if(r.out){r.v=Math.max(0,r.v-9*dt);const j=T.wrap(Math.round(r.s/T.DS));r.d=clamp(r.d+(r.dv||0)*dt*Math.min(1,r.v/8),-T.hw[j]-4,T.hw[j]+4);}
-    const i=T.wrap(Math.round(r.s/T.DS)),z=T.wrap(i+Math.round(r.v*.1/T.DS));let vt=prof[z]*r.k,want=T.line[i];if(r.net){DUEL.move(r,dt,T);const h=DUEL.hit;DUEL.hit=null;if(h&&!car.out&&!finished&&performance.now()-(r.ht||-1e4)>700){r.ht=performance.now();bump(-h.d,h.c,-h.s,car.loc.i);}}else{
+    const i=T.wrap(Math.round(r.s/T.DS)),z=T.wrap(i+Math.round(r.v*.1/T.DS));let vt=prof[z]*r.k,want=T.line[i];if(r.net){DUEL.move(r,dt,T);r.g.visible=!r.away;if(r.away)continue;const h=DUEL.hit;DUEL.hit=null;if(h&&!car.out&&!finished&&performance.now()-(r.ht||-1e4)>700){r.ht=performance.now();bump(-h.d,h.c,-h.s,car.loc.i);}}else{
     // 2026年型らしい速度差: 直線の終わりで充電に入った車は急に遅くなる
     const hz=(r.s>3365&&r.s<3705)||(r.s>4615&&r.s<4895)||(r.s>385&&r.s<615);if(hz&&!r.hz)r.hv=Math.random()<.34;r.hz=hz;if(!hz)r.hv=false;if(r.hv)vt=Math.min(vt,Math.max(45,prof[i]*r.k-12));
     for(const o of [...rivals,me]){if(o===r)continue;let g=(o.p-r.p)%T.LEN;if(g<-T.LEN/2)g+=T.LEN;if(g>T.LEN/2)g-=T.LEN;const dd=o.d-r.d;
