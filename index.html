@@ -264,7 +264,7 @@ return {N,DS,LEN,px,pz,py,psi,tx,tz,kap,grade,vcur,hw,wall,kind,kerb,line,lx,lz,
 // 車の運動。平面の2輪モデル + 速度で増えるダウンフォース + 2026年型の電動エネルギー管理
 const G=9.81,RHO=1.2;
 const HILL={k:1.5}; // 坂の効き。1が実際の物理
-const CAR={m:775,Iz:1150,L:3.4,a:1.84,b:1.56,h:.29,mu:1.95,cla:4.5,cda:1.32,claS:2.1,cdaS:.88,ice:400e3,mguk:350e3,batt:4e6,launch:.74,harvest:8.5e6,peakA:.105,kgf:380,maxKgf:140,
+const CAR={m:775,Iz:1150,L:3.4,a:1.84,b:1.56,h:.29,mu:1.95,cla:4.5,cda:1.32,claS:2.1,cdaS:.88,ice:400e3,mguk:350e3,batt:4e6,launch:.76,harvest:8.5e6,peakA:.105,kgf:380,maxKgf:140,
  gears:[95,135,172,208,245,282,318,356]}; // 各ギヤの吹け切り速度 km/h
 const clamp=(x,a,b)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t;
 const REAR=1.14,TAU=.04,RB=2,FB=1.5; // 後輪の粘り(前輪.985に対して)
@@ -279,6 +279,7 @@ function steerAngle(st,v){const x=Math.min(1,Math.abs(st)),q=.5*RHO*v*v*CAR.cla,
 function newCar(i=0,d=null){const T=TRACK;d=d??T.line[i];return {x:T.px[i]-T.tz[i]*d,z:T.pz[i]+T.tx[i]*d,psi:T.psi[i],vx:0,vy:0,r:0,loc:T.locate(T.px[i]-T.tz[i]*d,T.pz[i]+T.tx[i]*d,i,{}),
  steer:0,delta:0,thr:0,kgf:0,brkF:0,gear:1,rpm:5000,soc:4e6,used:0,harv:0,ePow:0,map:1,ot:false,otArmed:false,sm:0,smOn:false,ax:0,ay:0,
  dmg:{fl:0,fr:0,floor:0,rear:0},out:false,lock:0,spin:0,surf:['road','road'],hit:0,scrape:0,noise:[0,0,0],t:0,lapDist:0,lastS:i*T.DS,clip:false,buffet:0,idealKgf:100,shift:0};}
+const WM=260;// 後輪と駆動系の回りにくさ(路面での質量に直した値, kg)
 const SURF={road:[1,0,0],kerb:[.95,0,0],tarmac:[.93,0,0],grass:[.5,.7,.055],gravel:[.45,1.3,.15]};
 function stepCar(c,inp,dt,opt){
   const T=TRACK;c.t+=dt;if(c.out)return wreck(c,dt);
@@ -347,18 +348,28 @@ function stepCar(c,inp,dt,opt){
   bf=Math.min(bf,cf);br=Math.min(br,cr);
   let Fyf=Math.sqrt(Math.max(0,cf*cf-bf*bf*.92))*curve(af)*(1-c.lock*.75);
   let rx=Fd-br,fyrMax=Math.sqrt(Math.max(.02*cr*cr,cr*cr-Math.min(cr*cr,rx*rx)*.9));c.spin=0;
-  // 低速では電子制御に頼れない。踏みすぎると後輪が空転し、車はほとんど前に出ない
-  {const LV=15,g=cr*CAR.launch,dem=thr*Math.min(g*2.05,CAR.ice*.95/Math.max(6,v));
-   if(v<LV&&thr>0&&!c.out){const hold=g*(c.ws>1.5?.80:1);if(dem>hold)c.ws=Math.min(44-v,(c.ws||0)+(dem-hold)/g*30*dt);else c.ws=Math.max(0,(c.ws||0)-((hold-dem)/g*55+10)*dt);Fd=c.ws>1.5?g*mix(.66,.26,clamp(c.ws/22,0,1)):Math.min(dem,g);c.spin=clamp(c.ws/14,0,1);}
-   else c.ws=Math.max(0,(c.ws||0)-(v<LV+6&&thr>.9?26:60)*dt);
-   if(v>=LV&&c.ws>1.5)Fd=Math.min(Fd,g*mix(.8,.5,clamp(c.ws/22,0,1)));}
+  // ---- 後輪の空転 ----
+  // 駆動力が路面の限界を超えた分だけ、タイヤが車速より速く回る(ws, m/s)。空転率 κ=ws/車速。
+  // 駆動力は κ≈12% で最大になり、その先は滑っても7〜8割が残る(乾いた路面の実測で山は8〜20%、低下は1〜3割)
+  const KP=.12,vk=Math.max(v,4),mfx=x=>Math.sin(1.5*Math.atan(14.4*x)),lat=Math.abs(curve(ar))*.93,av=cr*mix(CAR.launch,.97,clamp((v-12)/30,0,1))*Math.sqrt(Math.max(.06,1-lat*lat));
+  let kap=(c.ws||0)/vk,slip=false;
+  if(thr>0&&Fd>0&&!c.out){
+    if(c.ws>.3)Fd*=Math.max(v,12)/Math.max(v+c.ws,12);
+    if((v+(c.ws||0))*3.6>CAR.gears[c.gear-1]*1.02)Fd*=.1;
+    const Ft=av*(kap>KP?mfx(kap):1);
+    if(Fd>Ft||kap>KP){slip=true;
+      // 補助ONは、山を少し越えたところで出力を絞って止める
+      if(opt.tc&&kap>KP*1.15)Fd=Math.min(Fd,Ft*.9-(kap-KP*1.15)*vk*900);
+      c.ws=Math.max(kap>KP?0:Math.min(KP*vk,c.ws||0),(c.ws||0)+(Fd-Ft)/WM*dt);kap=c.ws/vk;Fd=Ft;}
+    else c.ws=Math.max(0,(c.ws||0)-(Ft-Fd)/WM*dt);}
+  else c.ws=Math.max(0,(c.ws||0)-(av/WM+10)*dt);
+  c.kap=kap;const ov=clamp((kap-KP*1.3)/.6,0,1);c.spin=ov>0?clamp(.15+ov*.85,0,1):0;
   // 砂利や芝でも、踏んでいれば必ず前へ進む。踏みすぎると遅いが、止まったままにはならない
-  if(v<9&&thr>.05&&kg<4&&(drg>0)){const sl=T.lerpA(T.grade,L.i,L.f)*Math.cos(c.psi-T.psi[L.i])*HILL.k,go=(c.ws>1.5?1.1:1.9)*clamp(thr*2,.4,1)*clamp((11-v)/6,.4,1);Fd=Math.max(Fd,CAR.m*(drg+.13+G*Math.max(0,sl)+go));}
+  if(v<9&&thr>.05&&kg<4&&(drg>0)){const sl=T.lerpA(T.grade,L.i,L.f)*Math.cos(c.psi-T.psi[L.i])*HILL.k,go=(c.spin>.3?1.4:1.9)*clamp(thr*2,.4,1)*clamp((11-v)/6,.4,1);Fd=Math.max(Fd,CAR.m*(drg+.13+G*Math.max(0,sl)+go));}
   const dig=v<9&&thr>.05&&kg<4&&drg>0;
-  if(Fd>0&&!(c.ws>1.5)&&!dig){const use=Math.abs(curve(ar))*.93,av=cr*Math.sqrt(Math.max(.06,1-use*use));
-    if(opt.tc){if(Fd>av){Fd=av;c.spin=.12;}fyrMax=cr*.97;rx=Fd-br;}
-    else if(Fd>cr*.98){c.spin=clamp(Fd/cr-.9,0,1);Fd=cr*.86;fyrMax=cr*.5;rx=Fd-br;}}
-  rx=Fd-br;if(c.ws>1.5){fyrMax=cr*mix(.9,.6,clamp(c.ws/22,0,1));rx=Fd-br;}
+  rx=Fd-br;
+  // 縦に使った分だけ横の踏ん張りが減る。空転が大きいほどさらに減る
+  if((slip||opt.tc&&c.ws>.05)&&!dig)fyrMax=opt.tc?cr*.97:cr*mix(.90,.66,ov);
   let Fyr=fyrMax*curve(ar*1.12);
   const slope=T.lerpA(T.grade,L.i,L.f)*Math.cos(c.psi-T.psi[L.i])*HILL.k;c.slope=slope/HILL.k;
   const Fx=rx-bf-Fyf*Math.sin(c.delta-0)*.6-q*cda-CAR.m*.13*(v>.5?1:0)-CAR.m*drg*(v>.5?1:0)-CAR.m*G*slope*(v>.3||thr>0?1:0);
@@ -703,7 +714,7 @@ const RIVM={};function buildF1(c1,c2,c3,own=false,hi=false){const g=new THREE.Gr
   const hel=new THREE.Mesh(new THREE.SphereGeometry(.132,24,18),own?phys({color:lc('#f0542f')}):D);hel.scale.set(.94,1,1.06);hel.position.set(0,.755,-.085);g.add(hel);const vis=new THREE.Mesh(new THREE.SphereGeometry(.136,24,8,Math.PI*1.12,Math.PI*.76,1.15,.6),matte);vis.position.copy(hel.position);g.add(vis);g.add(hiLoft([[-.40,.10,.36,.50,3],[-.16,.18,.36,.60,3],[.0,.20,.34,.62,3]],matte,16,3));
   // 灯火
   const rl=new THREE.Mesh(new THREE.BoxGeometry(.075,.10,.02),new THREE.MeshStandardMaterial({color:0x300000,emissive:0xff1208,emissiveIntensity:2.2}));rl.position.set(0,.31,2.318);g.add(rl);for(const s of [-1,1]){const l=new THREE.Mesh(new THREE.BoxGeometry(.012,.20,.012),rl.material);l.position.set(s*.552,.77,2.315);g.add(l);}
-  for(const [x,z,w,n] of [[-WX,WZ,.335,'whl'],[WX,WZ,.335,'whr'],[-.7275,1.56,.42,'wbl'],[.7275,1.56,.42,'wbr']]){const s=Math.sign(x),G3=part(n),h=wheel(w,WY,hi?72:26);G3.position.set(x,WY,z);G3.add(h);const dr=new THREE.Mesh(new THREE.CylinderGeometry(.205,.215,.12,hi?40:20).rotateZ(Math.PI/2),carbon);dr.position.x=-s*(w*.5-.03);G3.add(dr);if(z<0)G3.add(wheelCap(s,WY,w,own?phys({color:0x05080f,roughness:.42,clearcoat:.55,clearcoatRoughness:.10,envMapIntensity:.6}):B,D,carbon,!hi));h.g3=G3;W.push(h);}
+  for(const [x,z,w,n] of [[-WX,WZ,.335,'whl'],[WX,WZ,.335,'whr'],[-.7275,1.56,.42,'wbl'],[.7275,1.56,.42,'wbr']]){const s=Math.sign(x),G3=part(n),h=wheel(w,WY,hi?72:26);G3.position.set(x,WY,z);G3.add(h);const dr=new THREE.Mesh(new THREE.CylinderGeometry(.205,.215,.12,hi?40:20).rotateZ(Math.PI/2),carbon);dr.position.x=-s*(w*.5-.03);G3.add(dr);if(z<0)G3.add(wheelCap(s,WY,w,own?phys({color:0x070b14,roughness:.38,clearcoat:.6,clearcoatRoughness:.12,envMapIntensity:.65}):B,D,carbon,!hi));h.g3=G3;W.push(h);}
   for(const h of W)fuse(h.userData.spin);g.traverse(o=>{if(o.isMesh&&!o.material.transparent)o.castShadow=true;});g.userData={W,rl,M,P,flap,fl:[]};return g;}
 const buildRival=(a,b,c)=>buildF1(a,b,c);
 
@@ -795,22 +806,25 @@ let HALOM=null;function haloSkin(){if(HALOM)return HALOM;const R=[[.288,.752,-.0
     for(let t=0;t<M.I.length;t+=3){const q=[0,1,2].map(d=>M.I[t+d]*3),V=q.map(uv),hi=Math.max(...V.map(v=>v[1]));q.forEach((o,d)=>{let v=V[d][1],w=0;if(hi-v>.5){v+=1;w=1;}const kk=o*3+w;let id=seen.get(kk);if(id===undefined){id=P.length/3;seen.set(kk,id);P.push(M.P[o],M.P[o+1],M.P[o+2]);N.push(M.N[o],M.N[o+1],M.N[o+2]);U.push(V[d][0],v);}I.push(id);});}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);return g;};tex.wrapT=THREE.RepeatWrapping;return HALOM={tex,geo};}
 function partMesh(key,mat,luv,sel){const m=new THREE.Mesh(partGeo(key,luv,sel),mat);m.castShadow=!mat.transparent;m.receiveShadow=true;return m;}
-let CAPM=null;function wheelCap(s,R,w,body,trim,carbon,lo=false){const S=new THREE.Group(),h=w/2,ss=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
-  // 横から見ると前後に約22cmの薄い板。正面から見た形は、踏面の内寄りから始まり、肩を小さく回って内壁に沿って下りる弧
-  const cv=new THREE.CatmullRomCurve3([[h-.100,R+.024],[h-.070,R+.032],[h-.034,R+.030],[h+.002,R+.011],[h+.030,R-.022],[h+.050,R-.070],[h+.060,R-.128],[h+.060,R-.196]].map(([a,b])=>V3(a,b,0)),false,'centripetal');
-  // 前後の縁。外の先端は後ろ側の一点にとがり、前縁は斜めに後退する。下端も斜めに切り落とす
-  const zr=t=>.082+.012*ss(.35,.7,t)-.030*ss(.88,1,t),zf=t=>mix(.066,-.142,Math.pow(ss(0,.40,t),.85))-.020*ss(.35,.75,t)+.040*ss(.86,1,t);
-  const pos=(t,v,o=0)=>{const p=cv.getPoint(t),T=cv.getTangent(t),nx=-T.y,ny=T.x,z=mix(zf(t),zr(t),v),u=1-v,n=.006*4*v*(1-v)+.010*u*u*u*ss(.10,.35,t)-.005*v*v+o;return [-s*(p.x-nx*-n),p.y+ny*n,z];};
-  const nt=lo?18:60,nv=lo?5:14,sheet=(t0,t1,v0,v1,o,th,m,NT=nt,NV=nv)=>{const A=[],B=[];for(let a=0;a<=NT;a++){const r=[],q=[];for(let b=0;b<=NV;b++){const t=mix(t0,t1,a/NT),v=mix(v0,v1,b/NV);r.push(pos(t,v,o));q.push(pos(t,v,o-th));}A.push(r);B.push(q);}
-    return gridMesh(A.map((r,a)=>[...r,...B[a].slice().reverse(),r[0]]),(p,a,b)=>[a/NT,b/NV],m,true);};
-  S.add(sheet(0,1,0,1,0,.0045,body));
-  // 前縁に沿う細い立ち上がり。本体とのすき間が暗い線になる
-  if(!lo)S.add(sheet(.20,.96,-.030,.030,.0062,.0022,body,48,3));
-  // 板の上の文字
-  if(!lo){const n=26,P=[],U=[],I=[];for(let a=0;a<=n;a++)for(let b=0;b<=6;b++){P.push(...pos(mix(.42,.80,a/n),mix(.40,.78,b/6),.0016));U.push(s>0?1-a/n:a/n,1-b/6);if(a<n&&b<6){const i=a*7+b;I.push(i,i+1,i+7,i+1,i+8,i+7);}}
-  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));G.setIndex(I);G.computeVertexNormals();const m=new THREE.Mesh(G,CAPM??=new THREE.MeshStandardMaterial({transparent:true,depthWrite:false,roughness:.4,side:THREE.DoubleSide,map:canvasTex(512,192,(c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle='#e9edf2';c.font=`italic 800 ${H*.62}px ${TXT}`;c.textAlign='center';c.textBaseline='middle';c.fillText('KUMORI',W/2,H*.54,W*.9);},false)}));S.add(m);}
-  // 内壁側で板を支える2本の脚
-  if(!lo)for(const z of [-.06,.04])S.add(sweep([V3(-s*(h+.046),R-.135,z),V3(-s*(h+.034),R-.20,z*.7),V3(-s*(h+.012),.10,z*.4)],[[.0035,.014],[.0035,.012],[.0035,.012]],carbon,{n:12,seg:12,ref:V3(1,0,0)}));return S;}
+let CAPM=null,CAPD=null;function wheelCap(s,R,w,body,trim,carbon,lo=false){const S=new THREE.Group(),h=w/2;
+  // 手前のふちと奥のふち。実車に近い高解像度画像の左右の輪郭をなぞり、車輪の座標へ戻して平均した点(内向き, タイヤ上面からの高さ, 前後)。
+  // 先端は下がらず、ほぼ水平に外へ伸びてまっすぐ切れる。帯の幅は一定で、下は支持アームの位置で終わる
+  const crv=A=>new THREE.CatmullRomCurve3(A.map(([a,b,c])=>V3(a,b,c)),false,'centripetal'),NE=crv([[0.0586,0.0352,0.07],[0.0824,0.0291,0.07],[0.1057,0.0214,0.07],[0.1281,0.0112,0.07],[0.1485,-0.0024,0.07],[0.1654,-0.0201,0.07],[0.1779,-0.0413,0.07],[0.1852,-0.0647,0.07],[0.1879,-0.0891,0.07],[0.1873,-0.1137,0.07],[0.1848,-0.1381,0.07],[0.1809,-0.1624,0.07],[0.1762,-0.1865,0.07]]),FE=crv([[0.0382,0.025,-0.17],[0.063,0.023,-0.17],[0.0873,0.0175,-0.17],[0.1106,0.0088,-0.17],[0.1326,-0.003,-0.17],[0.1527,-0.0177,-0.17],[0.1705,-0.0351,-0.17],[0.1856,-0.0549,-0.17],[0.1977,-0.0767,-0.17],[0.207,-0.0997,-0.17],[0.214,-0.1237,-0.17],[0.219,-0.1481,-0.17],[0.2221,-0.1728,-0.17]]),q0=V3(),q1=V3(),d=V3(),t0=V3(),nn=V3();
+  const pos=(t,v,o=0)=>{t=clamp(t,0,1);NE.getPoint(t,q1);FE.getPoint(t,q0);d.subVectors(q1,q0);NE.getTangent(t,t0);nn.crossVectors(d,t0).normalize();if(nn.y+nn.x*1.2<0)nn.negate();const u=.006*4*v*(1-v)*Math.min(1,t*3)+o+.003;return [-s*(q0.x+d.x*v+nn.x*u),R+q0.y+d.y*v+nn.y*u,q0.z+d.z*v+nn.z*u];};
+  const nt=lo?14:56,nv=lo?3:12,sheet=(a0,a1,v0,v1,o,th,m,NT=nt,NV=nv,wd=0)=>{const A=[];for(let a=0;a<=NT;a++){const r=[],q=[];for(let b=0;b<=NV;b++){const t=mix(a0,a1,a/NT),v=mix(v0,v1,b/NV)*(wd?mix(.35,2.1,t):1);r.push(pos(t,v,o));q.push(pos(t,v,o-th));}A.push([...r,...q.reverse(),r[0]]);}
+    // 先端と下端の切り口をふさぐ
+    const f=A[0],l=A[A.length-1],c=p=>{const m=[0,0,0];for(const x of p)for(let i=0;i<3;i++)m[i]+=x[i]/p.length;return p.map(()=>m);};return gridMesh([c(f),...A,c(l)],(p,a,b)=>[a/NT,b/NV],m,true);};
+  S.add(sheet(0,1,0,1,0,.006,body));
+  // 奥のふちに沿って一段高い縁。先端から少し内側で始まり、手前に細い溝が見える
+  if(!lo){S.add(sheet(.13,1,0,.13,.0050,.0062,body,56,3,1));S.add(sheet(.12,.99,.118,.168,.0011,.0014,CAPD??=new THREE.MeshStandardMaterial({color:0x020304,roughness:.9,side:THREE.DoubleSide}),56,2,1));}
+  // 奥の縁はそのまま内壁の前側を下へ続く
+  {const P=[];for(let a=0;a<=8;a++){const f=a/8,y=mix(-.172,-.50,f),x=mix(.2222,.214,f);const zf=-.17-.03*Math.sin(f*2.6),zb=mix(-.085,-.10,f);P.push([[x,y,zf],[x,y,zb],[x-.005,y,zb],[x-.005,y,zf],[x,y,zf]].map(([a,b,c])=>[-s*a,R+b,c]));}S.add(gridMesh(P,(p,a,b)=>[a/8,b/4],body,false));}
+  // 板の上の小さな文字
+  if(!lo){const n=26,P=[],U=[],I=[];for(let a=0;a<=n;a++)for(let b=0;b<=6;b++){P.push(...pos(mix(.30,.58,a/n),mix(.30,.70,b/6),.0014));U.push(s>0?1-a/n:a/n,1-b/6);if(a<n&&b<6){const i=a*7+b;I.push(i,i+1,i+7,i+1,i+8,i+7);}}
+  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));G.setIndex(I);G.computeVertexNormals();const m=new THREE.Mesh(G,CAPM??=new THREE.MeshStandardMaterial({transparent:true,depthWrite:false,roughness:.4,side:THREE.DoubleSide,map:canvasTex(512,192,(c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle='#e9edf2';c.font=`italic 800 ${H*.62}px ${TXT}`;c.textAlign='center';c.textBaseline='middle';c.fillText('KUMORI',W/2,H*.54,W*.9);},false)}));S.add(m);
+  // 固定ねじ2本
+  const sg=new THREE.SphereGeometry(.0042,8,6),sm=new THREE.MeshStandardMaterial({color:0xb9bec6,roughness:.35,metalness:.8});for(const [t,v] of [[.86,.42],[.90,.70]]){const b=new THREE.Mesh(sg,sm);b.position.set(...pos(t,v,.0015));S.add(b);}}
+  return S;}
 function buildCockpit(hi=true){const g=new THREE.Group(),big=hi?1:.5,std=o=>new THREE.MeshStandardMaterial({roughness:.8,envMapIntensity:.7,side:THREE.DoubleSide,...o});
   const carT=canvasTex(256,256,(c,w,h)=>weave(c,w,h,16)),fabT=canvasTex(256,256,(c,w,h)=>{c.fillStyle='#808080';c.fillRect(0,0,w,h);for(let y=0;y<64;y++)for(let x=0;x<64;x++){const l=(x+y)%2?150:96;c.fillStyle=`rgb(${l+rnd()*22},${l+rnd()*22},${l+rnd()*22})`;c.fillRect(x*4,y*4,3.4,3.4);}},true,false),
    rubT=canvasTex(128,128,(c,w,h)=>{c.fillStyle='#8a8a8a';c.fillRect(0,0,w,h);for(let y=0;y<8;y++)for(let x=0;x<8;x++){c.fillStyle='#3c3c3c';c.beginPath();c.arc(x*16+(y%2?8:0)+4,y*16+8,4.6,0,7);c.fill();}},true,false);
@@ -830,7 +844,7 @@ function buildCockpit(hi=true){const g=new THREE.Group(),big=hi?1:.5,std=o=>new 
   const W=[],susp={};for(const s of [-1,1]){const k=s<0?'l':'r',S=new THREE.Group();g.add(S);susp[k]=S;S.add(partMesh('c_susf'+(s<0?'L':'R'),carbonM));
     const h=wheel(.335,WY,hi?96:56),st=part('w'+(s<0?'hl':'hr'));st.position.set(s*WX,WY,WZ);st.add(h);
     const drum=new THREE.Mesh(new THREE.CylinderGeometry(.205,.215,.13,56,1,true),carbonM);drum.rotation.z=Math.PI/2;drum.position.x=-s*.125;st.add(drum);const dc=new THREE.Mesh(new THREE.CircleGeometry(.206,56),carbonM);dc.rotation.y=-s*Math.PI/2;dc.position.x=-s*.190;st.add(dc);
-    st.add(wheelCap(s,WY,.335,phys({color:0x05080f,roughness:.42,clearcoat:.55,clearcoatRoughness:.10,envMapIntensity:.55,userData:{eg:.4}}),coral,carbon));W.push({st,spin:h.userData.spin,s});}
+    st.add(wheelCap(s,WY,.335,phys({color:0x070b14,roughness:.38,clearcoat:.6,clearcoatRoughness:.12,envMapIntensity:.6,userData:{eg:.25}}),coral,carbon));W.push({st,spin:h.userData.spin,s});}
   // ---- ヘイロー。ドライバー視点では正面だけ透かす ----
   const HG=new THREE.Group(),HM=[];g.add(HG);{const HS=haloSkin(),G=HS.geo('c_halo'),P=G.attributes.position,n=P.count,ss=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);},A=[0,1].map(q=>{const c=new Float32Array(n*4);for(let i=0;i<n;i++){const z=P.getZ(i),ax=Math.abs(P.getX(i)),y=P.getY(i),pil=ax<.05&&z<-.86;c.set([1,1,1,q?(z<-.50?mix(.05,1,Math.max(ss(.12,.235,ax),0)):1):pil?mix(1,.72,ss(.84,.78,y)):1],i*4);}return new THREE.BufferAttribute(c,4);});G.setAttribute('color',A[0]);HM.push([G,A]);
     const m=new THREE.Mesh(G,phys({map:HS.tex,vertexColors:true,transparent:true,roughness:.74,metalness:0,clearcoat:.14,clearcoatRoughness:.5,envMapIntensity:.62,emissive:0xffffff,emissiveMap:HS.tex,emissiveIntensity:.10,userData:{eg:.26}}));m.renderOrder=5;m.receiveShadow=true;HG.add(m);const sh=new THREE.Mesh(G,new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false}));sh.castShadow=true;sh.renderOrder=-1;HG.add(sh);}
@@ -999,7 +1013,7 @@ const HAP={on:true,can:typeof navigator!=='undefined'&&'vibrate' in navigator,ne
   go(p){if(this.on&&this.can)try{navigator.vibrate(p);}catch(e){}},
   hit(g){this.go([Math.min(400,80+g*9)]);this.ui=1;this.next=performance.now()+350;},
   update(c,dt,play){const n=performance.now(),S=c.surf.join(),v=Math.abs(c.vx),g=S.includes('gravel'),k=S.includes('kerb'),gr=S.includes('grass');this.ui=Math.max(0,this.ui-dt*3);if(!play||v<2){this.kind='';return;}
-    this.kind=g?'gravel':k?'kerb':gr?'grass':c.ws>4||c.lock>.3?'slip':'';if(g)this.ui=Math.max(this.ui,.9);else if(k)this.ui=Math.max(this.ui,.45);else if(gr)this.ui=Math.max(this.ui,.3);
+    this.kind=g?'gravel':k?'kerb':gr?'grass':c.spin>.25||c.lock>.3?'slip':'';if(g)this.ui=Math.max(this.ui,.9);else if(k)this.ui=Math.max(this.ui,.45);else if(gr)this.ui=Math.max(this.ui,.3);
     if(!this.kind||n<this.next)return;let p=[],T0=0;const add=(a,b)=>{p.push(a|0,b|0);T0+=a+b;};
     if(g)while(T0<220)add(26+Math.random()*34,4+Math.random()*12);else if(k){const per=Math.min(170,Math.max(42,1500/v));while(T0<220)add(Math.min(26,per*.5),per-Math.min(26,per*.5));}else if(gr)while(T0<240)add(10+Math.random()*10,30+Math.random()*40);else while(T0<200)add(8,26);
     this.go(p);this.next=n+T0-10;}};
@@ -1329,7 +1343,7 @@ let mrt,mcam,frame=0;
 let LT=0;const prC=()=>Q?Math.min(devicePixelRatio||1,[1,2.2,3][Q])*[1,.80,.64][LT]:Math.min(devicePixelRatio||1,1.25)*scale,pr0=()=>Q?Math.min(devicePixelRatio||1,[1,1.6,2][Q])*scale:prC();function size(){const de=document.documentElement;let w=de.clientWidth||innerWidth,h=de.clientHeight||innerHeight;if(!w||!h)return;const rot=TILT.rot=!!tch.on&&h>w;document.body.classList.toggle('rot',rot);if(rot)[w,h]=[h,w];const sg=$('stage').style;sg.width=w+'px';sg.height=h+'px';sg.transform=rot?`translateX(${h}px) rotate(90deg)`:'none';DB.pm.uniforms.h.value=h*pr0();const pr=prC(),pw=pr0();R.setPixelRatio(pr);R.setSize(w,h,false);const a=w/h;baseFov=a<1?74:a<1.5?62:a<1.9?56:51;for(const c of [cam,ccam]){c.aspect=a;c.fov=baseFov+SET.fov;c.updateProjectionMatrix();}
   if(P.a){const x=Math.floor(w*pr),y=Math.floor(h*pr);P.a.setSize(Math.floor(w*pw),Math.floor(h*pw));P.b.setSize(x,y);P.c.setSize(x>>2,y>>2);P.d.setSize(x>>2,y>>2);}
   const m=$('map').querySelector('canvas');m.width=380;m.height=208;mapC=m.getContext('2d');}
-let SWA=0;const VIEW={top:{e:[1.131,.134],x:-.095,p:-.205,k:.3,y:.4,f:.907},eye:{e:[.84,-.06],p:-.10,k:1,y:1,f:1},chase:{e:[1.275,1.04],p:-.135,k:.3,y:.4,f:.98,out:true}};const VK=['top','eye','chase'];let EX=null,chY=null,outside=false;let VW=VIEW.top;const SET={shake:.8,move:.8,apex:.35,fov:0};let baseFov=58;
+let SWA=0;const VIEW={top:{e:[1.0759,0.1265],x:-0.0884,p:-0.1764,k:.3,y:.4,f:0.9316},eye:{e:[.84,-.06],p:-.10,k:1,y:1,f:1},chase:{e:[1.275,1.04],p:-.135,k:.3,y:.4,f:.98,out:true}};const VK=['top','eye','chase'];let EX=null,chY=null,outside=false;let VW=VIEW.top;const SET={shake:.8,move:.8,apex:.35,fov:0};let baseFov=58;
 // ばねと減衰。w=固有角振動数, z=減衰比
 const BD={},HD={g:1};// コマ落ちしても発散しないよう、必ず1/240秒以下に刻んで解く。lim を超えたらそこで止める
 function spring(o,k,to,w,z,h,lim=1){let x=o[k],v=o['v'+k];if(!isFinite(x))x=0;if(!isFinite(v))v=0;if(!isFinite(to))to=0;const n=Math.max(1,Math.ceil(h*240)),d=h/n;for(let i=0;i<n;i++){v+=((to-x)*w*w-2*z*w*v)*d;x+=v*d;}
@@ -1359,7 +1373,7 @@ function view(dt){const c=car,L=c.loc,g=T.lerpA(T.grade,L.i,L.f),y=T.lerpA(T.py,
   const fv=baseFov*VW.f+SET.fov+v*v*3.2*mv;if(Math.abs(fv-cam.fov)>.03){cam.fov=ccam.fov=fv;cam.updateProjectionMatrix();ccam.updateProjectionMatrix();}
   cam.position.set(c.x,y+heave,c.z).add(ex);cam.quaternion.copy(carQ).multiply(hq);C.g.quaternion.copy(carQ);C.g.updateMatrixWorld(true);C.inv.value.copy(C.g.matrixWorld).invert();C.run.value=c.lapDist*.16;C.vpos.value.copy(eye);C.g.position.set(0,heave*.25,0);ccam.position.copy(ex);ccam.quaternion.copy(cam.quaternion);
   const n=a=>Math.sin(c.t*a)*.6+Math.sin(c.t*a*1.71+1)*.4;
-  spinA-=c.vx/.355*dt*(1-c.lock);HAP.update(c,dt,mode!=='demo'&&!finished);if(c.ws>4&&Math.random()<dt*70)for(const s of [-1,1])DB.emit(V3(c.x+Math.cos(c.psi)*s*.78-Math.sin(c.psi)*1.7,y+.12,c.z+Math.sin(c.psi)*s*.78+Math.cos(c.psi)*1.7),V3((Math.random()-.5)*2-Math.sin(c.psi)*3,.8+Math.random(),(Math.random()-.5)*2+Math.cos(c.psi)*3),'smoke');C.W.forEach(w=>{if(C.pose(dt,w))return;w.spin.rotation.x=spinA;w.st.rotation.y=-c.delta;w.st.position.y=WY-heave*.5+bump*.004+(kb?Math.sin(s*2.09)*.005:0);});
+  spinA-=c.vx/.355*dt*(1-c.lock);HAP.update(c,dt,mode!=='demo'&&!finished);if(c.spin>.25&&Math.random()<dt*90*c.spin)for(const s of [-1,1])DB.emit(V3(c.x+Math.cos(c.psi)*s*.78-Math.sin(c.psi)*1.7,y+.12,c.z+Math.sin(c.psi)*s*.78+Math.cos(c.psi)*1.7),V3((Math.random()-.5)*2-Math.sin(c.psi)*3,.8+Math.random(),(Math.random()-.5)*2+Math.cos(c.psi)*3),'smoke');C.W.forEach(w=>{if(C.pose(dt,w))return;w.spin.rotation.x=spinA;w.st.rotation.y=-c.delta;w.st.position.y=WY-heave*.5+bump*.004+(kb?Math.sin(s*2.09)*.005:0);});
   C.sw.rotation.z=c.out?C.sw.rotation.z*.97+c.r*dt*.6:-(SWA+=(c.steer*1.75-SWA)*Math.min(1,dt*16))+(kb+c.buffet)*N1(c.t*38)*.03*sk;
   C.armPose();
   C.fw.flaps.forEach((f,k)=>f.rotation.x=c.sm*(k%2?.42:.34));for(const [s,G] of [['fl',C.fw.L],['fr',C.fw.R]]){const d=c.dmg[s],sg=s==='fl'?-1:1;G.rotation.set(d*.10*(1+n(30)*v),0,-sg*d*.13);G.position.y=-d*.05;}
@@ -1478,7 +1492,7 @@ for(const n of ['touchstart','touchmove','touchend'])for(const el of [$('touch')
 for(const n of ['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault();},{passive:false});document.addEventListener('contextmenu',e=>{if(tch.on)e.preventDefault();});
 let lastTap=0;document.addEventListener('touchend',e=>{const t=e.timeStamp;if(t-lastTap<350&&!e.target.closest('button,select,input,a,label')&&e.cancelable)e.preventDefault();lastTap=t;},{passive:false});
-window.__game={lighter,get LT(){return LT;},get scale(){return scale;},R:()=>R,scene:()=>scene,SET,HD,BD,kick,C:()=>C,DB:()=>DB,tch,size,VIEW,get VW(){return VW;},set VW(v){VW=v;},readInput,order,get lap(){return {lapNo,last,best,valid,raceT,clockLap};},get car(){return car;},get rivals(){return rivals;},tick,begin,toTitle,act,K,sim,view,draw,get mode(){return mode;},stop(){paused=true;frame=9;},set auto(f){this._a=f;},inp,get finished(){return finished;},result,get res(){return res;}};
+window.__game={cam:()=>cam,ccam:()=>ccam,cock:()=>cock,lighter,get LT(){return LT;},get scale(){return scale;},R:()=>R,scene:()=>scene,SET,HD,BD,kick,C:()=>C,DB:()=>DB,tch,size,VIEW,get VW(){return VW;},set VW(v){VW=v;},readInput,order,get lap(){return {lapNo,last,best,valid,raceT,clockLap};},get car(){return car;},get rivals(){return rivals;},tick,begin,toTitle,act,K,sim,view,draw,get mode(){return mode;},stop(){paused=true;frame=9;},set auto(f){this._a=f;},inp,get finished(){return finished;},result,get res(){return res;}};
 boot();
 }
 
