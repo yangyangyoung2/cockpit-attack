@@ -1344,7 +1344,7 @@ class RecNet extends Relay{constructor(url,on){super(url,false,on);}
   pkt(t,b){if(t===2){if(b[1])this.w.close();else this.pk(0x82,[0,1,...Relay.S(WR.TOP),0]);}else if(t===9){if((b[2]??128)<3)this.on('up');else this.w.close();}else if(t===3)this.on('rec',new TextDecoder().decode(b.slice(2+(b[0]<<8|b[1]))));}
   put(s){const e=new TextEncoder().encode(s),h=Relay.S(WR.TOP),o=new Uint8Array(h.length+e.length);o.set(h);o.set(e,h.length);this.pk(0x31,o);}
   close(){this.dead=true;try{this.pk(0xE0,[]);this.w.close();}catch(e){}}}
-const WR={TOP:'fmatk-wr/v1/'+CID,URL:window.__wr||['wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://mqtt.eclipseprojects.io/mqtt'],cur:null,state:'',at:-1e9,busy:null,
+const WR={TOP:'fmatk-wr/v1/'+CID,URL:window.__wr||['wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'],cur:null,state:'',at:-1e9,busy:null,
   pack(P){const n=P.length,b=new DataView(new ArrayBuffer(n*6));let x=0,z=0;P.forEach((p,i)=>{const X=Math.round(p[0]*100),Z=Math.round(p[1]*100);if(i){b.setInt16(i*6,X-x,true);b.setInt16(i*6+2,Z-z,true);}x=X;z=Z;b.setInt16(i*6+4,Math.round(T.ang(p[2])*1e4),true);});
     let s='';new Uint8Array(b.buffer).forEach(q=>s+=String.fromCharCode(q));return {o:[Math.round(P[0][0]*100),Math.round(P[0][1]*100)],g:btoa(s)};},
   // 受け取った記録を開く。コースに沿って1周していない、速すぎるなど、ありえない走りは捨てる
@@ -1365,11 +1365,11 @@ const WR={TOP:'fmatk-wr/v1/'+CID,URL:window.__wr||['wss://broker.hivemq.com:8884
   sync(){if(this.busy)return this.busy.then(()=>this.sync());if(typeof WebSocket==='undefined')return Promise.resolve();this.at=performance.now();return this.busy=new Promise(done=>{const N=this.URL.map(u=>({u,ok:false,end:false,r:null}));let fin=false;
       const all=()=>{if(fin)return;fin=true;clearTimeout(lim);const up=N.filter(n=>n.ok);for(const n of up)if(n.r&&this.better(n.r,this.cur))this.set(n.r);const put=[];for(const n of up)if(this.cur&&this.better(this.cur,n.r)){n.net.put(JSON.stringify(this.cur.m));put.push(n.u);}
         setTimeout(async()=>{N.forEach(n=>n.net.close());const kept=up.filter(n=>!put.includes(n.u)).length,ok=put.length?(await Promise.all(put.map(u=>this.check(u)))).filter(Boolean).length:0;this.state=kept+ok?'ok':'ng';this.busy=null;done(put.length);},put.length?900:0);};
-      const lim=setTimeout(all,6000),chk=()=>{if(N.every(n=>n.end))all();};
+      const lim=setTimeout(all,9000),chk=()=>{if(N.every(n=>n.end))all();else if(N.some(n=>n.ok&&n.end))setTimeout(all,1200);};
       N.forEach(n=>{n.net=new RecNet(n.u,(k,d)=>{if(fin)return;if(k==='up'){n.ok=true;setTimeout(()=>{n.end=true;chk();},n.r?0:1600);}else if(k==='rec'){let m=null;try{m=JSON.parse(d);}catch(e){}const G=m&&this.open(m);if(G){n.r={m:{v:1,c:CID,t:m.t,n:G.name,d:String(m.d||'').slice(0,10),o:m.o,g:m.g},G};}if(n.ok){n.end=true;chk();}}else{n.ok=false;n.end=true;chk();}});});});},
   // 走り終えた1周を登録する
   claim(t,P){const m={v:1,c:CID,t:Math.round(t*1000),n:DUEL.name(store.get('wrN','')),d:new Date().toISOString().slice(0,10),...this.pack(P)},G=this.open(m);if(!G)return null;const r={m,G,mine:true},me=this.load('gh_'+CID);if(!me||m.t<me.m.t)store.set('gh_'+CID,m);if(this.better(r,this.cur)){this.set(r);store.set('wrm_'+CID,1);return r;}return null;},
-  init(){this.cur=this.load('wr_'+CID);if(this.cur)this.cur.mine=!!store.get('wrm_'+CID,0);this.show();this.sync();},
+  init(){this.cur=this.load('wr_'+CID);if(this.cur)this.cur.mine=!!store.get('wrm_'+CID,0);this.show();const go=n=>{if($('title').hidden&&mode==='demo'){setTimeout(()=>go(n),500);return;}this.sync().then(()=>{if(this.state==='ng'&&n<4)setTimeout(()=>go(n+1),4000*(n+1));});};go(0);},
   pick(){const o=$('oGh').value;if(o==='off')return null;if(o==='wr'&&this.cur)return {G:this.cur.G,wr:true};const r=this.load('gh_'+CID);return r?{G:r.G,wr:false}:null;}};
 let rec=[],recBad=false;
 const GH={g:null,mat:null,on:null,k:0,s:null,
